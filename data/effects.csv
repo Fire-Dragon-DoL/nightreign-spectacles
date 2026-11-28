@@ -1,0 +1,1029 @@
+# Nightreign Spectacles: icon for each effect text id. Edit freely.
+# icon: fire lightning frost holy magic poison rot blood sleep madness death ghost heart fp
+#       stamina sparkle wand bow hide coin shield muscle sword gift bad none
+# great: 1 adds a gold star next to the icon
+text_id,icon,great,name
+310000,heart,1,Increased Maximum HP
+310100,fp,0,Increased Maximum FP
+310200,stamina,0,Increased Maximum Stamina
+310400,heart,1,Increased Maximum HP
+310401,stamina,0,Increased Maximum Stamina
+311000,coin,0,Improved Item Discovery
+311100,coin,0,More Runes From Defeated Enemies
+311500,stamina,0,Improved Stamina Recovery
+311600,blood,0,Improved Blood Loss Resistance
+311601,frost,0,Improved Frost Resistance
+311700,poison,0,Improved Poison Resistance
+311701,rot,0,Improved Rot Resistance
+311800,sleep,0,Improved Sleep Resistance
+311801,madness,0,Improved Madness Resistance
+311900,death,0,Improved Death Blight Resistance
+312000,poison,0,Improved Poison & Rot Resistance
+312001,frost,0,Improved Blood Loss & Frost Resistance
+312002,sleep,0,Improved Sleep & Madness Resistance
+312100,shield,0,Improved Poise
+312300,sword,1,Improved Skill Attack Power
+312500,muscle,0,Improved Dexterity
+312501,sword,1,Successive Attacks Boost Attack Power
+320000,magic,1,Improved Magic Attack Power
+320001,bad,0,Impaired Physical Damage Negation
+320100,lightning,1,Improved Lightning Attack Power
+320101,bad,0,Impaired Physical Damage Negation
+320200,fire,1,Improved Fire Attack Power
+320201,bad,0,Impaired Physical Damage Negation
+320300,holy,1,Improved Holy Attack Power
+320301,bad,0,Impaired Physical Damage Negation
+320400,heart,0,Improved Attack Power at Low HP
+320500,heart,1,Improved Attack Power at Full HP
+320600,sword,0,Improved Thrusting Counterattack
+320700,sword,0,Improved Guard Breaking
+320800,sword,1,Successive Attacks Boost Attack Power
+320900,sword,1,Improved Critical Hits
+321000,bow,0,Projectile Damage Drop-Off Reduced
+321200,sword,0,Improved Chain Attack Finishers
+321300,sword,1,Improved Charge Attacks
+321500,bow,0,Improved Ranged Weapon Attacks
+321600,blood,0,Blood Loss in Vicinity Increases Attack Power
+321700,poison,0,Poison & Rot in Vicinity Increases Attack Power
+321800,sword,0,Improved Jump Attacks
+321900,sword,0,Improved Roar & Breath Attacks
+322000,shield,0,Improved Guard Counters
+322100,bow,0,Improved Throwing Pots
+322200,wand,0,Improved Perfuming Arts
+330000,wand,1,Improved Sorceries
+330400,wand,1,Improved Incantations
+330600,wand,0,Extended Spell Duration
+330700,wand,0,Improved Spell Casting Speed
+330800,fp,0,Reduced Spell FP Cost
+330801,bad,0,Reduced Maximum HP
+330900,wand,0,Improved Charged Spells & Skills
+340000,shield,0,Improved Physical Damage Negation
+340100,magic,0,Improved Magic Damage Negation
+340200,fire,0,Improved Fire Damage Negation
+340300,lightning,0,Improved Lightning Damage Negation
+340400,holy,0,Improved Holy Damage Negation
+340500,shield,0,Improved Affinity Damage Negation
+340700,stamina,0,Improved Dodging
+340701,bad,0,Impaired Damage Negation
+340800,heart,0,Improved Damage Negation at Low HP
+340900,heart,0,Improved Damage Negation at Full HP
+341000,shield,0,Improved Guarding Ability
+350000,heart,1,Improved Flask HP Restoration
+350200,heart,1,Continuous HP Recovery
+350300,heart,1,Defeating Enemies Restores HP
+350400,heart,1,Successive Attack HP Restoration
+350500,heart,1,Critical Hit HP Restoration
+350600,fp,0,Critical Hit FP Restoration
+360200,fp,0,Reduced Skill FP Cost
+360700,death,0,No Rune Loss or Level Down Upon Death
+361100,fp,0,Defeating Enemies Restores FP
+370000,coin,0,Improved Item Discovery
+370001,coin,0,More Runes From Defeated Enemies
+370002,bad,0,Continuous HP Loss
+6000800,sparkle,1,Character Skill Cooldown Reduction +4
+6000801,sparkle,1,Character Skill Cooldown Reduction +5
+6000900,sparkle,1,Ultimate Art Auto Charge +4
+6000901,sparkle,1,Ultimate Art Auto Charge +5
+6001000,shield,0,Poise +4
+6001001,shield,0,Poise +5
+6001400,sword,1,Physical Attack Up +4
+6001500,magic,1,Magic Attack Power Up +3
+6001501,magic,1,Magic Attack Power Up +4
+6001600,fire,1,Fire Attack Power Up +3
+6001601,fire,1,Fire Attack Power Up +4
+6001700,lightning,1,Lightning Attack Power Up +3
+6001701,lightning,1,Lightning Attack Power Up +4
+6001800,holy,1,Holy Attack Power Up +3
+6001801,holy,1,Holy Attack Power Up +4
+6002600,magic,0,Improved Magic Damage Negation +1
+6002601,magic,0,Improved Magic Damage Negation +2
+6002700,fire,0,Improved Fire Damage Negation +1
+6002701,fire,0,Improved Fire Damage Negation +2
+6002800,lightning,0,Improved Lightning Damage Negation +1
+6002801,lightning,0,Improved Lightning Damage Negation +2
+6002900,holy,0,Improved Holy Damage Negation +1
+6002901,holy,0,Improved Holy Damage Negation +2
+6003000,poison,0,Improved Poison Resistance +1
+6003001,poison,0,Improved Poison Resistance +2
+6003100,blood,0,Improved Blood Loss Resistance +1
+6003101,blood,0,Improved Blood Loss Resistance +2
+6003200,sleep,0,Improved Sleep Resistance +1
+6003201,sleep,0,Improved Sleep Resistance +2
+6003300,death,0,Improved Death Blight Resistance +1
+6003301,death,0,Improved Death Blight Resistance +2
+6003400,rot,0,Improved Rot Resistance +1
+6003401,rot,0,Improved Rot Resistance +2
+6003500,frost,0,Improved Frost Resistance +1
+6003501,frost,0,Improved Frost Resistance +2
+6003600,madness,0,Improved Madness Resistance +1
+6003601,madness,0,Improved Madness Resistance +2
+6005600,heart,0,Partial HP Restoration upon Post-Damage Attacks +1
+6005601,heart,0,Partial HP Restoration upon Post-Damage Attacks +2
+6006000,sword,0,Improved Stance-Breaking when Two-Handing +1
+6006001,sword,0,Improved Stance-Breaking when Two-Handing +2
+6006100,sword,0,Improved Stance-Breaking when Wielding Two Armaments +1
+6006101,sword,0,Improved Stance-Breaking when Wielding Two Armaments +2
+6012300,heart,0,Improved Damage Negation at Low HP +1
+6012301,heart,0,Improved Damage Negation at Low HP +2
+6030200,heart,0,"HP restored when using medicinal boluses, etc. +1"
+6030201,heart,0,"HP restored when using medicinal boluses, etc. +2"
+6030600,sparkle,0,Successful guarding fills more of the Art gauge +1
+6030601,sparkle,0,Successful guarding fills more of the Art gauge +2
+6030800,sparkle,0,Critical hits fill more of the Art gauge +1
+6030801,sparkle,0,Critical hits fill more of the Art gauge +2
+6030900,sword,0,Physical attack power increases after using grease items +1
+6030901,sword,0,Physical attack power increases after using grease items +2
+6031900,coin,0,Critical Hits Earn Runes +1
+6031901,coin,0,Critical Hits Earn Runes +2
+6032200,sword,1,Taking attacks improves attack power +1
+6032201,sword,1,Taking attacks improves attack power +2
+6035100,stamina,0,Critical Hit Boosts Stamina Recovery Speed +1
+6035101,stamina,0,Critical Hit Boosts Stamina Recovery Speed +2
+6040000,sword,0,Improved Initial Standard Attack +1
+6040001,sword,0,Improved Initial Standard Attack +2
+6040100,shield,0,Improved Guard Counters +1
+6040101,shield,0,Improved Guard Counters +2
+6040300,bow,0,Improved Throwing Pot Damage +1
+6040301,bow,0,Improved Throwing Pot Damage +2
+6040400,bow,0,Improved Throwing Knife Damage +1
+6040401,bow,0,Improved Throwing Knife Damage +2
+6040500,magic,0,Improved Glintstone and Gravity Stone Damage +1
+6040501,magic,0,Improved Glintstone and Gravity Stone Damage +2
+6043000,sword,0,Improved Roar & Breath Attacks +1
+6043001,sword,0,Improved Roar & Breath Attacks +2
+6043100,wand,0,Improved Perfuming Arts +1
+6043101,wand,0,Improved Perfuming Arts +2
+6060300,heart,0,Max HP increased for each great enemy defeated at a Great Church.
+6060400,coin,0,Runes and Item Discovery increased for each great enemy defeated at a Fort
+6060500,muscle,0,Arcane increased for each great enemy defeated at a Ruin
+6060600,stamina,0,Max stamina increased for each great enemy defeated at a Great Encampment
+6090000,sparkle,0,Defeating enemies fills more of the Art gauge +1
+6090001,sparkle,0,Defeating enemies fills more of the Art gauge +2
+6160000,heart,0,HP Restoration upon Thrusting Counterattack +1
+6160001,heart,0,HP Restoration upon Thrusting Counterattack +2
+6260000,poison,0,Attack power up when facing poison-afflicted enemy +1
+6260001,poison,0,Attack power up when facing poison-afflicted enemy +2
+6260300,rot,0,Attack power up when facing scarlet rot-afflicted enemy +1
+6260301,rot,0,Attack power up when facing scarlet rot-afflicted enemy +2
+6260400,frost,0,Attack power up when facing frostbite-afflicted enemy +1
+6260401,frost,0,Attack power up when facing frostbite-afflicted enemy +2
+6500000,blood,0,[Wylder] Character Skill inflicts Blood Loss
+6500100,sparkle,0,[Guardian] Character Skill Boosts Damage Negation of Nearby Allies
+6500200,poison,0,[Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies
+6500300,sparkle,0,[Duchess] Use Character Skill for Brief Invulnerability
+6500400,sparkle,0,[Raider] Hit With Character Skill to Reduce Enemy Attack Power
+6500500,fp,0,[Revenant] Increased Max FP upon Ability Activation
+6500600,sparkle,0,[Recluse] Collect Affinity Residues to Negate Affinity
+6500700,heart,0,[Executor] Slowly Restore HP upon Ability Activation
+6500800,fp,0,[Scholar] Reduced FP consumption when using Character Skill on self
+6500900,sparkle,0,[Undertaker] Executing Art readies Character Skill
+6600000,sleep,0,Sleep in Vicinity Improves Attack Power
+6600001,sleep,0,Sleep in Vicinity Improves Attack Power +1
+6600002,sleep,0,Sleep in Vicinity Improves Attack Power +2
+6600100,madness,0,Madness in Vicinity Improves Attack Power
+6600101,madness,0,Madness in Vicinity Improves Attack Power +1
+6600102,madness,0,Madness in Vicinity Improves Attack Power +2
+6610400,heart,1,Increased Maximum HP
+6610500,fp,0,Increased Maximum FP
+6610600,stamina,0,Increased Maximum Stamina
+6610700,fp,0,Reduced FP Consumption
+6610701,fp,0,Reduced FP Consumption +1
+6610702,fp,0,Reduced FP Consumption +2
+6610800,sword,1,Improved Affinity Attack Power
+6610801,sword,1,Improved Affinity Attack Power +1
+6610802,sword,1,Improved Affinity Attack Power +2
+6611000,shield,0,Improved Physical Damage Negation
+6611001,shield,0,Improved Physical Damage Negation +1
+6611002,shield,0,Improved Physical Damage Negation +2
+6611100,shield,0,Improved Affinity Damage Negation
+6611101,shield,0,Improved Affinity Damage Negation +1
+6611102,shield,0,Improved Affinity Damage Negation +2
+6611200,wand,1,Improved Sorceries
+6611201,wand,1,Improved Sorceries +1
+6611202,wand,1,Improved Sorceries +2
+6611300,wand,1,Improved Incantations
+6611301,wand,1,Improved Incantations +1
+6611302,wand,1,Improved Incantations +2
+6611400,heart,1,Improved Flask HP Restoration
+6621000,gift,0,Crimsonspill Crystal Tear in possession at start of expedition
+6621100,gift,0,Crimson Crystal Tear in possession at start of expedition
+6621200,gift,0,Cerulean Crystal Tear in possession at start of expedition
+6621300,gift,0,Speckled Hardtear in possession at start of expedition
+6621400,gift,0,Crimson Bubbletear in possession at start of expedition
+6621500,gift,0,Opaline Bubbletear in possession at start of expedition
+6621600,gift,0,Crimsonburst Crystal Tear in possession at start of expedition
+6621700,gift,0,Greenburst Crystal Tear in possession at start of expedition
+6621800,gift,0,Opaline Hardtear in possession at start of expedition
+6621900,gift,0,Thorny Cracked Tear in possession at start of expedition
+6622000,gift,0,Spiked Cracked Tear in possession at start of expedition
+6622100,gift,0,Windy Crystal Tear in possession at start of expedition
+6622200,gift,0,Ruptured Crystal Tear in possession at start of expedition
+6622300,gift,0,Leaden Hardtear in possession at start of expedition
+6622400,gift,0,Twiggy Cracked Tear in possession at start of expedition
+6622500,gift,0,Crimsonwhorl Bubbletear in possession at start of expedition
+6622600,gift,0,Cerulean Hidden Tear in possession at start of expedition
+6622700,gift,0,Stonebarb Cracked Tear in possession at start of expedition
+6622800,gift,0,Flame-Shrouding Cracked Tear in possession at start of expedition
+6622900,gift,0,Magic-Shrouding Cracked Tear in possession at start of expedition
+6623000,gift,0,Lightning-Shrouding Cracked Tear in possession at start of expedition
+6623100,gift,0,Holy-Shrouding Cracked Tear in possession at start of expedition
+6623200,gift,0,Greenspill Crystal Tear in possession at start of expedition
+6624000,gift,0,Uplifting Aromatic in possession at start of expedition
+6624100,gift,0,Spark Aromatic in possession at start of expedition
+6624200,gift,0,Ironjar Aromatic in possession at start of expedition
+6624300,gift,0,Bloodboil Aromatic in possession at start of expedition
+6624400,gift,0,Poison Spraymist in possession at start of expedition
+6624500,gift,0,Acid Spraymist in possession at start of expedition
+6630000,coin,0,Dormant Power Helps Discover Daggers
+6630100,coin,0,Dormant Power Helps Discover Straight Swords
+6630200,coin,0,Dormant Power Helps Discover Greatswords
+6630300,coin,0,Dormant Power Helps Discover Colossal Swords
+6630400,coin,0,Dormant Power Helps Discover Curved Swords
+6630500,coin,0,Dormant Power Helps Discover Curved Greatswords
+6630600,coin,0,Dormant Power Helps Discover Katana
+6630700,coin,0,Dormant Power Helps Discover Twinblades
+6630800,coin,0,Dormant Power Helps Discover Thrusting Swords
+6630900,coin,0,Dormant Power Helps Discover Heavy Thrusting Swords
+6631000,coin,0,Dormant Power Helps Discover Axes
+6631100,coin,0,Dormant Power Helps Discover Greataxes
+6631200,coin,0,Dormant Power Helps Discover Hammers
+6631300,coin,0,Dormant Power Helps Discover Great Hammers
+6631400,coin,0,Dormant Power Helps Discover Flails
+6631500,coin,0,Dormant Power Helps Discover Spears
+6631600,coin,0,Dormant Power Helps Discover Great Spears
+6631700,coin,0,Dormant Power Helps Discover Halberds
+6631800,coin,0,Dormant Power Helps Discover Reapers
+6631900,coin,0,Dormant Power Helps Discover Fists
+6632000,coin,0,Dormant Power Helps Discover Claws
+6632100,coin,0,Dormant Power Helps Discover Whips
+6632200,coin,0,Dormant Power Helps Discover Colossal Weapons
+6632300,coin,0,Dormant Power Helps Discover Bows
+6632400,coin,0,Dormant Power Helps Discover Greatbows
+6632500,coin,0,Dormant Power Helps Discover Crossbows
+6632600,coin,0,Dormant Power Helps Discover Ballistas
+6632700,coin,0,Dormant Power Helps Discover Small Shields
+6632800,coin,0,Dormant Power Helps Discover Medium Shields
+6632900,coin,0,Dormant Power Helps Discover Greatshields
+6633000,coin,0,Dormant Power Helps Discover Staves
+6633100,coin,0,Dormant Power Helps Discover Sacred Seals
+6633200,coin,0,Dormant Power Helps Discover Torches
+6640000,heart,0,"[Wylder] Improved Mind, Reduced Vigor"
+6640100,sparkle,0,"[Wylder] Improved Intelligence and Faith, Reduced Strength and Dexterity"
+6641000,heart,0,"[Guardian] Improved Strength and Dexterity, Reduced Vigor"
+6641100,heart,0,"[Guardian] Improved Mind and Faith, Reduced Vigor"
+6642000,sparkle,0,"[Ironeye] Improved Arcane, Reduced Dexterity"
+6642100,heart,0,"[Ironeye] Improved Vigor and Strength, Reduced Dexterity"
+6643000,heart,0,"[Duchess] Improved Vigor and Strength, Reduced Mind"
+6643100,sparkle,0,"[Duchess] Improved Mind and Faith, Reduced Intelligence"
+6644000,heart,0,"[Raider] Improved Mind and Intelligence, Reduced Vigor and Endurance"
+6644100,heart,0,"[Raider] Improved Arcane, Reduced Vigor"
+6645000,heart,0,"[Revenant] Improved Vigor and Endurance, Reduced Mind"
+6645100,sparkle,0,"[Revenant] Improved Strength, Reduced Faith"
+6646000,heart,0,"[Recluse] Improved Vigor, Endurance, and Dexterity, Reduced Intelligence and Faith"
+6646100,sparkle,0,"[Recluse] Improved Intelligence and Faith, Reduced Mind"
+6647000,heart,0,"[Executor] Improved Vigor and Endurance, Reduced Arcane"
+6647100,heart,0,"[Executor] Improved Dexterity and Arcane, Reduced Vigor"
+6647200,heart,0,"[Scholar] Improved Mind, Reduced Vigor"
+6647300,stamina,0,"[Scholar] Improved Endurance and Dexterity, Reduced Intelligence and Arcane"
+6647400,heart,0,"[Undertaker] Improved Dexterity, Reduced Vigor and Faith"
+6647500,sparkle,0,"[Undertaker] Improved Mind and Faith, Reduced Strength"
+6800000,bad,0,Reduced Vigor
+6800200,bad,0,Reduced Endurance
+6810100,bad,0,Impaired Damage Negation
+6820000,bad,0,Taking Damage Causes Poison Buildup
+6820100,bad,0,Taking Damage Causes Rot Buildup
+6820200,bad,0,Taking Damage Causes Frost Buildup
+6820300,bad,0,Taking Damage Causes Blood Loss Buildup
+6820400,bad,0,Taking Damage Causes Madness Buildup
+6820500,bad,0,Taking Damage Causes Sleep Buildup
+6820600,bad,0,Taking Damage Causes Death Buildup
+6830000,bad,0,Reduced Strength and Intelligence
+6830100,bad,0,Reduced Dexterity and Faith
+6830200,bad,0,Reduced Intelligence and Dexterity
+6830300,bad,0,Reduced Faith and Strength
+6830400,bad,0,Reduced Vigor and Arcane
+6840000,bad,0,Reduced Rune Acquisition
+6840100,bad,0,Reduced Flask HP Restoration
+6840200,bad,0,Ultimate Art Charging Impaired
+6850000,bad,0,Impaired Physical Damage Negation
+6850100,bad,0,Impaired Affinity Damage Negation
+6850200,bad,0,All Resistances Down
+6850300,bad,0,Reduced Flask HP Restoration
+6850400,bad,0,Surge Sprinting Drains More Stamina
+6850500,bad,0,Continuous HP Loss
+6850600,bad,0,Increased Drain on Stamina for Evasion
+6850700,bad,0,Reduced Damage Negation After Evading
+6850800,bad,0,Repeated Evasions Lower Damage Negation
+6850900,bad,0,Reduced Damage Negation for Flask Usages
+6851000,bad,0,Sleep Buildup for Flask Usages
+6851100,bad,0,Madness Buildup for Flask Usages
+6851200,bad,0,Lower Attack When Below Max HP
+6851300,bad,0,Poison Buildup When Below Max HP
+6851400,bad,0,Rot Buildup When Below Max HP
+6851500,bad,0,Max HP Reduces Attack Power
+6851600,bad,0,Near Death Spills Flask
+6851700,bad,0,Near Death Reduces Max HP
+7000000,heart,1,Vigor +1
+7000001,heart,1,Vigor +2
+7000002,heart,1,Vigor +3
+7000090,heart,1,Increased Maximum HP
+7000100,fp,0,Mind +1
+7000101,fp,0,Mind +2
+7000102,fp,0,Mind +3
+7000190,fp,0,Increased Maximum FP
+7000200,stamina,0,Endurance +1
+7000201,stamina,0,Endurance +2
+7000202,stamina,0,Endurance +3
+7000290,stamina,0,Increased Maximum Stamina
+7000300,muscle,0,Strength +1
+7000301,muscle,0,Strength +2
+7000302,muscle,0,Strength +3
+7000400,muscle,0,Dexterity +1
+7000401,muscle,0,Dexterity +2
+7000402,muscle,0,Dexterity +3
+7000500,wand,0,Intelligence +1
+7000501,wand,0,Intelligence +2
+7000502,wand,0,Intelligence +3
+7000600,wand,0,Faith +1
+7000601,wand,0,Faith +2
+7000602,wand,0,Faith +3
+7000700,muscle,0,Arcane +1
+7000701,muscle,0,Arcane +2
+7000702,muscle,0,Arcane +3
+7000800,sparkle,1,Character Skill Cooldown Reduction +1
+7000801,sparkle,1,Character Skill Cooldown Reduction +2
+7000802,sparkle,1,Character Skill Cooldown Reduction +3
+7000900,sparkle,1,Ultimate Art Auto Charge +1
+7000901,sparkle,1,Ultimate Art Auto Charge +2
+7000902,sparkle,1,Ultimate Art Auto Charge +3
+7001000,shield,0,Poise +1
+7001001,shield,0,Poise +2
+7001002,shield,0,Poise +3
+7001400,sword,1,Physical Attack Up
+7001401,sword,1,Physical Attack Up +1
+7001402,sword,1,Physical Attack Up +2
+7001403,sword,1,Physical Attack Up +3
+7001500,magic,1,Magic Attack Power Up
+7001501,magic,1,Magic Attack Power Up +1
+7001502,magic,1,Magic Attack Power Up +2
+7001600,fire,1,Fire Attack Power Up
+7001601,fire,1,Fire Attack Power Up +1
+7001602,fire,1,Fire Attack Power Up +2
+7001700,lightning,1,Lightning Attack Power Up
+7001701,lightning,1,Lightning Attack Power Up +1
+7001702,lightning,1,Lightning Attack Power Up +2
+7001800,holy,1,Holy Attack Power Up
+7001801,holy,1,Holy Attack Power Up +1
+7001802,holy,1,Holy Attack Power Up +2
+7001900,poison,0,Attacks Inflict Poison
+7001901,poison,0,Attacks Inflict Poison +1
+7001902,poison,0,Attacks Inflict Poison +2
+7002000,blood,0,Attacks Inflict Blood Loss
+7002001,blood,0,Attacks Inflict Blood Loss +1
+7002002,blood,0,Attacks Inflict Blood Loss +2
+7002100,sleep,0,Attacks Inflict Sleep
+7002101,sleep,0,Attacks Inflict Sleep +1
+7002102,sleep,0,Attacks Inflict Sleep +2
+7002103,sleep,0,Attacks Inflict Sleep +3
+7002200,death,0,Attacks Inflict Death Blight
+7002300,rot,0,Attacks Inflict Scarlet Rot
+7002301,rot,0,Attacks Inflict Scarlet Rot +1
+7002302,rot,0,Attacks Inflict Scarlet Rot +2
+7002400,frost,0,Attacks Inflict Frost
+7002401,frost,0,Attacks Inflict Frost +1
+7002402,frost,0,Attacks Inflict Frost +2
+7002403,frost,0,Attacks Inflict Frost +3
+7002500,madness,0,Attacks Inflict Madness
+7002600,magic,0,Magic Damage Negation Up
+7002700,fire,0,Fire Damage Negation Up
+7002800,lightning,0,Lightning Damage Negation Up
+7002900,holy,0,Holy Damage Negation Up
+7003000,poison,0,Improved Poison Resistance
+7003100,blood,0,Improved Blood Loss Resistance
+7003200,sleep,0,Improved Sleep Resistance
+7003300,death,0,Improved Death Blight Resistance
+7003400,rot,0,Improved Rot Resistance
+7003500,frost,0,Improved Frost Resistance
+7003600,madness,0,Improved Madness Resistance
+7005600,heart,0,Partial HP Restoration upon Post-Damage Attacks
+7006500,fp,0,Continuous FP Recovery
+7006600,sword,1,Improved Melee Attack Power
+7006700,sword,1,Improved Skill Attack Power
+7010000,sparkle,0,[Guardian] Improved Character Skill range
+7010200,heart,0,Flask Also Heals Allies
+7010500,fire,0,[Wylder] Art activation spreads fire in area
+7010700,sparkle,0,[Duchess] Successive dagger attack reprises event upon nearby enemies
+7010800,sparkle,0,"[Raider] Character Skill damage up, damage negation impaired during use"
+7010900,heart,0,[Revenant] Expend own HP to fully heal nearby allies when activating Art
+7011000,sparkle,0,[Guardian] Increased duration for Character Skill
+7011100,sparkle,0,[Guardian] Damage negation for allies improved when using Ultimate Art
+7011200,fire,0,[Revenant] Trigger ghostflame explosion during Ultimate Art activation
+7011400,heart,0,[Guardian] Restores allies' HP when Character Skill is used
+7011500,blood,0,[Wylder] Character Skill inflicts Blood Loss
+7011600,sparkle,0,[Guardian] Creates whirlwind when charging halberd attacks
+7011700,heart,0,[Executor] Roaring restores HP while Art is active
+7011900,holy,0,[Guardian] Character Skill inflicts Holy damage
+7012000,heart,0,[Guardian] Slowly restores nearby allies' HP while Art is active
+7012200,heart,0,Slowly restore HP for self and nearby allies when HP is low
+7012300,heart,0,Improved Damage Negation at Low HP
+7012400,fire,0,Strong Attack Creates Wide Wave of Heat
+7012500,magic,0,Jumping Conjures Magic Projectiles
+7012600,sword,0,Attack Boost from Nearby Allies
+7012700,holy,0,Guard Counters Cast Light Pillar
+7020000,sparkle,0,[Wylder] Standard attacks enhanced with fiery follow-ups when using Character Skill (greatsword only)
+7030000,shield,0,Improved Poise Near Totem Stela
+7030200,heart,0,"HP restored when using medicinal boluses, etc."
+7030500,stamina,0,"[Wylder] Impaired damage negation, improved attack power & stamina after Art activation"
+7030600,sparkle,0,Successful guarding fills more of the Art gauge
+7030700,shield,0,Draw enemy attention while guarding
+7030800,sparkle,0,Critical hits fill more of the Art gauge
+7030900,sword,0,Physical attack power increases after using grease items
+7031200,sparkle,0,[Revenant] Strengthens family and allies when Ultimate Art is activated
+7031300,stamina,0,[Raider] Damage taken while using Character Skill improves attack power and stamina
+7031400,sparkle,0,[Wylder] Reduced cooldown time for Character Skill
+7031600,shield,0,Performing consecutive successful guards improves guard ability and deflects big attacks
+7031700,shield,0,Shockwave Produced From Successful Guarding
+7031800,sparkle,0,[Duchess] Become difficult to spot and silence footsteps after landing critical from behind
+7031900,coin,0,Critical Hits Earn Runes
+7032200,sword,1,Taking attacks improves attack power
+7032300,sparkle,0,[Wylder] Improved attack power when Character Skill is activated
+7032400,sparkle,0,[Wylder] Art gauge greatly filled when ability is activated
+7032700,sparkle,0,[Duchess] Defeating enemies while Art is active ups attack power
+7032800,sparkle,0,[Recluse] Collecting affinity residue activates Terra Magica
+7032900,blood,0,[Recluse] Suffer blood loss and increase attack power upon Art activation
+7033000,sparkle,0,[Wylder] Improved attack power when ability is activated
+7033200,sparkle,0,[Wylder] +1 additional Character Skill use
+7033300,sparkle,0,[Guardian] Become the target of enemy aggression when ability is activated
+7033400,sparkle,0,[Guardian] Successful guards send out shockwaves while ability is active
+7033600,sparkle,0,[Duchess] Duration of Ultimate Art extended
+7033700,sword,0,Colossal armaments are coated in rock when performing charged attacks
+7033800,sparkle,0,[Raider] Permanently increase attack power when performing Character Skill's final attack
+7033900,blood,0,[Recluse] Extends duration of blood sigils
+7034000,sparkle,0,[Recluse] Collecting 4 Affinity Residues Improves Affinity Attack Power
+7034100,heart,0,[Recluse] Activating Ultimate Art raises Max HP
+7034200,sparkle,0,[Executor] Attack power up while Ultimate Art is active
+7034300,sparkle,0,[Executor] Improves effect of ability but lowers resistance to status ailments
+7034400,heart,0,[Executor] Character Skill Boosts Attack but Attacking Drains HP
+7034500,heart,0,"[Executor] While Character Skill is active, unlocking use of cursed sword restores HP"
+7034600,poison,0,[Ironeye] Art Charge Activation Adds Poison Effect
+7034700,sparkle,0,[Ironeye] Boosts thrusting counterattacks after executing Art
+7034800,fire,0,Fire Critical Hit Grants Max Stamina Boost
+7034900,heart,1,Critical Hit HP Restoration
+7035000,lightning,0,Critical Hit Adds Lightning Effect
+7035100,stamina,0,Critical Hit Boosts Stamina Recovery Speed
+7035200,shield,0,Consecutive Guards Harden Skin
+7035300,sleep,0,Critical Hit Creates Sleep Mist
+7035400,madness,0,"Gesture ""Crossed Legs"" Builds Up Madness"
+7035500,madness,0,Madness Continually Recovers FP
+7035600,stamina,0,Surge Sprint Landings Split Earth
+7035700,sword,0,Switching Weapons Adds an Affinity Attack
+7035800,sword,0,Boosts Attack Power of Added Affinity Attacks
+7035900,sword,0,Switching Weapons Boosts Attack Power
+7036200,sparkle,0,[Scholar] Prevent slowing of Character Skill progress
+7036300,sparkle,0,[Scholar] Allies targeted by Character Skill gain boosted attack
+7036400,sparkle,0,[Scholar] Continuous damage inflicted on targets threaded by Ultimate Art
+7036500,sparkle,0,[Scholar] Earn runes for each additional specimen acquired with Character Skill
+7036800,sparkle,0,[Undertaker] Activating Ultimate Art increases attack power
+7036900,sparkle,0,[Undertaker] Attack power increased by landing the final blow of a chain attack
+7037000,sparkle,0,[Undertaker] Physical attacks boosted while assist effect from incantation is active for self
+7037300,heart,0,[Undertaker] Contact with allies restores their HP while Ultimate Art is activated
+7037700,sword,0,Status Ailment Gauges Slowly Increase Attack Power
+7037800,shield,0,Occasionally Nullify Attacks When Damage Negation is Lowered
+7040000,sword,0,Improved Initial Standard Attack
+7040100,shield,0,Improved Guard Counters
+7040200,sword,1,Improved Critical Hits
+7040290,sword,1,Improved Critical Hits +1
+7040300,bow,0,Improved Throwing Pot Damage
+7040400,bow,0,Improved Throwing Knife Damage
+7040500,magic,0,Improved Glintstone and Gravity Stone Damage
+7043200,wand,0,Improved Stonedigger Sorcery
+7043300,magic,0,Improved Carian Sword Sorcery
+7043400,magic,0,Improved Glintblade Sorcery
+7043500,wand,0,Improved Invisibility Sorcery
+7043600,wand,0,Improved Crystalian sorcery
+7043700,magic,0,Improved Gravity Sorcery
+7043800,wand,0,Improved Thorn Sorcery
+7043900,magic,0,Improved Night Sorcery
+7044000,wand,0,Improved Fundamentalist Incantations
+7044100,wand,0,Improved Dragon Cult Incantations
+7044200,fire,0,Improved Giants' Flame Incantations
+7044300,wand,0,Improved Godslayer Incantations
+7044400,wand,0,Improved Bestial Incantations
+7044500,fire,0,Improved Frenzied Flame Incantations
+7044600,wand,0,Improved Dragon Communion Incantations
+7050000,stamina,0,"Raised stamina recovery for nearby allies, but not for self"
+7050100,sparkle,0,Items confer effect to all nearby allies
+7060000,sword,0,Attack power increased for each evergaol prisoner defeated
+7060100,fp,0,Max FP increased for each Sorcerer's Rise unlocked
+7060200,sword,0,Attack power increased for each Night Invader defeated
+7070000,gift,0,Treasure marked upon map
+7080000,sword,0,Improved Attack Power with 3+ Daggers Equipped
+7080100,sword,0,Improved Attack Power with 3+ Straight Swords Equipped
+7080200,sword,0,Improved Attack Power with 3+ Greatswords Equipped
+7080300,sword,0,Improved Attack Power with 3+ Colossal Swords Equipped
+7080400,sword,0,Improved Attack Power with 3+ Curved Swords Equipped
+7080500,sword,0,Improved Attack Power with 3+ Curved Greatswords Equipped
+7080600,sword,0,Improved Attack Power with 3+ Katana Equipped
+7080700,sword,0,Improved Attack Power with 3+ Twinblades Equipped
+7080800,sword,0,Improved Attack Power with 3+ Thrusting Swords Equipped
+7080900,sword,0,Improved Attack Power with 3+ Heavy Thrusting Swords Equipped
+7081000,sword,0,Improved Attack Power with 3+ Axes Equipped
+7081100,sword,0,Improved Attack Power with 3+ Greataxes Equipped
+7081200,sword,0,Improved Attack Power with 3+ Hammers Equipped
+7081300,sword,0,Improved Attack Power with 3+ Great Hammers Equipped
+7081400,sword,0,Improved Attack Power with 3+ Flails Equipped
+7081500,sword,0,Improved Attack Power with 3+ Spears Equipped
+7081700,sword,0,Improved Attack Power with 3+ Great Spears Equipped
+7081800,sword,0,Improved Attack Power with 3+ Halberds Equipped
+7081900,sword,0,Improved Attack Power with 3+ Reapers Equipped
+7082000,sword,0,Improved Attack Power with 3+ Fists Equipped
+7082100,sword,0,Improved Attack Power with 3+ Claws Equipped
+7082200,sword,0,Improved Attack Power with 3+ Whips Equipped
+7082300,sword,0,Improved Attack Power with 3+ Colossal Weapons Equipped
+7082400,bow,0,Improved Attack Power with 3+ Bows Equipped
+7082500,fp,0,Max FP Up with 3+ Staves Equipped
+7082600,holy,0,Max FP Up with 3+ Sacred Seals Equipped
+7082700,heart,0,Max HP Up with 3+ Small Shields Equipped
+7082800,heart,0,Max HP Up with 3+ Medium Shields Equipped
+7082900,heart,0,Max HP Up with 3+ Greatshields Equipped
+7090000,sparkle,0,Defeating enemies fills more of the Art gauge
+7090100,heart,1,Defeating enemies restores HP for allies but not for self
+7090300,heart,0,Defeating enemies near Totem Stela restores HP
+7100000,poison,0,Critical hits deal huge damage on poisoned enemies
+7100100,stamina,0,Stamina Recovery upon Landing Attacks
+7100190,stamina,0,Stamina Recovery upon Landing Attacks +1
+7110000,coin,0,Increased rune acquisition for self and allies
+7120000,magic,0,Starting armament deals magic damage
+7120100,fire,0,Starting armament deals fire damage
+7120101,fire,0,Armament deals fire damage +1 at start of expedition
+7120200,lightning,0,Starting armament deals lightning damage
+7120300,holy,0,Starting armament deals holy damage
+7120400,frost,0,Starting armament inflicts frost
+7120500,poison,0,Starting armament inflicts poison
+7120600,blood,0,Starting armament inflicts blood loss
+7120700,rot,0,Starting armament inflicts scarlet rot
+7120900,gift,0,Stonesword Key in possession at start of expedition
+7121000,gift,0,Small Pouch in possession at start of expedition
+7121100,gift,0,Fire Pots in possession at start of expedition
+7121200,gift,0,Magic Pots in possession at start of expedition
+7121300,gift,0,Lightning Pots in possession at start of expedition
+7121400,gift,0,Holy Water Pots in possession at start of expedition
+7121500,gift,0,Poisonbone Darts in possession at start of expedition
+7121600,gift,0,Crystal Darts in possession at start of expedition
+7121700,gift,0,Throwing Daggers in possession at start of expedition
+7121800,gift,0,Glintstone Scraps in possession at start of expedition
+7121900,gift,0,Gravity Stone Chunks in possession at start of expedition
+7122000,gift,0,Bewitching Branches in possession at start of expedition
+7122100,gift,0,Wraith Calling Bell in possession at start of expedition
+7122200,gift,0,Fire Grease in possession at start of expedition
+7122300,gift,0,Magic Grease in possession at start of expedition
+7122400,gift,0,Lightning Grease in possession at start of expedition
+7122500,gift,0,Holy Grease in possession at start of expedition
+7122600,gift,0,Shield Grease in possession at start of expedition
+7122700,magic,0,Changes compatible armament's skill to Glintblade Phalanx at start of expedition
+7122800,sword,0,Changes compatible armament's skill to Gravitas at start of expedition
+7122900,fire,0,Changes compatible armament's skill to Flaming Strike at start of expedition
+7123000,fire,0,Changes compatible armament's skill to Eruption at start of expedition
+7123100,lightning,0,Changes compatible armament's skill to Thunderbolt at start of expedition
+7123200,lightning,0,Changes compatible armament's skill to Lightning Slash at start of expedition
+7123300,holy,0,Changes compatible armament's skill to Sacred Blade at start of expedition
+7123400,sword,0,Changes compatible armament's skill to Prayerful Strike at start of expedition
+7123500,poison,0,Changes compatible armament's skill to Poisonous Mist at start of expedition
+7123600,poison,0,Changes compatible armament's skill to Poison Moth Flight at start of expedition
+7123700,blood,0,Changes compatible armament's skill to Blood Blade at start of expedition
+7123800,sword,0,Changes compatible armament's skill to Seppuku at start of expedition
+7123900,frost,0,Changes compatible armament's skill to Chilling Mist at start of expedition
+7124000,frost,0,Changes compatible armament's skill to Hoarfrost Stomp at start of expedition
+7124100,sword,0,Changes compatible armament's skill to White Shadow's Lure at start of expedition
+7124300,shield,0,Changes compatible armament's skill to Endure at start of expedition
+7124400,sword,0,Changes compatible armament's skill to Quickstep at start of expedition
+7124500,sword,0,Changes compatible armament's skill to Storm Stomp at start of expedition
+7124600,sword,0,Changes compatible armament's skill to Determination at start of expedition
+7124700,bow,0,Changes compatible armament's skill to Rain of Arrows at start of expedition
+7126000,gift,0,Starlight Shards in possession at start of expedition
+7150000,heart,0,Guard counter is given a boost based on current HP
+7160000,heart,0,HP Restoration upon Thrusting Counterattack
+7170100,rot,0,Attacks Inflict Rot when Damage is Taken
+7200000,heart,0,HP Restoration with Head Shots
+7200100,bow,0,Improved Stance-Breaking with Head Shots
+7220000,sparkle,0,[Revenant] Power up while fighting alongside family
+7230000,coin,0,Rune discount for shop purchases while on expedition
+7230001,coin,0,Huge rune discount for shop purchases while on expedition
+7240000,shield,0,Improved Poise & Damage Negation When Knocked Back by Damage
+7260000,poison,0,Attack power up when facing poison-afflicted enemy
+7260200,sleep,0,Attack power up when facing sleep-afflicted enemy
+7260300,rot,0,Attack power up when facing scarlet rot-afflicted enemy
+7260400,frost,0,Attack power up when facing frostbite-afflicted enemy
+7260600,magic,0,Attacks Create Magic Bursts Versus Sleeping Enemies
+7260700,frost,0,Frostbite in Vicinity Conceals Self
+7260710,poison,0,Poison & Rot in Vicinity Increases Attack Power
+7260900,rot,0,Rot in Vicinity Causes Continuous HP Recovery
+7270100,sparkle,0,[Ironeye] +1 additional Character Skill use
+7280000,sparkle,0,[Ironeye] Extends duration of weak point
+7290000,sparkle,0,[Duchess] Improved Character Skill Attack Power
+7300000,sleep,0,[Duchess] Character Skill inflicts sleep upon enemies
+7310000,sparkle,0,[Raider] Duration of Ultimate Art extended
+7320000,sparkle,0,[Revenant] Ability activation chance increased
+7330000,sword,1,Improved Dagger Attack Power
+7330100,sword,1,Improved Straight Sword Attack Power
+7330200,sword,1,Improved Greatsword Attack Power
+7330300,sword,1,Improved Colossal Sword Attack Power
+7330400,sword,1,Improved Curved Sword Attack Power
+7330500,sword,1,Improved Curved Greatsword Attack Power
+7330600,sword,1,Improved Katana Attack Power
+7330700,sword,1,Improved Twinblade Attack Power
+7330800,sword,1,Improved Thrusting Sword Attack Power
+7330900,sword,0,Improved Heavy Thrusting Sword Attack Power
+7331000,sword,1,Improved Axe Attack Power
+7331100,sword,1,Improved Greataxe Attack Power
+7331200,sword,1,Improved Hammer Attack Power
+7331300,sword,1,Improved Great Hammer Attack Power
+7331400,sword,1,Improved Flail Attack Power
+7331500,sword,1,Improved Spear Attack Power
+7331600,sword,1,Improved Pike Attack Power
+7331700,sword,1,Improved Great Spear Attack Power
+7331800,sword,1,Improved Halberd Attack Power
+7331900,sword,1,Improved Reaper Attack Power
+7332000,sword,1,Improved Fist Attack Power
+7332100,sword,1,Improved Claw Attack Power
+7332200,sword,1,Improved Whip Attack Power
+7332300,sword,1,Improved Colossal Weapon Attack Power
+7332400,bow,1,Improved Bow Attack Power
+7332500,sword,1,Improved Greatbow Attack Power
+7332600,bow,1,Improved Crossbow Attack Power
+7332700,bow,1,Improved Ballista Attack Power
+7340000,heart,1,HP Restoration upon Dagger Attacks
+7340100,heart,1,HP Restoration upon Straight Sword Attacks
+7340200,heart,1,HP Restoration upon Greatsword Attacks
+7340300,heart,1,HP Restoration upon Colossal Sword Attacks
+7340400,heart,1,HP Restoration upon Curved Sword Attacks
+7340500,heart,1,HP Restoration upon Curved Greatsword Attacks
+7340600,heart,1,HP Restoration upon Katana Attacks
+7340700,heart,1,HP Restoration upon Twinblade Attacks
+7340800,heart,1,HP Restoration upon Thrusting Sword Attacks
+7340900,heart,1,HP Restoration upon Heavy Thrusting Sword Attacks
+7341000,heart,1,HP Restoration upon Axe Attacks
+7341100,heart,1,HP Restoration upon Greataxe Attacks
+7341200,heart,1,HP Restoration upon Hammer Attacks
+7341300,heart,1,HP Restoration upon Great Hammer Attacks
+7341400,heart,1,HP Restoration upon Flail Attacks
+7341500,heart,1,HP Restoration upon Spear Attacks
+7341600,heart,1,HP Restoration upon Pike Attacks
+7341700,heart,1,HP Restoration upon Great Spear Attacks
+7341800,heart,1,HP Restoration upon Halberd Attacks
+7341900,heart,1,HP Restoration upon Reaper Attacks
+7342000,heart,1,HP Restoration upon Fist Attacks
+7342100,heart,1,HP Restoration upon Claw Attacks
+7342200,heart,1,HP Restoration upon Whip Attacks
+7342300,heart,1,HP Restoration upon Colossal Weapon Attacks
+7342400,heart,1,HP Restoration upon Bow Attacks
+7342500,heart,1,HP Restoration upon Greatbow Attacks
+7342600,heart,1,HP Restoration upon Crossbow Attacks
+7342700,heart,1,HP Restoration upon Ballista Attacks
+7350000,fp,0,FP Restoration upon Dagger Attacks
+7350100,fp,0,FP Restoration upon Straight Sword Attacks
+7350200,fp,0,FP Restoration upon Greatsword Attacks
+7350300,fp,0,FP Restoration upon Colossal Sword Attacks
+7350400,fp,0,FP Restoration upon Curved Sword Attacks
+7350500,fp,0,FP Restoration upon Curved Greatsword Attacks
+7350600,fp,0,FP Restoration upon Katana Attacks
+7350700,fp,0,FP Restoration upon Twinblade Attacks
+7350800,fp,0,FP Restoration upon Thrusting Sword Attacks
+7350900,fp,0,FP Restoration upon Heavy Thrusting Sword Attacks
+7351000,fp,0,FP Restoration upon Axe Attacks
+7351100,fp,0,FP Restoration upon Greataxe Attacks
+7351200,fp,0,FP Restoration upon Hammer Attacks
+7351300,fp,0,FP Restoration upon Great Hammer Attacks
+7351400,fp,0,FP Restoration upon Flail Attacks
+7351500,fp,0,FP Restoration upon Spear Attacks
+7351600,fp,0,FP Restoration upon Pike Attacks
+7351700,fp,0,FP Restoration upon Great Spear Attacks
+7351800,fp,0,FP Restoration upon Halberd Attacks
+7351900,fp,0,FP Restoration upon Reaper Attacks
+7352000,fp,0,FP Restoration upon Fist Attacks
+7352100,fp,0,FP Restoration upon Claw Attacks
+7352200,fp,0,FP Restoration upon Whip Attacks
+7352300,fp,0,FP Restoration upon Colossal Weapon Attacks
+7352400,fp,0,FP Restoration upon Bow Attacks
+7352500,fp,0,FP Restoration upon Greatbow Attacks
+7352600,fp,0,FP Restoration upon Crossbow Attacks
+7352700,fp,0,FP Restoration upon Ballista Attacks
+7360600,magic,0,Changes compatible armament's sorcery to Magic Glintblade at start of expedition
+7360900,magic,0,Changes compatible armament's sorcery to Carian Greatsword at start of expedition
+7361200,magic,0,Changes compatible armament's sorcery to Night Shard at start of expedition
+7361300,fire,0,Changes compatible armament's sorcery to Magma Shot at start of expedition
+7361500,frost,0,Changes compatible armament's sorcery to Glintstone Icecrag at start of expedition
+7361800,magic,0,Changes compatible armament's sorcery to Gravity Well at start of expedition
+7362100,wand,0,Changes compatible armament's sorcery to Briars of Punishment at start of expedition
+7370000,wand,0,Changes compatible armament's incantation to Blessing's Boon at start of expedition
+7370200,wand,0,Changes compatible armament's incantation to Aspects of the Crucible: Horns at start of expedition
+7370300,wand,0,Changes compatible armament's incantation to Wrath of Gold at start of expedition
+7370400,lightning,0,Changes compatible armament's incantation to Lightning Spear at start of expedition
+7370500,lightning,0,Changes compatible armament's incantation to Lightning Strike at start of expedition
+7370600,fire,0,"Changes compatible armament's incantation to O, Flame! at start of expedition"
+7370800,fire,0,Changes compatible armament's incantation to Black Flame at start of expedition
+7370900,wand,0,Changes compatible armament's incantation to Beast Claw at start of expedition
+7371200,wand,0,Changes compatible armament's incantation to Swarm of Flies at start of expedition
+7371500,wand,0,Changes compatible armament's incantation to Dragonfire at start of expedition
+8000000,heart,1,Increased Maximum HP
+8010000,fp,0,Increased Maximum FP
+8010100,fp,0,Reduced FP Consumption
+8020000,stamina,0,Increased Maximum Stamina
+8020100,stamina,0,Reduced Stamina Consumption
+8020200,stamina,0,Improved Stamina Recovery
+8100000,sword,1,Improved Physical Attack Power
+8100100,magic,1,Improved Magic Attack Power
+8100200,fire,1,Improved Fire Attack Power
+8100300,lightning,1,Improved Lightning Attack Power
+8100400,holy,1,Improved Holy Attack Power
+8110000,poison,0,Attacks Inflict Poison
+8110100,blood,0,Attacks Inflict Blood Loss
+8110200,sleep,0,Attacks Inflict Sleep
+8110300,death,0,Attacks Inflict Death Blight
+8110400,rot,0,Attacks Inflict Rot
+8110500,frost,0,Attacks Inflict Frost
+8110600,madness,0,Attacks Inflict Madness
+8110700,fire,0,Add Fire to Weapon
+8110800,magic,0,Add Magic to Weapon
+8110900,lightning,0,Add Lightning to Weapon
+8111000,holy,0,Add Holy to Weapon
+8120000,sword,0,Improved Stance-Breaking
+8130000,sword,1,Improved Critical Hits
+8140000,sword,0,Improved Guard Breaking
+8150000,sword,0,Attack Boost [Lifeforms Born of Falling Stars]
+8150100,death,0,Attack Boost [Those Who Live in Death]
+8150300,sparkle,0,Attack Boost [Dragons]
+8200000,shield,0,Improved Physical Damage Negation
+8200100,magic,0,Improved Magic Damage Negation
+8200200,fire,0,Improved Fire Damage Negation
+8200300,lightning,0,Improved Lightning Damage Negation
+8200400,holy,0,Improved Holy Damage Negation
+8200500,shield,0,Improved Affinity Damage Negation
+8210000,poison,0,Improved Poison Resistance
+8210100,blood,0,Improved Blood Loss Resistance
+8210200,sleep,0,Improved Sleep Resistance
+8210300,death,0,Improved Death Blight Resistance
+8210400,rot,0,Improved Rot Resistance
+8210500,frost,0,Improved Frost Resistance
+8210600,madness,0,Improved Madness Resistance
+8220000,shield,0,Improved Guarding Ability
+8220001,shield,0,Improved Guarding Ability +1
+8220002,shield,0,Improved Guarding Ability +2
+8230000,shield,0,Improved Poise
+8300000,sword,1,Improved Attack Power when Two-Handing
+8300100,sword,0,Improved Stance-Breaking when Two-Handing
+8310000,sword,1,Attack Up when Wielding Two Armaments
+8310100,sword,0,Improved Stance-Breaking when Wielding Two Armaments
+8320000,sword,0,Improved Chain Attack Finishers
+8320100,sword,1,Improved Charge Attacks
+8320200,shield,0,Strong Attacks Improve Poise
+8320300,sword,0,Improved Jump Attacks
+8320400,shield,0,Dmg Negation Up upon Landing Charge Attacks
+8320500,sword,1,Improved Melee Attack Power
+8320600,sword,0,Improved Dash Attacks
+8320700,stamina,0,Improved Rolling Attacks
+8330000,wand,1,Improved Sorceries
+8330100,wand,1,Improved Incantations
+8330200,wand,0,Improved Charged Sorceries
+8330300,wand,0,Improved Charged Incantation
+8330400,wand,0,Improved Spell Casting Speed
+8330500,wand,0,Extended Spell Duration
+8330600,fp,0,Reduced Spell FP Cost
+8330700,sparkle,0,Communion Grants Anti-Dragon Effect
+8330900,wand,0,Dmg Negation Up While Casting Spells
+8340000,bow,0,Improved Ranged Weapon Attacks
+8340100,bow,0,Projectile Damage Drop-Off Reduced
+8350000,sword,1,Improved Skill Attack Power
+8350100,sword,1,Improved Charged Skill Attack Power
+8350200,fp,0,Reduced Skill FP Cost
+8350300,shield,0,Skill Activation Improves Poise
+8350400,holy,0,Parries Activate Golden Retaliation
+8360000,sparkle,1,Faster Art Gauge Buildup
+8370000,sparkle,1,Character Skill Cooldown Reduction
+8380000,sword,0,Improved Roar & Breath Attacks
+8390000,bow,0,Improved Throwing Pots
+8400000,wand,0,Improved Perfuming Arts
+8410000,stamina,0,Improved Dodging
+8410100,lightning,0,Lightning upon Dodging
+8420000,shield,0,Improved Guard Counters
+8420100,holy,0,Guard Counters Activate Holy Attacks
+8420200,ghost,0,Guard Counters Launch Summoning Attack
+8430000,sword,0,Improved Thrusting Counterattack
+8440000,heart,1,Improved Flask HP Restoration
+8440100,heart,0,Flask Also Heals Allies
+8440200,heart,1,Gradual Restoration by Flask
+8450000,fire,0,Magma Surge Sprint
+8450100,frost,0,Ice Storm Surge Sprint
+8460000,hide,0,Darkness Conceals Caster While Walking
+8460100,fire,0,Savage Pillars of Flame Rise While Walking
+8460200,fire,0,Flame of Frenzy While Walking
+8460300,ghost,0,Wraiths While Walking
+8460400,sparkle,0,Vicious Star Rain Pours While Walking
+8460500,lightning,0,Storm of Red Lightning While Walking
+8500000,coin,0,More Runes From Defeated Enemies
+8510000,coin,0,Improved Item Discovery
+8520000,hide,0,Less Likely to Be Targeted
+8530000,magic,0,Multiple Periodical Glintblades
+8530100,magic,0,Many Periodical Glintblades
+8530200,magic,0,Periodical Giant Glintblades
+8540000,heart,1,Continuous HP Recovery
+8600100,heart,1,HP Restoration upon Landing Attacks
+8600200,fp,0,FP Restoration upon Landing Attacks
+8600300,death,0,Sudden Enemy Death upon Landing Attacks
+8610000,heart,1,HP Restoration upon Successive Attacks
+8610100,fp,0,FP Restoration upon Successive Attacks
+8610200,sword,1,Successive Attacks Boost Attack Power
+8610300,magic,0,Magic Attack Follows Charge Attacks that Land
+8610400,fire,0,Fire Attack Follows Charge Attacks that Land
+8610500,lightning,0,Lightning Follows Charge Attacks that Land
+8610600,holy,0,Holy Attack Follows Charge Attacks that Land
+8610700,sword,0,Successive Attacks Negate Damage
+8620000,fp,0,Taking Damage Restores FP
+8620100,shield,0,Taking Damage Boosts Damage Negation
+8630000,heart,1,Defeating Enemies Restores HP
+8630100,fp,0,Defeating Enemies Restores FP
+8630200,ghost,0,Attacks Summon Wraiths
+8630300,sword,0,Attacks Release Mist of Charm
+8630400,ghost,0,Attacks Call Vengeful Spirits
+8630500,fire,0,Attacks Generate Lava
+8630600,frost,0,Attacks Release Mist of Frost
+8630700,lightning,0,Attacks Unleash Lightning
+8630800,holy,0,Attacks Generate Golden Shockwave
+8640000,heart,1,Critical Hit HP Restoration
+8640100,fp,0,Critical Hit FP Restoration
+8640200,sword,0,Increased Damage After Critical Hit
+8640300,holy,0,Sacred Order upon Holy Critical Hit
+8640400,fire,0,Magma upon Fire Critical Hit
+8640500,lightning,0,Lightning Critical Hit Imbues Armament
+8640600,magic,0,Crystal Shards upon Magic Critical Hit
+8640700,poison,0,Poison Mist upon Poison Critical Hit
+8640800,blood,0,Blood Loss Crit: Thorns of Punishment
+8640900,rot,0,Rot Critical Hit Fires Pest Threads
+8641000,frost,0,Ice Storm upon Critical Hit with Frost
+8641100,fire,0,Madness Crit. Hit Fires Frenzied Flame
+8641200,lightning,0,Death Crit. Hit Calls Death Lightning
+8650000,heart,0,HP Recovery From Successful Guarding
+8650100,fp,0,FP Recovery From Successful Guarding
+8652000,shield,0,Successful Guarding Ups Poise
+8652100,shield,0,Successful Guarding Ups Dmg Negation
+8660000,heart,0,Improved Attack Power at Low HP
+8660101,heart,0,Improved Damage Negation at Low HP
+8660200,blood,0,Critical Hits Inflict Blood Loss
+8660300,holy,0,Creates Holy Ground at Low HP
+8660400,heart,0,Low HP Crit. Hit Fully Restores HP
+8670000,heart,1,Improved Attack Power at Full HP
+8670101,heart,0,Improved Damage Negation at Full HP
+8690000,poison,0,Poison Produces a Mist of Poison
+8690100,madness,0,Madness Produces a Frenzied Burst
+8690200,rot,0,Rot Produces a Mist of Scarlet Rot
+8690300,frost,0,Frostbite Produces a Mist of Frost
+8690400,sleep,0,Sleep Produces a Mist of Sleep
+8700000,poison,0,Poison Increases Attack Power
+8710000,blood,0,Blood Loss Increases Attack Power
+8720000,sleep,0,Sleep Increases Attack Power
+8740000,frost,0,Frostbite Increases Attack Power
+8750000,madness,0,Madness Increases Attack Power
+8760000,bad,0,Reduced Maximum HP
+8760100,bad,0,Reduced Maximum FP
+8760200,bad,0,Reduced Maximum Stamina
+8761000,bad,0,Impaired Physical Damage Negation
+8761100,bad,0,Impaired Affinity Damage Negation
+8762000,bad,0,All Resistances Down
+8763000,bad,0,Reduced Flask HP Restoration
+8764000,bad,0,Surge Sprinting Drains More Stamina
+8765000,bad,0,Ultimate Art Charging Impaired
+8766000,bad,0,Continuous HP Loss
+8770000,bad,0,Night's Tide Damage Increased
+8771000,bad,0,Damage Increased by Night's Encroachment
+8800000,bad,0,Increased Drain on Stamina for Evasion
+8800100,bad,0,Reduced Damage Negation After Evading
+8800200,bad,0,Repeated Evasions Lower Damage Negation
+8801000,bad,0,Reduced Damage Negation for Flask Usages
+8801100,bad,0,Sleep Buildup for Flask Usages
+8801200,bad,0,Madness Buildup for Flask Usages
+8810000,bad,0,Lower Attack When Below Max HP
+8810200,bad,0,Slower Art Gauge When Below Max HP
+8810300,bad,0,Poison Buildup When Below Max HP
+8810400,bad,0,Rot Buildup When Below Max HP
+8811000,bad,0,Max HP Reduces Attack Power
+8811200,bad,0,Max HP Slows Ultimate Art Gauge
+8813100,bad,0,Lower Stamina Impairs Dmg Negation
+8821000,bad,0,Attacks Impaired on Occasion
+8821100,frost,0,Landed Attacks Build Up Frost
+8821200,blood,0,Landed Attacks Build Up Blood Loss
+8830000,bad,0,Ailments Cause Increased Damage
+8831000,bad,0,Near Death Reduces Art Gauge
+8831100,bad,0,Near Death Spills Flask
+8831200,bad,0,Near Death Reduces Max HP
+8880000,frost,0,Ice Storm upon Charge Attacks
+8880100,holy,0,Ring of Light upon Charged Slash
+8880200,fire,0,Black Flames upon Charge Attacks
+8880300,ghost,0,Phantom Attack upon Charge Attacks
+8880400,fire,0,Roaring Flames upon Charged Slash
+8881000,holy,0,Holy Shockwave upon Charge Attacks
+8881100,bow,0,Projectiles upon Charged Strike
+8881200,sword,0,Luring Enemies upon Charge Attacks
+8881300,sword,0,Shockwave upon Charged Strike
+8881400,ghost,0,Phantom Attack upon Charged Strike
+8881500,fire,0,Magma upon Charge Attacks
+8881600,magic,0,Magic Bubbles upon Charged Strike
+8882000,ghost,0,Phantom Attack upon Charged Thrust
+8882100,lightning,0,Lightning upon Charge Attacks
+8882200,sword,0,Acid Mist upon Charged Thrust
+8882300,rot,0,Pest Threads upon Charged Thrust
+8882400,poison,0,Poison Mist upon Charged Thrust
+8882500,sleep,0,Charge Attacks Invoke Sleep Mist
+8883000,bow,0,Projectiles Launched upon Charge Attacks
+8883100,lightning,0,Lightning upon Precision Aiming
+8883200,poison,0,Poison Mist upon Precision Aiming
+8883300,rot,0,Rot Mist upon Precision Aiming
+8883400,blood,0,Bloodflies upon Precision Aiming
+8884000,shield,0,Shielding Improves Damage Negation
+8884100,holy,0,Shielding Invokes Indomitable Vow
+8884200,holy,0,Shielding Creates Holy Ground
+8884300,shield,0,Broken Stance Activates Endure
+8885000,fp,0,Flask Healing Also Restores FP
+8885100,fp,0,Failing to Cast Spell Restores FP
+8885200,wand,0,Continued Guarding Grants Increased Potency of Sorceries/Incantations and Faster Casting
+8920100,sword,1,Improved Affinity Attack Power
+8921400,sword,0,Critical Hits Boost Attack Power
+8960100,sword,0,Changed Strong Attacks
+8960200,sword,0,Strong Jump Attacks Create Shockwave
+9021400,sparkle,0,Power of Night and Flame
+9030900,sparkle,0,Power of Dark Moon
+9031000,sparkle,0,Power of the Greater Will
+9031400,sparkle,0,Power of the Blasphemous
+9031500,sparkle,0,Power of House Marais
+9031700,sparkle,0,Power of the Golden Order
+9040200,sparkle,0,Power of Destined Death
+9040500,sparkle,0,Power of the Starscourge
+9040800,sparkle,0,Power of Destruction
+9041000,sparkle,0,Power of Vengeance
+9060400,sparkle,0,Power of the Dragonlord
+9071000,sparkle,0,Power of Despair
+9081000,sparkle,0,Power of the Omen King
+9090200,sparkle,0,Power of the Undefeated
+9111500,sparkle,0,Power of the Queen
+9122000,sparkle,0,Power of the Blasphemous
+9130300,sparkle,0,Power of the Lightless Void
+9150400,sparkle,0,Power of the Golden Lineage
+9151100,sparkle,0,Power of the Ancestral Spirit
+9160900,sparkle,0,Power of the Great Ancient Dragon
+9170100,sparkle,0,Power of the Blood Lord
+9200600,sparkle,0,Power of the Giant
+9210600,sparkle,0,Power of the Flying Dragon
+9230500,sparkle,0,Power of the First Lord
+9330900,sparkle,0,Power of Full Moon
+9420000,sparkle,0,Power of the General
+9990100,sparkle,0,The Wylder's Grief
+9990200,sparkle,0,The Guardian's Grief
+9990300,sparkle,0,The Ironeye's Grief
+9990400,sparkle,0,The Duchess' Grief
+9990500,sparkle,0,The Raider's Grief
+9990600,sparkle,0,The Revenant's Grief
+9990700,sparkle,0,The Recluse's Grief
+9990800,sparkle,0,The Executor's Grief
+9990900,sparkle,0,The Scholar's Grief
+9991000,sparkle,0,The Undertaker's Grief
+18000000,heart,1,Increased Maximum HP
+18010000,fp,0,Increased Maximum FP
+18010100,fp,0,Reduced FP Consumption
+18020000,stamina,0,Increased Maximum Stamina
+18020200,stamina,0,Improved Stamina Recovery
+18100000,sword,1,Physical Attack Up
+18100500,sword,1,Improved Affinity Attack Power
+18120000,sword,0,Improved Stance-Breaking
+18200000,shield,0,Improved Physical Damage Negation
+18200500,shield,0,Improved Affinity Damage Negation
+18210700,shield,0,All Resistances Up
+18230000,shield,0,Improved Poise
+18330103,wand,1,Improved Sorceries & Incantations
+18330500,wand,0,Increased Sorcery & Incantation Duration
+18330700,sparkle,0,Communion Grants Anti-Dragon Effect
+18350400,holy,0,Successful Parries Activate Golden Retaliation
+18420100,holy,0,Guard Counters Activate Holy Attacks
+18420200,ghost,0,Guard Counters Launch Summoning Attack
+18430000,sword,0,Improved Thrusting Counterattack
+18440000,heart,1,Improved Flask HP Restoration
+18500000,coin,0,More Runes From Defeated Enemies
+18640000,heart,1,Critical Hit HP Restoration
+18640100,fp,0,Critical Hit FP Restoration
+18640200,sword,0,Increased Damage After Critical Hit
+18650000,heart,0,HP Recovery From Successful Guarding
+18650100,fp,0,FP Recovery From Successful Guarding
+18660200,blood,0,Critical Hits Inflict Blood Loss
+18660300,holy,0,Creates Holy Ground at Low HP
+18700000,poison,0,Poison & Rot Trigger Continuous HP Recovery
+18710000,blood,0,Blood Loss in Vicinity Increases Attack Power
+19700000,heart,0,Vigor
+19700010,fp,0,Mind
+19700020,stamina,0,Endurance
+19700030,muscle,0,Strength
+19700040,muscle,0,Dexterity
+19700050,wand,0,Intelligence
+19700060,wand,0,Faith
+19700070,muscle,0,Arcane
+19700080,sparkle,1,Character Skill Cooldown Reduction
+19700090,sparkle,1,Ultimate Art Auto Charge
+19700100,shield,0,Poise
+19799999,sparkle,0,All Options

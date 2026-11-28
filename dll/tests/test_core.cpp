@@ -1,0 +1,247 @@
+// Unit tests for the platform independent core. Run: make test
+#include <cassert>
+#include <cstdio>
+#include <cstring>
+#include <fstream>
+#include <map>
+#include <set>
+#include <sstream>
+
+#include "../src/core.hpp"
+#include "fmg_test_util.hpp"
+
+using namespace spectacles;
+using namespace testutil;
+
+static int failures = 0;
+#define CHECK(cond)                                                       \
+    do {                                                                  \
+        if (!(cond)) {                                                    \
+            std::fprintf(stderr, "%s:%d: CHECK failed: %s\n", __FILE__, __LINE__, #cond); \
+            failures++;                                                   \
+        }                                                                 \
+    } while (0)
+
+static std::string read_text(const char* path) {
+    std::ifstream f(path, std::ios::binary);
+    std::stringstream ss;
+    ss << f.rdbuf();
+    return ss.str();
+}
+
+int main(int argc, char** argv) {
+    // ---- header / parse
+    std::map<int32_t, std::u16string> names = {
+        {310000, u"Increased Maximum HP"}, {310100, u"Increased Maximum FP"},
+        {320200, u"Improved Fire Attack Power"}, {320201, u"Impaired Physical Damage Negation"},
+        {7000000, u"Vigor +1"}, {7000001, u"Vigor +2"}, {7000002, u""},
+        {8000000, u"Some effect\nwith two lines"},
+    };
+    for (int i = 0; i < 20; i++) names[9000000 + i] = u"Filler effect";
+    auto bytes = make_fmg(names);
+    FmgHeader h;
+    CHECK(parse_fmg_header(bytes.data(), bytes.size(), h));
+    CHECK(h.group_count == 6);
+    Fmg fmg;
+    std::string why;
+    CHECK(parse_fmg(bytes.data(), bytes.size(), fmg, &why));
+    CHECK(fmg.slot_of(320201) >= 0);
+    CHECK(fmg.slot_of(320202) == -1);
+    std::u16string s;
+    CHECK(fmg.string_at(fmg.slot_of(320200), s) && s == u"Improved Fire Attack Power");
+    CHECK(!fmg.string_at(fmg.slot_of(7000002), s));  // null entry
+
+    // corrupt variants are refused
+    {
+        auto b = bytes;
+        b[2] = 1;
+        CHECK(!parse_fmg_header(b.data(), b.size(), h));
+        b = bytes;
+        uint32_t bad = 5;
+        std::memcpy(&b[0x28], &bad, 4);  // first group index must be 0
+        Fmg f2;
+        CHECK(!parse_fmg(b.data(), b.size(), f2));
+    }
+
+    // ---- effects + config
+    std::string csv =
+        "# comment\n"
+        "text_id,icon,great,name\n"
+        "310000,heart,1,Increased Maximum HP\n"
+        "310100,fp,0,Increased Maximum FP\n"
+        "320200,fire,1,\"Improved Fire Attack Power, with comma\"\n"
+        "320201,bad,0,Impaired Physical Damage Negation\n"
+        "7000000,heart,1,Vigor +1\n"
+        "7000001,heart,1,Vigor +2\n"
+        "7000002,heart,0,\n"
+        "8000000,none,0,nothing\n";
+    for (int i = 0; i < 20; i++) csv += std::to_string(9000000 + i) + ",sword,0,Filler\n";
+    std::vector<std::string> warn;
+    auto effects = parse_effects(csv, &warn);
+    CHECK(warn.empty());
+    CHECK(effects.size() == 27);  // the "none" row is dropped
+    CHECK(effects[320200].icon == "fire" && effects[320200].great);
+
+    Config cfg = default_config();
+    parse_config("[general]\nmode = both\nimage_size = 48\ncolor.fire = #123456\nbogus = 1\n", cfg, &warn);
+    CHECK(cfg.image_size == 48);
+    CHECK(cfg.colors["fire"] == "#123456");
+    CHECK(warn.size() == 1);
+
+    // ---- classification
+    auto never = [](int64_t) { return false; };
+    Classification c = classify_fmg(fmg, effects, cfg, never);
+    CHECK(c.kind == FmgKind::EffectTable);
+    CHECK(c.exact_names == 5);
+    {
+        std::vector<Classification> v = {c};
+        decide_kinds(v, cfg);
+        CHECK(v[0].kind == FmgKind::EffectNames);
+    }
+
+    // descriptions: same ids, long strings
+    std::map<int32_t, std::u16string> desc;
+    for (auto& kv : names)
+        if (!kv.second.empty())
+            desc[kv.first] = kv.second + u" raises something a lot when you do the thing for a long time.";
+    auto dbytes = make_fmg(desc);
+    Fmg dfmg;
+    CHECK(parse_fmg(dbytes.data(), dbytes.size(), dfmg));
+    {
+        // names and descriptions found together: the shorter one is the names,
+        // whatever the language (simulate non-English: no exact name matches)
+        Classification dn = classify_fmg(dfmg, effects, cfg, never);
+        CHECK(dn.kind == FmgKind::EffectTable);
+        Classification nn = c;
+        nn.exact_names = 0;
+        std::vector<Classification> v = {dn, nn};
+        decide_kinds(v, cfg);
+        CHECK(v[0].kind == FmgKind::EffectDescriptions);
+        CHECK(v[1].kind == FmgKind::EffectNames);
+        // English: exact names win even if lengths were confusing
+        Classification en = c;
+        en.median_length = 500;
+        en.exact_names = 20;
+        v = {dn, en};
+        decide_kinds(v, cfg);
+        CHECK(v[1].kind == FmgKind::EffectNames);
+        CHECK(v[0].kind == FmgKind::EffectDescriptions);
+    }
+
+    // an unrelated table is left alone
+    std::map<int32_t, std::u16string> other;
+    for (int i = 0; i < 50; i++) other[100 + i] = u"Weapon name";
+    auto obytes = make_fmg(other);
+    Fmg ofmg;
+    CHECK(parse_fmg(obytes.data(), obytes.size(), ofmg));
+    CHECK(classify_fmg(ofmg, effects, cfg, never).kind == FmgKind::Unknown);
+
+    // key icon image name table is recognised (for the log)
+    std::map<int32_t, std::u16string> kg;
+    for (int i = 0; i < 30; i++) kg[2000 + i] = u"KG_Key_A";
+    auto kbytes = make_fmg(kg);
+    Fmg kfmg;
+    CHECK(parse_fmg(kbytes.data(), kbytes.size(), kfmg));
+    CHECK(classify_fmg(kfmg, effects, cfg, never).kind == FmgKind::TextEmbedImageNames);
+
+    // ---- markup
+    {
+        Config img = cfg;
+        img.mode = Mode::Image;
+        std::string pre = prefix_for(img, effects[320200]);
+        CHECK(pre == "<img src='img://SB_Spectacles_fire' width='48' height='48' vspace='-10'/>"
+                     "<img src='img://SB_Spectacles_great' width='48' height='48' vspace='-10'/> ");
+        CHECK(suffix_for(img, effects[320200]).empty());
+        Config txt = cfg;
+        txt.mode = Mode::Text;
+        CHECK(prefix_for(txt, effects[310100]) == "<font color='#6FB2FF'>");
+        CHECK(suffix_for(txt, effects[310100]) == "</font>");
+        CHECK(prefix_for(txt, effects[310000]) == "<font color='#FFD000'>*</font> <font color='#FF6B8A'>");
+    }
+
+    // ---- patch end to end, the way main_win.cpp does it
+    {
+        std::vector<uint8_t> mem = bytes;
+        size_t fmg_size = mem.size();
+        mem.resize(fmg_size + 64 * 1024, 0);  // room for "our" strings after the FMG
+        size_t arena = fmg_size + 16;
+        auto ours = [&](int64_t v) { return v >= int64_t(fmg_size); };
+        Fmg live;
+        CHECK(parse_fmg(mem.data(), fmg_size, live));
+        auto plan = plan_patch(live, effects, cfg, ours);
+        CHECK(plan.size() == 26);  // 27 effects, minus the null entry
+        for (auto& p : plan) {
+            size_t at = arena;
+            for (char16_t ch : p.text) {
+                mem[arena++] = uint8_t(ch & 0xFF);
+                mem[arena++] = uint8_t(ch >> 8);
+            }
+            mem[arena++] = 0;
+            mem[arena++] = 0;
+            int64_t v = int64_t(at);
+            std::memcpy(&mem[live.slot_position(p.slot)], &v, 8);
+        }
+        std::u16string fire = game_lookup(mem.data(), 320200);
+        CHECK(fire.find(u"SB_Spectacles_fire") != std::u16string::npos);
+        CHECK(fire.find(u"SB_Spectacles_great") != std::u16string::npos);
+        CHECK(fire.find(u"Improved Fire Attack Power</font>") != std::u16string::npos);
+        CHECK(game_lookup(mem.data(), 7000002) == u"<null>");
+        CHECK(game_lookup(mem.data(), 8000000) == u"Some effect\nwith two lines");  // icon none: untouched
+
+        // a second pass changes nothing (no double icons)
+        Fmg again;
+        CHECK(parse_fmg(mem.data(), fmg_size, again));
+        CHECK(plan_patch(again, effects, cfg, ours).empty());
+        std::vector<Classification> v = {classify_fmg(again, effects, cfg, ours)};
+        CHECK(v[0].kind == FmgKind::EffectTable && v[0].already_ours == 26);
+        decide_kinds(v, cfg);
+        CHECK(v[0].kind == FmgKind::EffectNames);
+    }
+
+    // ---- a table whose slots were turned into absolute pointers
+    {
+        std::vector<uint8_t> mem = bytes;
+        const uint64_t base = 0x7ff600000000ull;
+        Fmg rel;
+        CHECK(parse_fmg(mem.data(), mem.size(), rel, nullptr, base));
+        CHECK(!rel.absolute);
+        for (uint32_t i = 0; i < rel.header.string_count; i++) {
+            uint64_t v;
+            std::memcpy(&v, &mem[rel.slot_position(i)], 8);
+            if (v) v += base;
+            std::memcpy(&mem[rel.slot_position(i)], &v, 8);
+        }
+        Fmg abs;
+        CHECK(parse_fmg(mem.data(), mem.size(), abs, nullptr, base));
+        CHECK(abs.absolute);
+        std::u16string t;
+        CHECK(abs.string_at(abs.slot_of(320200), t) && t == u"Improved Fire Attack Power");
+        CHECK(abs.value_for(base + 0x1000) == int64_t(base + 0x1000));
+        CHECK(rel.value_for(base + 0x1000) == 0x1000);
+        auto none = [](int64_t) { return false; };
+        CHECK(plan_patch(abs, effects, cfg, none).size() == 26);
+    }
+
+    // ---- the real effects.csv shipped with the mod
+    if (argc > 1) {
+        std::string real = read_text(argv[1]);
+        std::vector<std::string> w;
+        auto e = parse_effects(real, &w);
+        CHECK(w.empty());
+        CHECK(e.size() > 900);
+        std::set<std::string> icons;
+        for (auto& kv : e) icons.insert(kv.second.icon);
+        std::printf("real effects.csv: %zu effects, %zu icons\n", e.size(), icons.size());
+        CHECK(e.count(320200) && e[320200].icon == "fire");
+    }
+
+    // ---- utf8 <-> utf16
+    CHECK(utf16_to_utf8(utf8_to_utf16("Améliorée ★ 火")) == "Améliorée ★ 火");
+
+    if (failures) {
+        std::fprintf(stderr, "%d check(s) failed\n", failures);
+        return 1;
+    }
+    std::printf("all core tests passed\n");
+    return 0;
+}

@@ -1,0 +1,15 @@
+profileVersion = "v1"
+
+# Nightreign Spectacles: big icons next to weapon (and relic) effects.
+# Double-click this file to start the game with the mod (needs ME3).
+
+[[supports]]
+game = "nightreign"
+
+# The menu files with the icon pictures (made by spectacles-builder.exe).
+[[packages]]
+path = 'files'
+
+# Puts the icons in front of the effect names while the game runs.
+[[natives]]
+path = 'spectacles.dll'

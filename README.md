@@ -25,6 +25,12 @@ You need [ME3](https://me3.help) (Mod Engine 3).
 
 `README.txt` inside the zip has the same steps plus troubleshooting.
 
+**Undo:** nothing to restore. The builder only reads the game archives and writes
+into the mod's own `files` folder (it refuses to write anywhere inside the game
+folder); start the game from Steam to play unmodded, or run `uninstall.bat` to
+delete the generated files. Re-running the builder always starts from the
+original archives, so it can't build on top of its own output.
+
 ## How it works
 
 Two pieces, because the text and the pictures live in different game files:

@@ -114,6 +114,10 @@ func run(gameDir, outDir, fromDir string, dump bool) error {
 		}
 	}
 
+	if gameDir != "" && isInside(outDir, normaliseGameDir(gameDir)) {
+		return fmt.Errorf("refusing to write into the game folder (%s); the mod's files must live outside it", outDir)
+	}
+
 	cells, err := parseAtlasTXT(atlasTXT)
 	if err != nil {
 		return err
@@ -343,6 +347,17 @@ func verifyPair(layoutDCX, texDCX []byte, icons int, oo compressor) error {
 		return errors.New("our texture is missing")
 	}
 	return nil
+}
+
+// isInside reports whether path p is dir or somewhere below it.
+func isInside(p, dir string) bool {
+	ap, err1 := filepath.Abs(p)
+	ad, err2 := filepath.Abs(dir)
+	if err1 != nil || err2 != nil {
+		return false
+	}
+	rel, err := filepath.Rel(ad, ap)
+	return err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator))
 }
 
 // normaliseGameDir accepts the Game folder, its parent, or nightreign.exe.

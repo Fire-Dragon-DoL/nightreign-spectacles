@@ -414,3 +414,18 @@ func TestRunFromDir(t *testing.T) {
 	}
 	t.Log(log.String())
 }
+
+func TestRefusesToWriteIntoGameFolder(t *testing.T) {
+	game := t.TempDir()
+	os.WriteFile(filepath.Join(game, "Data0.bhd"), []byte("x"), 0o644)
+	var log bytes.Buffer
+	logw = &log
+	defer func() { logw = os.Stdout }()
+	err := run(game, filepath.Join(game, "files"), t.TempDir(), false)
+	if err == nil || !strings.Contains(err.Error(), "refusing") {
+		t.Fatalf("expected refusal, got %v", err)
+	}
+	if !isInside(filepath.Join(game, "a", "b"), game) || isInside(t.TempDir(), game) {
+		t.Fatal("isInside")
+	}
+}

@@ -43,12 +43,12 @@ zip: $(BUILD)/spectacles.dll $(BUILD)/spectacles-builder.exe $(BUILD)/spectacles
 	rm -rf $(STAGE) && mkdir -p $(STAGE)/extras $(STAGE)/files dist
 	cp $(BUILD)/spectacles.dll $(BUILD)/spectacles-builder.exe $(STAGE)/
 	cp $(BUILD)/spectacles-selftest.exe $(STAGE)/extras/
-	cp mod/spectacles.me3 mod/spectacles.ini mod/selftest.bat $(STAGE)/
+	cp mod/spectacles.me3 mod/spectacles.ini mod/selftest.bat mod/uninstall.bat $(STAGE)/
 	cp mod/files/README.txt $(STAGE)/files/
 	cp mod/README.txt $(STAGE)/README.txt
 	cp data/effects.csv $(STAGE)/effects.csv
 	cp icons/legend.png $(STAGE)/what-the-pictures-mean.png
-	cd $(STAGE) && sed -i 's/$$/\r/' README.txt spectacles.ini spectacles.me3 selftest.bat files/README.txt
+	cd $(STAGE) && sed -i 's/$$/\r/' README.txt spectacles.ini spectacles.me3 selftest.bat uninstall.bat files/README.txt
 	rm -f $(ZIP)
 	cd $(BUILD) && zip -r -9 -q ../$(ZIP) $(NAME)
 	@echo "built $(ZIP)"

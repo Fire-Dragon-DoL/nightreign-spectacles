@@ -33,5 +33,14 @@ IF SOMETHING LOOKS WRONG
   (any text editor or Excel): change the "icon" column, or set "great" to 1.
 * selftest.bat checks the mod works on your PC without starting the game.
 
-The mod only changes text and menu pictures, only on your PC, and ME3 keeps
-the game offline. Uninstall: just stop using spectacles.me3.
+UNINSTALL / UNDO
+----------------
+The mod never changes your game folder. spectacles-builder.exe only READS the
+game's archives and writes its own copies into the "files" folder here; ME3
+uses them only when you start the game through spectacles.me3.
+* Play without the mod: start the game from Steam as usual.
+* Remove the icon files: run uninstall.bat (or delete files\menu).
+* Remove everything: delete this folder.
+Running the builder twice is safe: it always starts from the game's original
+archives, never from its own output, and refuses to write inside the game
+folder.

@@ -141,7 +141,9 @@ func runWith(gameDir, outDir, fromDir string, dump bool, iconsDir string) error 
 		if len(custom) > 0 {
 			var merged []string
 			full, cells, merged = mergeIcons(full, cells, custom)
-			logf("Using %d picture(s) from %s", len(custom), iconsDir)
+			if len(merged) == 0 {
+				logf("my-icons holds only the original pictures: nothing replaced")
+			}
 			for _, n := range merged {
 				logf("  %s", n)
 			}

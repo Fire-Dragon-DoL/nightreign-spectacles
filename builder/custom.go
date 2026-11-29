@@ -113,6 +113,35 @@ func fitSquare(src image.Image, size int) *image.NRGBA {
 	return out
 }
 
+// sameImage: equal pixels (within rounding), ignoring colour under full transparency.
+func sameImage(a, b *image.NRGBA) bool {
+	if a.Bounds() != b.Bounds() {
+		return false
+	}
+	for i := 0; i+3 < len(a.Pix); i += 4 {
+		da, db := a.Pix[i+3], b.Pix[i+3]
+		if diff(da, db) > 2 {
+			return false
+		}
+		if da == 0 && db == 0 {
+			continue
+		}
+		for k := 0; k < 3; k++ {
+			if diff(a.Pix[i+k], b.Pix[i+k]) > 2 {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+func diff(x, y byte) int {
+	if x > y {
+		return int(x - y)
+	}
+	return int(y - x)
+}
+
 // mergeIcons builds the final sheet: built-in icons, replaced or extended by
 // custom ones, 8 per row.
 func mergeIcons(sheet *image.NRGBA, cells []iconCell, custom map[string]*image.NRGBA) (*image.NRGBA, []iconCell, []string) {
@@ -124,13 +153,15 @@ func mergeIcons(sheet *image.NRGBA, cells []iconCell, custom map[string]*image.N
 	var notes []string
 	seen := map[string]bool{}
 	for _, c := range cells {
-		if im, ok := custom[c.name]; ok {
+		cut := image.NewNRGBA(image.Rect(0, 0, c.w, c.h))
+		draw.Draw(cut, cut.Bounds(), sheet, image.Pt(c.x, c.y), draw.Src)
+		builtin := fitSquare(cut, cellSize)
+		if im, ok := custom[c.name]; ok && !sameImage(im, builtin) {
 			list = append(list, icon{c.name, im})
 			notes = append(notes, "your picture replaces: "+c.name)
 		} else {
-			cut := image.NewNRGBA(image.Rect(0, 0, c.w, c.h))
-			draw.Draw(cut, cut.Bounds(), sheet, image.Pt(c.x, c.y), draw.Src)
-			list = append(list, icon{c.name, fitSquare(cut, cellSize)})
+			// not replaced, or my-icons still holds the original picture
+			list = append(list, icon{c.name, builtin})
 		}
 		seen[c.name] = true
 	}

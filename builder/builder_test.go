@@ -10,6 +10,7 @@ import (
 	"encoding/pem"
 	"fmt"
 	"image"
+	"image/draw"
 	"image/png"
 	"math/big"
 	"os"
@@ -470,6 +471,21 @@ func TestCustomIcons(t *testing.T) {
 	if sheet.Pix[sheet.PixOffset(d.x+64, d.y+2)+3] != 0 || sheet.Pix[sheet.PixOffset(d.x+64, d.y+64)+3] == 0 {
 		t.Fatal("dragon not fitted/centred")
 	}
+	// the shipped originals in my-icons change nothing and are not reported
+	orig := t.TempDir()
+	for _, c := range cells {
+		cut := image.NewNRGBA(image.Rect(0, 0, c.w, c.h))
+		draw.Draw(cut, cut.Bounds(), full, image.Pt(c.x, c.y), draw.Src)
+		f, _ := os.Create(filepath.Join(orig, c.name+".png"))
+		png.Encode(f, cut)
+		f.Close()
+	}
+	oc, _, _ := loadCustomIcons(orig)
+	_, oCells, oNotes := mergeIcons(full, cells, oc)
+	if len(oNotes) != 0 || len(oCells) != len(cells) {
+		t.Fatalf("originals reported as changes: %v", oNotes)
+	}
+
 	// many icons grow the sheet
 	many := map[string]*image.NRGBA{}
 	for i := 0; i < 20; i++ {

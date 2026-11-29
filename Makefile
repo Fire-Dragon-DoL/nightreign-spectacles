@@ -8,7 +8,7 @@
 # Needs: x86_64-w64-mingw32-g++ (mingw-w64), go >= 1.24, zip.
 # On Debian/Ubuntu: apt install g++-mingw-w64-x86-64-posix golang zip
 
-VERSION ?= 0.1.9
+VERSION ?= 0.1.10
 NAME    := nightreign-spectacles
 BUILD   := build
 STAGE   := $(BUILD)/$(NAME)
@@ -46,6 +46,7 @@ zip: $(BUILD)/spectacles.dll $(BUILD)/spectacles-builder.exe $(BUILD)/spectacles
 	cp mod/spectacles.me3 mod/spectacles.ini mod/selftest.bat mod/uninstall.bat $(STAGE)/
 	cp mod/files/README.txt $(STAGE)/files/
 	cp mod/my-icons/README.txt $(STAGE)/my-icons/
+	cp icons/png/*.png $(STAGE)/my-icons/
 	cp mod/README.txt $(STAGE)/README.txt
 	cp data/effects.csv $(STAGE)/effects.csv
 	cp data/powers.csv $(STAGE)/powers.csv

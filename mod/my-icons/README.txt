@@ -1,3 +1,7 @@
+This folder comes with all the built-in icons, so you can see their names
+(fire.png, heart.png, great.png = the gold star, bad.png = the red X, ...).
+Leaving them here changes nothing.
+
 Put your own pictures here as PNG files, then run spectacles-builder.exe again.
 
 * fire.png, heart.png, great.png, ... (same name as a built-in icon)

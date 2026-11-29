@@ -167,9 +167,12 @@ void decide_kinds(std::vector<Classification>& tables, const Config& cfg);
 
 // Decides what an FMG is. `already_ours(slot_value)` tells whether a slot
 // already points to text this mod wrote (those count as matched names).
+// sparse = false: an effect table (nearly every id of the FMG is in `effects`).
+// sparse = true:  a big table (like item names) that contains nearly all of
+//                 `effects` among many other ids (used for Dormant Powers).
 template <class Ours>
 Classification classify_fmg(const Fmg& fmg, const std::unordered_map<int32_t, Effect>& effects,
-                            const Config& cfg, Ours already_ours);
+                            const Config& cfg, Ours already_ours, bool sparse = false);
 
 struct PatchItem {
     int32_t id;
@@ -187,7 +190,7 @@ std::vector<PatchItem> plan_patch(const Fmg& fmg, const std::unordered_map<int32
 
 template <class Ours>
 Classification classify_fmg(const Fmg& fmg, const std::unordered_map<int32_t, Effect>& effects,
-                            const Config& cfg, Ours already_ours) {
+                            const Config& cfg, Ours already_ours, bool sparse) {
     (void)cfg;
     Classification c;
     std::vector<size_t> lengths;
@@ -217,9 +220,14 @@ Classification classify_fmg(const Fmg& fmg, const std::unordered_map<int32_t, Ef
         c.kind = FmgKind::TextEmbedImageNames;
         return c;
     }
-    if (c.total_ids < 10) return c;
-    // Effect tables: nearly every id is one of ours.
-    if (c.matched_ids * 10 < c.total_ids * 9) return c;
+    if (sparse) {
+        // must hold (nearly) all of the list, and the list must be meaningful
+        if (effects.size() < 10 || c.matched_ids * 10 < effects.size() * 8) return c;
+    } else {
+        if (c.total_ids < 10) return c;
+        // Effect tables: nearly every id is one of ours.
+        if (c.matched_ids * 10 < c.total_ids * 9) return c;
+    }
     if (!lengths.empty()) {
         std::vector<size_t> sorted = lengths;
         std::nth_element(sorted.begin(), sorted.begin() + sorted.size() / 2, sorted.end());

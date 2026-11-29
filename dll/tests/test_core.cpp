@@ -270,6 +270,46 @@ int main(int argc, char** argv) {
         CHECK(e.count(320200) && e[320200].icon == "fire");
     }
 
+    // ---- Dormant Powers: a few ids inside a big item-name table
+    {
+        std::map<int32_t, std::u16string> goods, info;
+        for (int i = 0; i < 300; i++) {
+            goods[100 + i] = u"Some Item";
+            info[100 + i] = u"A long explanation of what this item does when you use it.";
+        }
+        std::unordered_map<int32_t, Effect> powers;
+        for (int i = 0; i < 20; i++) {
+            int32_t id = 8000000 + i * 100;
+            goods[id] = u"Improved Thing";
+            info[id] = u"Improves the thing by a lot, for the rest of the expedition.";
+            powers[id] = Effect{"shield", i == 0, u"Improved Thing"};
+        }
+        auto gb = make_fmg(goods), ib = make_fmg(info);
+        Fmg gf, inf;
+        CHECK(parse_fmg(gb.data(), gb.size(), gf) && parse_fmg(ib.data(), ib.size(), inf));
+        auto never2 = [](int64_t) { return false; };
+        // not an effect table in the normal sense...
+        CHECK(classify_fmg(gf, powers, cfg, never2).kind == FmgKind::Unknown);
+        // ...but it holds the whole powers list
+        Classification g = classify_fmg(gf, powers, cfg, never2, true);
+        Classification d = classify_fmg(inf, powers, cfg, never2, true);
+        CHECK(g.kind == FmgKind::EffectTable && g.matched_ids == 20 && g.exact_names == 20);
+        std::vector<Classification> v = {d, g};
+        decide_kinds(v, cfg);
+        CHECK(v[0].kind == FmgKind::EffectDescriptions && v[1].kind == FmgKind::EffectNames);
+        auto plan = plan_patch(gf, powers, cfg, never2);
+        CHECK(plan.size() == 20);  // only the powers, never the other items
+        // a table missing most of the list is not taken
+        std::unordered_map<int32_t, Effect> more = powers;
+        for (int i = 0; i < 20; i++) more[9000000 + i] = Effect{"fire", false, {}};
+        CHECK(classify_fmg(gf, more, cfg, never2, true).kind == FmgKind::Unknown);
+        // the real powers.csv parses
+        if (argc > 2) {
+            auto real = parse_effects(read_text(argv[2]));
+            CHECK(real.size() == 59 && real[8200000].icon == "shield");
+        }
+    }
+
     // ---- utf8 <-> utf16
     CHECK(utf16_to_utf8(utf8_to_utf16("Améliorée ★ 火")) == "Améliorée ★ 火");
 

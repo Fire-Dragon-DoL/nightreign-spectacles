@@ -8,7 +8,7 @@
 # Needs: x86_64-w64-mingw32-g++ (mingw-w64), go >= 1.24, zip.
 # On Debian/Ubuntu: apt install g++-mingw-w64-x86-64-posix golang zip
 
-VERSION ?= 0.1.8
+VERSION ?= 0.1.9
 NAME    := nightreign-spectacles
 BUILD   := build
 STAGE   := $(BUILD)/$(NAME)
@@ -48,6 +48,7 @@ zip: $(BUILD)/spectacles.dll $(BUILD)/spectacles-builder.exe $(BUILD)/spectacles
 	cp mod/my-icons/README.txt $(STAGE)/my-icons/
 	cp mod/README.txt $(STAGE)/README.txt
 	cp data/effects.csv $(STAGE)/effects.csv
+	cp data/powers.csv $(STAGE)/powers.csv
 	cp icons/legend.png $(STAGE)/what-the-pictures-mean.png
 	cd $(STAGE) && sed -i 's/$$/\r/' README.txt spectacles.ini spectacles.me3 selftest.bat uninstall.bat files/README.txt my-icons/README.txt
 	rm -f $(ZIP)
@@ -58,9 +59,9 @@ test:
 	@mkdir -p $(BUILD)
 	$(CXX) -std=c++17 -Wall -Wextra -O1 -g -fsanitize=address,undefined -o $(BUILD)/test_core \
 		dll/tests/test_core.cpp dll/src/core.cpp
-	$(BUILD)/test_core data/effects.csv
+	$(BUILD)/test_core data/effects.csv data/powers.csv
 	cd builder && go vet ./... && go test ./...
-	python3 -I -m py_compile tools/gen_effects.py icons/make_icons.py
+	python3 -I -m py_compile tools/gen_effects.py tools/gen_powers.py icons/make_icons.py
 
 icons:
 	python3 -I icons/make_icons.py

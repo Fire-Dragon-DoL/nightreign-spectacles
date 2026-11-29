@@ -67,6 +67,10 @@ ME3 loads them instead of the originals. The game's text renderer resolves
   heart fp stamina sparkle wand bow hide coin shield muscle sword gift bad none) or set
   `great` to `1` for a gold star. Regenerate from game data with
   `tools/gen_effects.py` (see the script's help for the inputs).
+* `powers.csv` - same format, for Dormant Powers (the boss-globe rewards such as
+  "Improved Physical Damage Negation"). They are items, so their names live in the
+  item-name table; the DLL recognises that table because it holds this whole list,
+  and only these ids are touched. Regenerate with `tools/gen_powers.py`.
 * `my-icons/` (next to the builder) - your own PNGs. `fire.png` replaces the fire
   icon, any other name (`dragon.png`) adds a new icon usable in `effects.csv`.
   Re-run the builder afterwards; pictures are fitted to 128×128.

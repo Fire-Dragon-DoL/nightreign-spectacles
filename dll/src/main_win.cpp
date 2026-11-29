@@ -233,16 +233,17 @@ std::vector<Found> scan_for_fmgs(size_t& scanned_bytes) {
 }
 
 Config g_cfg;
-std::unordered_map<int32_t, Effect> g_effects;
+std::unordered_map<int32_t, Effect> g_effects;  // effects.csv: weapon/relic effect names
+std::unordered_map<int32_t, Effect> g_powers;   // powers.csv: Dormant Powers (item names)
 std::set<std::pair<uintptr_t, uint32_t>> g_logged;  // FMGs already described in the log
 size_t g_total_patched = 0;
 bool g_dumped_embed = false;
 
 const char* kind_name(FmgKind k) {
     switch (k) {
-        case FmgKind::EffectNames: return "effect names (patched)";
-        case FmgKind::EffectTable: return "effect table";
-        case FmgKind::EffectDescriptions: return "effect descriptions (left alone)";
+        case FmgKind::EffectNames: return "names (patched)";
+        case FmgKind::EffectTable: return "table";
+        case FmgKind::EffectDescriptions: return "descriptions (left alone)";
         case FmgKind::TextEmbedImageNames: return "text-embedded image names";
         default: return "other";
     }
@@ -376,6 +377,8 @@ void run_probe(const std::string& text) {
 }
 
 struct Candidate {
+    const std::unordered_map<int32_t, Effect>* list = nullptr;
+    const char* what = "effect";
     Found found;
     std::unique_ptr<Scratch> copy;
     Fmg fmg;
@@ -410,7 +413,7 @@ size_t patch_names(Candidate& t) {
     SecureZeroMemory(hdr, sizeof hdr);  // never leave an FMG header lying around for the next scan
     if (!same) return 0;
 
-    std::vector<PatchItem> plan = plan_patch(t.fmg, g_effects, g_cfg, ours);
+    std::vector<PatchItem> plan = plan_patch(t.fmg, *t.list, g_cfg, ours);
     if (plan.empty()) return 0;
 
     // 1) write all new strings, 2) then switch the offsets over.
@@ -449,7 +452,7 @@ size_t patch_names(Candidate& t) {
         if (cas_slot(at, t.fmg.slot_value(s.first), s.second)) done++;
     }
     if (unprotected) VirtualProtect(reinterpret_cast<LPVOID>(table), table_len, old, &old);
-    logf("  patched %u of %u effect names in FMG at %p", unsigned(done), unsigned(plan.size()), (void*)base);
+    logf("  patched %u of %u %s names in FMG at %p", unsigned(done), unsigned(plan.size()), t.what, (void*)base);
     return done;
 }
 
@@ -477,28 +480,45 @@ size_t process_all(const std::vector<Found>& found) {
             }
             continue;
         }
+        cand.list = &g_effects;
+        if (cand.c.kind != FmgKind::EffectTable && !g_powers.empty()) {
+            Classification pc = classify_fmg(cand.fmg, g_powers, g_cfg, ours, true);
+            if (pc.kind == FmgKind::EffectTable) {
+                cand.c = pc;
+                cand.list = &g_powers;
+                cand.what = "power";
+            }
+        }
         if (cand.c.kind != FmgKind::EffectTable) continue;
         tables.push_back(std::move(cand));
     }
 
-    std::vector<Classification> cls;
-    for (auto& t : tables) cls.push_back(t.c);
-    decide_kinds(cls, g_cfg);
     size_t patched = 0;
-    for (size_t i = 0; i < tables.size(); i++) {
-        tables[i].c.kind = cls[i].kind;
-        const auto& c = cls[i];
-        if (g_logged.insert({tables[i].found.addr, tables[i].found.header.file_size}).second) {
-            logf("FMG at %p: %u bytes, %s, ids %d..%d, %u with text, %u in effects.csv, %u exact English names, "
-                 "median length %u -> %s",
-                 (void*)tables[i].found.addr, tables[i].found.header.file_size,
-                 tables[i].fmg.absolute ? (tables[i].fmg.header.relocated ? "loaded (pointers)" : "pointers")
-                                        : (tables[i].fmg.header.relocated ? "loaded (offsets)" : "offsets"),
-                 c.min_id, c.max_id,
-                 unsigned(c.total_ids), unsigned(c.matched_ids), unsigned(c.exact_names),
-                 unsigned(c.median_length), kind_name(c.kind));
+    // decide names vs descriptions separately for effects and powers
+    for (const auto* list : {&g_effects, &g_powers}) {
+        std::vector<size_t> idx;
+        std::vector<Classification> cls;
+        for (size_t i = 0; i < tables.size(); i++)
+            if (tables[i].list == list) {
+                idx.push_back(i);
+                cls.push_back(tables[i].c);
+            }
+        decide_kinds(cls, g_cfg);
+        for (size_t k = 0; k < idx.size(); k++) {
+            Candidate& t = tables[idx[k]];
+            t.c.kind = cls[k].kind;
+            const auto& c = cls[k];
+            if (g_logged.insert({t.found.addr, t.found.header.file_size}).second) {
+                logf("FMG at %p: %u bytes, %s, ids %d..%d, %u with text, %u of %s list, %u exact English names, "
+                     "median length %u -> %s %s",
+                     (void*)t.found.addr, t.found.header.file_size,
+                     t.fmg.absolute ? (t.fmg.header.relocated ? "loaded (pointers)" : "pointers")
+                                    : (t.fmg.header.relocated ? "loaded (offsets)" : "offsets"),
+                     c.min_id, c.max_id, unsigned(c.total_ids), unsigned(c.matched_ids), t.what,
+                     unsigned(c.exact_names), unsigned(c.median_length), t.what, kind_name(c.kind));
+            }
+            if (c.kind == FmgKind::EffectNames) patched += patch_names(t);
         }
-        if (c.kind == FmgKind::EffectNames) patched += patch_names(tables[i]);
     }
     return patched;  // copies are freed here, before the next scan
 }
@@ -574,6 +594,12 @@ void start() {
     } else {
         logf("ERROR: effects.csv not found next to the dll; nothing to do");
         return;
+    }
+    if (read_file(g_dir + L"\\powers.csv", text)) {
+        std::vector<std::string> warnings;
+        g_powers = parse_effects(text, &warnings);
+        for (size_t i = 0; i < warnings.size() && i < 20; i++) logf("powers.csv: %s", warnings[i].c_str());
+        logf("loaded %u Dormant Powers from powers.csv", unsigned(g_powers.size()));
     }
     HANDLE th = CreateThread(nullptr, 0, worker, nullptr, 0, nullptr);
     if (th) CloseHandle(th);

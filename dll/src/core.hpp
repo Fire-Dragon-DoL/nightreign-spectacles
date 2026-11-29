@@ -96,7 +96,8 @@ enum class Mode { Image, Text, Both };
 
 struct Effect {
     std::string icon;     // icon name, e.g. "fire"
-    int rating = 0;       // "great" column: 1 = great (gold star), -1 = bad (red X), 0 = nothing
+    int rating = 0;       // "great" column: 3 = super great (3 stars), 1 = great (gold star),
+                          // 0 = nothing, -1 = bad (red X), -3 = very bad (3 red X)
     u16string name;       // English name (whitespace collapsed), for recognising the table
     std::string text_color;  // "text_color" column: "#RRGGBB" overrides color.<icon>; empty = none
 };
@@ -112,6 +113,8 @@ struct Config {
     std::string image_tag = "<img src='{src}' width='{size}' height='{size}' vspace='{vspace}'/>";
     std::string great_icon = "great";
     std::string bad_icon = "bad";
+    std::string supergreat_icon = "supergreat";  // great = 3
+    std::string superbad_icon = "superbad";      // great = -3
     std::string separator = " ";
     // raw markup around the whole new name (e.g. <textformat leading='-20'>)
     std::string wrap_before, wrap_after;

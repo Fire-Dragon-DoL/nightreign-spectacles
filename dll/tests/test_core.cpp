@@ -126,10 +126,14 @@ int main(int argc, char** argv) {
             "3,none,0,FF00FF,Only a colour\n"
             "4,bad,-1,,Already the red X\n"
             "5,none,0,none,dropped\n"
-            "6,sword,2,,odd great\n",
+            "6,sword,2,,odd great\n"
+            "8,fire,3,none,Super fire\n"
+            "9,heart,-3,none,Very bad heart\n"
+            "10,bad,-3,none,Bad icon, very bad\n",
             &w);
         CHECK(w.size() == 1);  // great = 2
-        CHECK(e.size() == 5 && !e.count(5));
+        CHECK(e.size() == 8 && !e.count(5));
+        CHECK(e[8].rating == 3 && e[9].rating == -3);
         CHECK(e[1].rating == -1 && e[1].text_color.empty());
         CHECK(e[2].rating == 1 && e[2].text_color == "#00FF00" && e[2].name == u"Green heart, with comma");
         CHECK(e[3].icon == "none" && e[3].text_color == "#FF00FF");
@@ -142,6 +146,13 @@ int main(int argc, char** argv) {
         // the red X is not shown twice
         CHECK(prefix_for(b, e[4]) == "<img src='img://SB_Spectacles_bad' width='26' height='26' vspace='-24'/> "
                                      "<font color='#FF3030'>");
+        // 3 = three stars, -3 = three red X (instead of the single bad picture)
+        CHECK(prefix_for(b, e[8]) == "<img src='img://SB_Spectacles_fire' width='26' height='26' vspace='-24'/>"
+                                     "<img src='img://SB_Spectacles_supergreat' width='26' height='26' vspace='-24'/> "
+                                     "<font color='#FF7A2E'>");
+        CHECK(prefix_for(b, e[9]).find("SB_Spectacles_superbad") != std::string::npos);
+        CHECK(prefix_for(b, e[10]) == "<img src='img://SB_Spectacles_superbad' width='26' height='26' vspace='-24'/> "
+                                      "<font color='#FF3030'>");
         // text_color overrides color.<icon>
         CHECK(prefix_for(b, e[2]).find("<font color='#00FF00'>") != std::string::npos);
         CHECK(prefix_for(b, e[3]) == "<font color='#FF00FF'>" && suffix_for(b, e[3]) == "</font>");
@@ -154,6 +165,8 @@ int main(int argc, char** argv) {
         Config t = default_config();
         parse_config("mode = text\n", t);
         CHECK(prefix_for(t, e[1]) == "<font color='#FF3030'>X</font> <font color='#FF7A2E'>");
+        CHECK(prefix_for(t, e[8]) == "<font color='#FFD000'>***</font> <font color='#FF7A2E'>");
+        CHECK(prefix_for(t, e[9]).rfind("<font color='#FF3030'>XXX</font> ", 0) == 0);
         // color_text = 0 turns every colour off, text_color included
         parse_config("color_text = 0\n", t);
         CHECK(suffix_for(t, e[2]).empty());

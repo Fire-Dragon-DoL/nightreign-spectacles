@@ -14,8 +14,8 @@ edited by hand: change the icon of a row, or set great=1 for a gold star.
 
 Columns: text_id,icon,great,text_color,name
   icon   one of the icon names in icons/icons.py (or "none")
-  great  1 = add a gold star (a "good one" for the kids), -1 = add the red X
-         (a bad one), 0 = nothing
+  great  3 = three gold stars, 1 = a gold star (a "good one" for the kids),
+         0 = nothing, -1 = the red X (a bad one), -3 = three red X
   text_color  #RRGGBB overrides the colour from spectacles.ini; none = use it
 """
 import argparse
@@ -178,7 +178,7 @@ def main(argv=None):
         f.write("# Nightreign Spectacles: icon for each effect text id. Edit freely.\n")
         f.write("# icon: fire lightning frost holy magic poison rot blood sleep madness death ghost heart fp\n")
         f.write("#       stamina sparkle wand bow hide coin shield muscle sword gift bad none\n")
-        f.write("# great: 1 = gold star (a great one), -1 = red X (a bad one), 0 = nothing\n")
+        f.write("# great: 3 = three gold stars, 1 = gold star, 0 = nothing, -1 = red X (a bad one), -3 = three red X\n")
         f.write("# text_color: #RRGGBB colours this name (overrides color.<icon> in spectacles.ini),\n")
         f.write("#             none = use the colour from spectacles.ini\n")
         w = csv.writer(f, lineterminator="\n")

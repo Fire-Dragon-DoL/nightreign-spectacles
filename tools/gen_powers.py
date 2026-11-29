@@ -43,7 +43,7 @@ def main(argv=None):
     with open(a.out, "w", encoding="utf-8", newline="") as f:
         f.write("# Nightreign Spectacles: icons for Dormant Powers (boss globe rewards). Edit freely.\n")
         f.write("# Same columns and icon names as effects.csv. Names are for you; the game's own text is used.\n")
-        f.write("# great: 1 = gold star (a great one), -1 = red X (a bad one), 0 = nothing\n")
+        f.write("# great: 3 = three gold stars, 1 = gold star, 0 = nothing, -1 = red X (a bad one), -3 = three red X\n")
         f.write("# text_color: #RRGGBB colours this name (overrides color.<icon> in spectacles.ini),\n")
         f.write("#             none = use the colour from spectacles.ini\n")
         w = csv.writer(f, lineterminator="\n")

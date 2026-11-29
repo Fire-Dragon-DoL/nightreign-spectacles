@@ -30,8 +30,9 @@ IF SOMETHING LOOKS WRONG
 * Pictures are too big / too small / not lined up: change image_size and
   image_vspace in spectacles.ini.
 * Want a different picture or a gold star on some effect? Edit effects.csv
-  (any text editor or Excel): change the "icon" column, or set "great" to 1
-  (gold star), -1 (red X: a bad one) or 0 (nothing).
+  (any text editor or Excel): change the "icon" column, or set "great" to
+  3 (three gold stars), 1 (gold star), 0 (nothing), -1 (red X: a bad one)
+  or -3 (three red X: a very bad one).
 * Want a different colour for one effect's name? Put #RRGGBB in its
   "text_color" column (none = the colour from spectacles.ini). For a whole
   kind of effect, use color.<icon> in spectacles.ini (none = game's colour).

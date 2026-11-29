@@ -1,7 +1,7 @@
 # Nightreign Spectacles: icon for each effect text id. Edit freely.
 # icon: fire lightning frost holy magic poison rot blood sleep madness death ghost heart fp
 #       stamina sparkle wand bow hide coin shield muscle sword gift bad none
-# great: 1 = gold star (a great one), -1 = red X (a bad one), 0 = nothing
+# great: 3 = three gold stars, 1 = gold star, 0 = nothing, -1 = red X (a bad one), -3 = three red X
 # text_color: #RRGGBB colours this name (overrides color.<icon> in spectacles.ini),
 #             none = use the colour from spectacles.ini
 text_id,icon,great,text_color,name

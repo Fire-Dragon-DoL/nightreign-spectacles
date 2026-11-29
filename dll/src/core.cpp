@@ -179,6 +179,7 @@ Config default_config() {
         {"wand", "#D9A6FF"},   {"bow", "#FF9C7A"},       {"hide", "#C8C8D8"},  {"coin", "#FFD24A"},
         {"shield", "#8FB8FF"}, {"muscle", "#E0E0E8"},    {"sword", "#F0F0F8"}, {"gift", "#FF8FB0"},
         {"bad", "#FF3030"},    {"great", "#FFD000"},
+        {"superbad", "#FF3030"}, {"supergreat", "#FFD000"},
     };
     return c;
 }
@@ -221,6 +222,8 @@ void parse_config(const std::string& text, Config& cfg, std::vector<std::string>
         else if (key == "image_tag") cfg.image_tag = val;
         else if (key == "great_icon") cfg.great_icon = val;
         else if (key == "bad_icon") cfg.bad_icon = val;
+        else if (key == "supergreat_icon") cfg.supergreat_icon = val;
+        else if (key == "superbad_icon") cfg.superbad_icon = val;
         else if (key == "wrap_before") cfg.wrap_before = val;
         else if (key == "wrap_after") cfg.wrap_after = val;
         else if (key == "separator") cfg.separator = replace_all(val, "{space}", " ");
@@ -315,8 +318,10 @@ std::unordered_map<int32_t, Effect> parse_effects(const std::string& text, std::
         e.icon = icon.empty() ? "none" : icon;
         std::string g = field("great");
         if (g == "1" || g == "+1") e.rating = 1;
+        else if (g == "3" || g == "+3") e.rating = 3;
         else if (g == "-1") e.rating = -1;
-        else if (!g.empty() && g != "0") warn("great must be -1, 0 or 1");
+        else if (g == "-3") e.rating = -3;
+        else if (!g.empty() && g != "0") warn("great must be -3, -1, 0, 1 or 3");
         e.text_color = normalize_color(field("text_color"));
         e.name = normalize_ws(utf8_to_utf16(field("name")));
         if (e.icon == "none" && e.rating == 0 && e.text_color.empty()) continue;
@@ -408,24 +413,35 @@ std::string text_color_for(const Config& cfg, const Effect& e) {
 
 }  // namespace
 
+// The marker picture for the "great" column (empty for 0).
+std::string rating_icon(const Config& cfg, int rating) {
+    switch (rating) {
+        case 3: return cfg.supergreat_icon;
+        case 1: return cfg.great_icon;
+        case -1: return cfg.bad_icon;
+        case -3: return cfg.superbad_icon;
+        default: return "";
+    }
+}
+
 std::string prefix_for(const Config& cfg, const Effect& e) {
     std::string out;
     bool images = cfg.mode == Mode::Image || cfg.mode == Mode::Both;
-    bool has_icon = e.icon != "none";
-    // the red X for bad ones, unless the effect's own picture already is the red X
-    bool bad_mark = e.rating < 0 && e.icon != cfg.bad_icon;
+    std::string marker = rating_icon(cfg, e.rating);
+    // an effect whose own picture is the red X / gold star gets only the marker
+    // (no "bad" picture next to the red X, no single star next to three stars)
+    bool own_is_marker = e.rating < 0 ? (e.icon == cfg.bad_icon || e.icon == cfg.superbad_icon)
+                       : e.rating > 0 ? (e.icon == cfg.great_icon || e.icon == cfg.supergreat_icon)
+                                      : false;
+    bool has_icon = e.icon != "none" && !own_is_marker;
     if (images) {
         if (has_icon) out += image_markup(cfg, e.icon);
-        if (e.rating > 0) out += image_markup(cfg, cfg.great_icon);
-        if (bad_mark) out += image_markup(cfg, cfg.bad_icon);
-    } else if (e.rating > 0) {
-        // text only: a gold star made of text
-        std::string gold = color_of(cfg, cfg.great_icon);
-        out += gold.empty() ? "*" : "<font color='" + gold + "'>*</font>";
-    } else if (bad_mark) {
-        // text only: a red X made of text
-        std::string red = color_of(cfg, cfg.bad_icon);
-        out += red.empty() ? "X" : "<font color='" + red + "'>X</font>";
+        if (!marker.empty()) out += image_markup(cfg, marker);
+    } else if (!marker.empty()) {
+        // text only: stars / X made of text
+        std::string mark = e.rating > 0 ? std::string(size_t(e.rating), '*') : std::string(size_t(-e.rating), 'X');
+        std::string col = color_of(cfg, marker);
+        out += col.empty() ? mark : "<font color='" + col + "'>" + mark + "</font>";
     }
     if (!out.empty()) out += cfg.separator;
     std::string col = text_color_for(cfg, e);

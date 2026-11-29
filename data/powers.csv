@@ -1,6 +1,6 @@
 # Nightreign Spectacles: icons for Dormant Powers (boss globe rewards). Edit freely.
 # Same columns and icon names as effects.csv. Names are for you; the game's own text is used.
-# great: 1 = gold star (a great one), -1 = red X (a bad one), 0 = nothing
+# great: 3 = three gold stars, 1 = gold star, 0 = nothing, -1 = red X (a bad one), -3 = three red X
 # text_color: #RRGGBB colours this name (overrides color.<icon> in spectacles.ini),
 #             none = use the colour from spectacles.ini
 text_id,icon,great,text_color,name

@@ -65,8 +65,8 @@ ME3 loads them instead of the originals. The game's text renderer resolves
 * `effects.csv` - one row per effect text id: `text_id,icon,great,text_color,name`.
   Change the `icon` (fire lightning frost holy magic poison rot blood sleep madness
   death ghost heart fp stamina sparkle wand bow hide coin shield muscle sword gift bad
-  none, or any icon in `my-icons/`), set `great` to `1` for a gold star, `-1` for the
-  red X (a bad one) or `0` for nothing, and put `#RRGGBB` in `text_color` to colour
+  none, or any icon in `my-icons/`), set `great` to `3` for three gold stars, `1` for a
+  gold star, `0` for nothing, `-1` for the red X (a bad one) or `-3` for three red X, and put `#RRGGBB` in `text_color` to colour
   that one name (`none` = the `color.<icon>` from `spectacles.ini`). Columns are read
   from the header line, so the older `text_id,icon,great,name` files still work
   (`name` must stay last). Regenerate from game data with `tools/gen_effects.py`

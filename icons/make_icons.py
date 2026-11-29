@@ -36,7 +36,7 @@ ICONS = [
     "fire", "lightning", "frost", "holy", "magic", "poison", "rot", "blood",
     "sleep", "madness", "death", "ghost", "heart", "fp", "stamina", "sparkle",
     "wand", "bow", "hide", "coin", "shield", "muscle", "sword", "gift",
-    "bad", "great",
+    "bad", "great", "superbad", "supergreat",
 ]
 
 MEANING = {
@@ -49,6 +49,7 @@ MEANING = {
     "hide": "Sneaky", "coin": "Money & treasure", "shield": "Defense",
     "muscle": "Stronger stats", "sword": "Hit harder", "gift": "Free item at start",
     "bad": "BAD! (a curse)", "great": "GREAT pick!",
+    "superbad": "VERY BAD!", "supergreat": "SUPER GREAT pick!",
 }
 
 
@@ -393,6 +394,27 @@ def draw_great(d):
     poly(d, star_points(0.5, 0.54, 0.47, 0.20, 5, -90), (255, 205, 0, 255), width=int(OUT * 1.3))
     poly(d, star_points(0.5, 0.54, 0.30, 0.13, 5, -90), (255, 236, 110, 255), width=0)
     circle(d, 0.40, 0.42, 0.05, (255, 255, 255, 230), width=0)
+
+
+# three of the "bad" / "great" pictures in one: a triangle of them
+TRIO = [(0.5, 0.29), (0.27, 0.70), (0.73, 0.70)]
+
+
+def draw_superbad(d):
+    for cx, cy in TRIO:
+        circle(d, cx, cy, 0.265, (225, 20, 30, 255), width=OUT)
+        k = 0.115
+        thick_line(d, [(cx - k, cy - k), (cx + k, cy + k)], (255, 255, 255, 255), 9 * S)
+        thick_line(d, [(cx + k, cy - k), (cx - k, cy + k)], (255, 255, 255, 255), 9 * S)
+
+
+def draw_supergreat(d):
+    # no badge, like "great": three gold stars are the whole icon
+    for cx, cy in TRIO:
+        cy += 0.02
+        poly(d, star_points(cx, cy, 0.30, 0.125, 5, -90), (255, 205, 0, 255), width=OUT)
+        poly(d, star_points(cx, cy, 0.19, 0.08, 5, -90), (255, 236, 110, 255), width=0)
+        circle(d, cx - 0.055, cy - 0.06, 0.028, (255, 255, 255, 230), width=0)
 
 
 def render(name):

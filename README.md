@@ -96,9 +96,10 @@ Layout:
 
 ## Status / known limits
 
-* Written and unit-tested without access to the game: the in-memory table format,
-  archive format and file formats follow the community's documentation (Smithbox /
-  SoulsFormats, Paramdex), but the in-game result has not been seen yet.
+* Confirmed working in game (Nightreign 1.03.3 with The Forsaken Hollows, together
+  with Seamless Co-op and 6 Player Fixes). The game keeps its loaded text tables
+  with the string-list field (and string slots) turned into absolute addresses;
+  the DLL handles both that and the on-disk layout.
   `spectacles.log` and `spectacles-builder.log` say exactly what was found.
 * If pictures don't show (or raw `<img ...>` text shows), set `mode = text` in
   `spectacles.ini`: colours + gold `*` still work without the pictures.

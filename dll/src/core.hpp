@@ -105,8 +105,8 @@ u16string normalize_ws(const u16string& s);
 
 struct Config {
     Mode mode = Mode::Both;
-    int image_size = 40;
-    int image_vspace = -50;
+    int image_size = 26;
+    int image_vspace = -24;
     std::string image_src = "img://SB_Spectacles_{icon}";
     std::string image_tag = "<img src='{src}' width='{size}' height='{size}' vspace='{vspace}'/>";
     std::string great_icon = "great";

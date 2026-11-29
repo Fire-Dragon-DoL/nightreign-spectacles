@@ -175,8 +175,8 @@ int main(int argc, char** argv) {
         Config img = cfg;
         img.mode = Mode::Image;
         std::string pre = prefix_for(img, effects[320200]);
-        CHECK(pre == "<img src='img://SB_Spectacles_fire' width='48' height='48' vspace='-50'/>"
-                     "<img src='img://SB_Spectacles_great' width='48' height='48' vspace='-50'/> ");
+        CHECK(pre == "<img src='img://SB_Spectacles_fire' width='48' height='48' vspace='-24'/>"
+                     "<img src='img://SB_Spectacles_great' width='48' height='48' vspace='-24'/> ");
         CHECK(suffix_for(img, effects[320200]).empty());
         Config txt = cfg;
         txt.mode = Mode::Text;

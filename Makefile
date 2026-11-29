@@ -3,12 +3,13 @@
 #   make          build the zip
 #   make test     run all tests
 #   make icons    redraw the icons (needs python3 + Pillow); the results are committed
+#   make configurator  build the CSV editor page (needs node 22 + pnpm)
 #   make clean
 #
-# Needs: x86_64-w64-mingw32-g++ (mingw-w64), go >= 1.24, zip.
+# Needs: x86_64-w64-mingw32-g++ (mingw-w64), go >= 1.24, zip, node >= 22 + pnpm (configurator).
 # On Debian/Ubuntu: apt install g++-mingw-w64-x86-64-posix golang zip
 
-VERSION ?= 1.0.0
+VERSION ?= 1.2.0
 NAME    := nightreign-spectacles
 BUILD   := build
 STAGE   := $(BUILD)/$(NAME)
@@ -21,8 +22,11 @@ CXX ?= g++
 DLL_SRC := dll/src/main_win.cpp dll/src/core.cpp
 DLL_HDR := dll/src/core.hpp
 GO_SRC  := $(wildcard builder/*.go) builder/assets/atlas.png builder/assets/atlas.txt
+CONFIG_HTML := configurator/dist/nightreign-spectacles-configurator.html
+CONFIG_SRC  := $(shell find configurator/src -type f) configurator/nightreign-spectacles-configurator.html \
+	configurator/package.json configurator/vite.config.ts $(wildcard icons/png/*.png) icons/extra_icons.txt
 
-.PHONY: all zip test icons clean
+.PHONY: all zip test icons clean configurator
 
 all: zip
 
@@ -39,7 +43,12 @@ $(BUILD)/spectacles-builder.exe: $(GO_SRC)
 	cd builder && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath \
 		-ldflags "-s -w -X main.version=$(VERSION)" -o ../$@ .
 
-zip: $(BUILD)/spectacles.dll $(BUILD)/spectacles-builder.exe $(BUILD)/spectacles-selftest.exe
+$(CONFIG_HTML): $(CONFIG_SRC)
+	cd configurator && pnpm install --frozen-lockfile && pnpm build
+
+configurator: $(CONFIG_HTML)
+
+zip: $(BUILD)/spectacles.dll $(BUILD)/spectacles-builder.exe $(BUILD)/spectacles-selftest.exe $(CONFIG_HTML)
 	rm -rf $(STAGE) && mkdir -p $(STAGE)/extras $(STAGE)/files $(STAGE)/my-icons dist
 	cp $(BUILD)/spectacles.dll $(BUILD)/spectacles-builder.exe $(STAGE)/
 	cp $(BUILD)/spectacles-selftest.exe $(STAGE)/extras/
@@ -51,6 +60,7 @@ zip: $(BUILD)/spectacles.dll $(BUILD)/spectacles-builder.exe $(BUILD)/spectacles
 	cp data/effects.csv $(STAGE)/effects.csv
 	cp data/powers.csv $(STAGE)/powers.csv
 	cp icons/legend.png $(STAGE)/what-the-pictures-mean.png
+	cp $(CONFIG_HTML) $(STAGE)/
 	cd $(STAGE) && sed -i 's/$$/\r/' README.txt spectacles.ini spectacles.me3 selftest.bat uninstall.bat files/README.txt my-icons/README.txt
 	rm -f $(ZIP)
 	cd $(BUILD) && zip -r -9 -q ../$(ZIP) $(NAME)
@@ -69,4 +79,4 @@ icons:
 	python3 -I icons/make_icons.py
 
 clean:
-	rm -rf $(BUILD) dist
+	rm -rf $(BUILD) dist configurator/dist

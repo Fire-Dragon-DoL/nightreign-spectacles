@@ -29,7 +29,10 @@ IF SOMETHING LOOKS WRONG
   Then please look at spectacles.log and spectacles-builder.log.
 * Pictures are too big / too small / not lined up: change image_size and
   image_vspace in spectacles.ini.
-* Want a different picture or a gold star on some effect? Edit effects.csv
+* Want a different picture or a gold star on some effect? Easiest: open
+  nightreign-spectacles-configurator.html in Chrome, drop effects.csv (or
+  powers.csv) and the my-icons folder on it, pick pictures / stars / colours,
+  press Save, restart the game. Or edit effects.csv by hand
   (any text editor or Excel): change the "icon" column, or set "great" to
   3 (three gold stars), 1 (gold star), 0 (nothing), -1 (red X: a bad one)
   or -3 (three red X: a very bad one).

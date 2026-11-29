@@ -10,7 +10,7 @@ in Chrome; nothing is uploaded anywhere.
 2. Drop `effects.csv` (or `powers.csv`) **and** the `my-icons` folder on the
    page, both at once if you like. Dropping the whole `nightreign-spectacles`
    folder works too: it picks up both CSVs and `my-icons`. The buttons
-   *Open CSV…* / *Open icons folder…* do the same.
+   _Open CSV…_ / _Open icons folder…_ do the same.
 3. Edit, then **Save** (Ctrl+S). A dropped file is written back in place
    (Chrome asks once for permission); otherwise a save dialog opens.
 4. Restart the game. Only changes to the pictures in `my-icons` need
@@ -23,16 +23,16 @@ its pictures and colour, like in the game.
 
 Spreadsheet-style editing:
 
-| Action | How |
-|---|---|
-| Select | click a cell; Shift+click or drag for more; click the text id for the whole row; Ctrl+A for everything shown |
-| Copy down (fill) | drag the small square at the selection's corner down (or up); several selected rows repeat as a pattern |
-| Fill down | Ctrl+D copies the top row of the selection into the rest of it |
-| Copy / paste | Ctrl+C / Ctrl+V (or the toolbar buttons); one copied value pastes into every selected cell; works with Excel / Sheets too (tab-separated) |
-| Pick an icon | double-click, Enter, the ▾ button, or start typing its name |
-| Great | click a button, or type `3`, `1`, `0`, `-1`, `-3` |
-| Clear | Delete (icon none, great 0, colour none) |
-| Undo / redo | Ctrl+Z / Ctrl+Y |
+| Action           | How                                                                                                                                       |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Select           | click a cell; Shift+click or drag for more; click the text id for the whole row; Ctrl+A for everything shown                              |
+| Copy down (fill) | drag the small square at the selection's corner down (or up); several selected rows repeat as a pattern                                   |
+| Fill down        | Ctrl+D copies the top row of the selection into the rest of it                                                                            |
+| Copy / paste     | Ctrl+C / Ctrl+V (or the toolbar buttons); one copied value pastes into every selected cell; works with Excel / Sheets too (tab-separated) |
+| Pick an icon     | double-click, Enter, the ▾ button, or start typing its name                                                                               |
+| Great            | click a button, or type `3`, `1`, `0`, `-1`, `-3`                                                                                         |
+| Clear            | Delete (icon none, great 0, colour none)                                                                                                  |
+| Undo / redo      | Ctrl+Z / Ctrl+Y                                                                                                                           |
 
 The filter row (search, icon, great, changed, missing picture) narrows the
 list; fill and paste then only touch the rows shown. The filter is applied when

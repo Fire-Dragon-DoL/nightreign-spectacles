@@ -167,6 +167,17 @@ struct Found {
     FmgHeader header;
 };
 
+bool scannable(const MEMORY_BASIC_INFORMATION& mbi) {
+    // Skip write-combined / uncached memory (GPU upload buffers): reading it
+    // is very slow and text never lives there.
+    bool readable = (mbi.Protect & (PAGE_READWRITE | PAGE_READONLY | PAGE_WRITECOPY | PAGE_EXECUTE_READWRITE)) &&
+                    !(mbi.Protect & (PAGE_GUARD | PAGE_NOACCESS | PAGE_NOCACHE | PAGE_WRITECOMBINE));
+    bool ok_type = mbi.Type == MEM_PRIVATE || mbi.Type == MEM_MAPPED;
+    return mbi.State == MEM_COMMIT && readable && ok_type && !in_arena(uintptr_t(mbi.BaseAddress));
+}
+
+size_t g_reject[kRejectCount];
+
 // Walks all readable private memory and returns every FMG header found.
 std::vector<Found> scan_for_fmgs(size_t& scanned_bytes) {
     std::vector<Found> out;
@@ -185,13 +196,7 @@ std::vector<Found> scan_for_fmgs(size_t& scanned_bytes) {
         uintptr_t rbase = uintptr_t(mbi.BaseAddress);
         size_t rsize = mbi.RegionSize;
         uintptr_t next = rbase + rsize;
-        // Skip write-combined / uncached memory (GPU upload buffers): reading it
-        // is very slow and text never lives there.
-        bool readable = (mbi.Protect & (PAGE_READWRITE | PAGE_READONLY | PAGE_WRITECOPY)) &&
-                        !(mbi.Protect & (PAGE_GUARD | PAGE_NOACCESS | PAGE_NOCACHE | PAGE_WRITECOMBINE));
-        bool ok_type = mbi.Type == MEM_PRIVATE || mbi.Type == MEM_MAPPED;
-        if (mbi.State == MEM_COMMIT && readable && ok_type && !in_arena(rbase) &&
-            rbase != uintptr_t(buf.p)) {
+        if (scannable(mbi) && rbase != uintptr_t(buf.p)) {
             for (uintptr_t pos = rbase; pos < next; pos += kChunk) {
                 size_t n = size_t(next - pos);
                 if (n > kChunk + kFmgHeaderSize) n = kChunk + kFmgHeaderSize;
@@ -206,9 +211,11 @@ std::vector<Found> scan_for_fmgs(size_t& scanned_bytes) {
                 if (limit > kChunk) limit = kChunk;
                 for (size_t i = 0; i < limit; i += 4) {
                     const uint8_t* p = buf.p + i;
-                    if (p[0] != 0 || p[1] != 0 || p[2] != 2 || p[3] != 0 || p[8] != 1) continue;
+                    if (p[0] != 0 || p[1] != 0 || p[2] != 2 || p[3] != 0) continue;
+                    int why = fmg_header_reject(p, n - i);
+                    g_reject[why]++;
                     FmgHeader h;
-                    if (parse_fmg_header(p, n - i, h)) out.push_back({pos + i, h});
+                    if (why == 0 && parse_fmg_header(p, n - i, h)) out.push_back({pos + i, h});
                 }
             }
         }
@@ -231,6 +238,133 @@ const char* kind_name(FmgKind k) {
         case FmgKind::EffectDescriptions: return "effect descriptions (left alone)";
         case FmgKind::TextEmbedImageNames: return "text-embedded image names";
         default: return "other";
+    }
+}
+
+
+// ------------------------------------------------------------- probe ------
+// Troubleshooting aid: finds `probe_text` (UTF-16, as the game stores text)
+// anywhere in memory and describes its surroundings in the log.
+
+std::string hex(const uint8_t* p, size_t n) {
+    static const char* d = "0123456789abcdef";
+    std::string s;
+    for (size_t i = 0; i < n; i++) {
+        if (i && i % 16 == 0) s += " |";
+        s += ' ';
+        s += d[p[i] >> 4];
+        s += d[p[i] & 15];
+    }
+    return s;
+}
+
+void log_region(const char* what, uintptr_t a) {
+    MEMORY_BASIC_INFORMATION mbi;
+    if (!VirtualQuery(reinterpret_cast<LPCVOID>(a), &mbi, sizeof(mbi))) return;
+    logf("    %s %p in region %p size %llu type %#lx protect %#lx", what, (void*)a, mbi.BaseAddress,
+         (unsigned long long)mbi.RegionSize, (unsigned long)mbi.Type, (unsigned long)mbi.Protect);
+}
+
+void log_bytes(const char* what, uintptr_t a, size_t n) {
+    std::vector<uint8_t> b(n);
+    for (size_t off = 0; off < n; off += 64) {
+        size_t k = n - off < 64 ? n - off : 64;
+        if (safe_read(a + off, b.data() + off, k))
+            logf("    %s +%03x:%s", what, unsigned(off), hex(b.data() + off, k).c_str());
+    }
+}
+
+// Calls f(address, bytes, length) for every readable chunk of memory.
+template <class F>
+void for_each_chunk(F f) {
+    SYSTEM_INFO si;
+    GetSystemInfo(&si);
+    uintptr_t addr = uintptr_t(si.lpMinimumApplicationAddress), end = uintptr_t(si.lpMaximumApplicationAddress);
+    const size_t kChunk = 4u << 20, kOverlap = 4096;
+    Scratch buf(kChunk + kOverlap);
+    if (!buf.p) return;
+    while (addr < end) {
+        MEMORY_BASIC_INFORMATION mbi;
+        if (!VirtualQuery(reinterpret_cast<LPCVOID>(addr), &mbi, sizeof(mbi))) break;
+        uintptr_t rbase = uintptr_t(mbi.BaseAddress), next = rbase + mbi.RegionSize;
+        if (scannable(mbi) && rbase != uintptr_t(buf.p)) {
+            for (uintptr_t pos = rbase; pos < next; pos += kChunk) {
+                size_t n = size_t(next - pos);
+                if (n > kChunk + kOverlap) n = kChunk + kOverlap;
+                if (!safe_read(pos, buf.p, n)) continue;
+                if (!f(pos, buf.p, n, n > kChunk ? kChunk : n)) return;
+            }
+        }
+        if (next <= addr) break;
+        addr = next;
+    }
+}
+
+void run_probe(const std::string& text) {
+    u16string needle = utf8_to_utf16(text);
+    if (needle.size() < 4) return;
+    std::vector<uint8_t> nb(needle.size() * 2);
+    std::memcpy(nb.data(), needle.data(), nb.size());
+    logf("PROBE: looking for \"%s\" in memory", text.c_str());
+    std::vector<uintptr_t> hits;
+    for_each_chunk([&](uintptr_t base, const uint8_t* p, size_t n, size_t limit) {
+        for (size_t i = 0; i + nb.size() <= n && i < limit; i += 2) {
+            if (p[i] == nb[0] && std::memcmp(p + i, nb.data(), nb.size()) == 0) {
+                uintptr_t at = base + i;
+                // our own copies of the search text do not count
+                if (at == uintptr_t(nb.data()) || at == uintptr_t(needle.data())) continue;
+                hits.push_back(at);
+                if (hits.size() >= 12) return false;
+            }
+        }
+        return true;
+    });
+    logf("PROBE: %u hit(s)", unsigned(hits.size()));
+    if (hits.empty()) return;
+    std::set<uintptr_t> targets(hits.begin(), hits.end());
+    uintptr_t lo = *targets.begin(), hi = *targets.rbegin();
+    std::vector<std::pair<uintptr_t, uintptr_t>> refs;  // where, target
+    for_each_chunk([&](uintptr_t base, const uint8_t* p, size_t n, size_t limit) {
+        for (size_t i = 0; i + 8 <= n && i < limit; i += 8) {
+            uint64_t v;
+            std::memcpy(&v, p + i, 8);
+            if (v < lo || v > hi) continue;
+            if (targets.count(uintptr_t(v))) {
+                refs.push_back({base + i, uintptr_t(v)});
+                if (refs.size() >= 40) return false;
+            }
+        }
+        return true;
+    });
+    for (uintptr_t h : hits) {
+        logf("  hit %p", (void*)h);
+        log_region("string", h);
+        log_bytes("before", h - 0x80, 0x80 + nb.size() + 16);
+        // nearest thing that looks like an FMG header (any version) within 1 MB before
+        for (size_t span : {size_t(1) << 20, size_t(1) << 16, size_t(1) << 12}) {
+            std::vector<uint8_t> back(span);
+            uintptr_t from = h > span ? h - span : 0;
+            if (!safe_read(from, back.data(), span)) continue;
+            bool found = false;
+            for (size_t i = span & ~size_t(3); i >= 16; i -= 4) {
+                const uint8_t* q = back.data() + i - 16;
+                if (q[0] == 0 && q[1] == 0 && q[2] <= 2 && q[3] == 0 && q[8] == 1 && q[9] == 0) {
+                    logf("    header-like bytes %u before the string:", unsigned(h - (from + i - 16)));
+                    log_bytes("hdr", from + i - 16, 0x40);
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) logf("    no header-like bytes within %u bytes before", unsigned(span));
+            break;
+        }
+        int shown = 0;
+        for (auto& r : refs)
+            if (r.second == h && shown++ < 4) {
+                log_region("pointed to from", r.first);
+                log_bytes("ref", r.first - 0x40, 0x80);
+            }
+        if (!shown) logf("    nothing points straight at it");
     }
 }
 
@@ -362,6 +496,13 @@ DWORD WINAPI worker(LPVOID) {
         size_t patched = process_all(found);
         g_total_patched += patched;
         DWORD dt = GetTickCount() - t0;
+        if (passes <= 3 || passes == 10) {
+            std::string r;
+            for (int k = 0; k < kRejectCount; k++)
+                if (g_reject[k]) r += std::string(" ") + kRejectNames[k] + "=" + std::to_string(g_reject[k]);
+            logf("header candidates so far:%s", r.empty() ? " none" : r.c_str());
+        }
+        if (!g_cfg.probe_text.empty() && (passes == 8 || passes == 30 || passes == 60)) run_probe(g_cfg.probe_text);
         if (passes <= 3 || patched)
             logf("scan %d: %u MB in %u ms, %u FMG headers, %u names patched now, %u total", passes,
                  unsigned(scanned >> 20), unsigned(dt), unsigned(found.size()), unsigned(patched),

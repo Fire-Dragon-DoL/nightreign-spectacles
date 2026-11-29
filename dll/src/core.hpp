@@ -42,6 +42,10 @@ struct FmgHeader {
 
 // Checks the 0x28 header bytes. Cheap, used while scanning memory.
 bool parse_fmg_header(const uint8_t* p, size_t avail, FmgHeader& out);
+// Why a header was refused: 0 = accepted, otherwise one of kRejectNames.
+int fmg_header_reject(const uint8_t* p, size_t avail);
+constexpr int kRejectCount = 12;
+extern const char* const kRejectNames[kRejectCount];
 
 // A fully validated FMG (groups checked), read from a copy of its bytes.
 struct Fmg {
@@ -110,6 +114,9 @@ struct Config {
     int rescan_interval_ms = 120000;
     int max_name_length = 80;  // names FMG vs description FMG heuristic
     bool log_samples = true;
+    // Troubleshooting: text (as shown in game) to look for in memory; the log
+    // then describes where and how the game stores it.
+    std::string probe_text;
 };
 
 Config default_config();

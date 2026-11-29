@@ -45,24 +45,37 @@ std::string replace_all(std::string s, const std::string& from, const std::strin
 
 // ---------------------------------------------------------------- FMG -------
 
-bool parse_fmg_header(const uint8_t* p, size_t avail, FmgHeader& out) {
-    if (avail < kFmgHeaderSize) return false;
+const char* const kRejectNames[kRejectCount] = {
+    "ok", "too short", "magic", "unicode flag", "bytes 9-11", "0xFF marker", "zero at 0x20",
+    "group count", "string count", "offsets position", "too big", "size too small",
+};
+
+int fmg_header_reject(const uint8_t* p, size_t avail) {
+    if (avail < kFmgHeaderSize) return 1;
     // 00 | big endian 00 | version 02 | 00
-    if (p[0] != 0 || p[1] != 0 || p[2] != 2 || p[3] != 0) return false;
+    if (p[0] != 0 || p[1] != 0 || p[2] != 2 || p[3] != 0) return 2;
     // unicode 01, then three zero bytes
-    if (p[8] != 1 || p[9] != 0 || p[10] != 0 || p[11] != 0) return false;
-    if (rd32(p + 0x14) != 0xFF) return false;
-    if (rd64(p + 0x20) != 0) return false;
+    if (p[8] != 1) return 3;
+    if (p[9] != 0 || p[10] != 0 || p[11] != 0) return 4;
+    if (rd32(p + 0x14) != 0xFF) return 5;
+    if (rd64(p + 0x20) != 0) return 6;
+    uint32_t file_size = rd32(p + 4), groups = rd32(p + 0x0C), strings = rd32(p + 0x10);
+    uint64_t offsets = rd64(p + 0x18);
+    if (groups == 0 || groups > 1000000) return 7;
+    if (strings == 0 || strings > 4000000) return 8;
+    if (offsets != kFmgHeaderSize + uint64_t(groups) * 16) return 9;
+    if (file_size > kMaxFmgSize) return 10;
+    if (uint64_t(file_size) < offsets + uint64_t(strings) * 8) return 11;
+    return 0;
+}
+
+bool parse_fmg_header(const uint8_t* p, size_t avail, FmgHeader& out) {
+    if (fmg_header_reject(p, avail) != 0) return false;
     FmgHeader h;
     h.file_size = rd32(p + 4);
     h.group_count = rd32(p + 0x0C);
     h.string_count = rd32(p + 0x10);
     h.offsets_offset = rd64(p + 0x18);
-    if (h.group_count == 0 || h.group_count > 1000000) return false;
-    if (h.string_count == 0 || h.string_count > 4000000) return false;
-    if (h.offsets_offset != kFmgHeaderSize + uint64_t(h.group_count) * 16) return false;
-    if (h.file_size > kMaxFmgSize) return false;
-    if (uint64_t(h.file_size) < h.offsets_offset + uint64_t(h.string_count) * 8) return false;
     out = h;
     return true;
 }
@@ -213,6 +226,7 @@ void parse_config(const std::string& text, Config& cfg, std::vector<std::string>
         else if (key == "rescan_interval_ms") as_int(cfg.rescan_interval_ms);
         else if (key == "max_name_length") as_int(cfg.max_name_length);
         else if (key == "log_samples") as_bool(cfg.log_samples);
+        else if (key == "probe_text") cfg.probe_text = val;
         else if (key.rfind("color.", 0) == 0) cfg.colors[key.substr(6)] = val;
         else if (warnings) warnings->push_back("line " + std::to_string(lineno) + ": unknown key '" + key + "'");
     }

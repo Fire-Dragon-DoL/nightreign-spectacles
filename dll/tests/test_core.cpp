@@ -80,7 +80,9 @@ int main(int argc, char** argv) {
     auto effects = parse_effects(csv, &warn);
     CHECK(warn.empty());
     CHECK(effects.size() == 27);  // the "none" row is dropped
-    CHECK(effects[320200].icon == "fire" && effects[320200].great);
+    CHECK(effects[320200].icon == "fire" && effects[320200].rating == 1);
+    CHECK(effects[320200].name == u"Improved Fire Attack Power, with comma");
+    CHECK(effects[310100].rating == 0 && effects[310100].text_color.empty());
 
     Config cfg = default_config();
     parse_config("[general]\nmode = both\nimage_size = 48\ncolor.fire = #123456\nbogus = 1\n", cfg, &warn);
@@ -94,7 +96,7 @@ int main(int argc, char** argv) {
         CHECK(q.colors["dragon"] == "#FF3030");  // own icon names work, case-insensitive
         // per-icon picture size / offset; size 0 = colour only
         parse_config("mode = both\nsize.bad = 24\nvspace.bad = -8\nsize.great = 0\n", q);
-        Effect bad{"bad", false, {}};
+        Effect bad{"bad", 0, {}, {}};
         CHECK(prefix_for(q, bad) == "<img src='img://SB_Spectacles_bad' width='24' height='24' vspace='-8'/> <font color='#FF3030'>");
         parse_config("size.bad = 0\n", q);
         CHECK(prefix_for(q, bad) == "<font color='#FF3030'>");
@@ -109,10 +111,56 @@ int main(int argc, char** argv) {
             CHECK(t.rfind("<textformat leading='-20'><img", 0) == 0);
             CHECK(t.size() > 13 && t.compare(t.size() - 13, 13, "</textformat>") == 0);
         }
-        Effect star{"heart", true, {}};
+        Effect star{"heart", 1, {}, {}};
         CHECK(prefix_for(q, star).find("SB_Spectacles_great") == std::string::npos);
     }
     CHECK(warn.size() == 1);
+
+    // ---- great = -1 / 0 / 1, text_color column, color.<icon> = none
+    {
+        std::vector<std::string> w;
+        auto e = parse_effects(
+            "text_id,icon,great,text_color,name\n"
+            "1,fire,-1,none,Fire but bad\n"
+            "2,heart,1,#00FF00,Green heart, with comma\n"
+            "3,none,0,FF00FF,Only a colour\n"
+            "4,bad,-1,,Already the red X\n"
+            "5,none,0,none,dropped\n"
+            "6,sword,2,,odd great\n",
+            &w);
+        CHECK(w.size() == 1);  // great = 2
+        CHECK(e.size() == 5 && !e.count(5));
+        CHECK(e[1].rating == -1 && e[1].text_color.empty());
+        CHECK(e[2].rating == 1 && e[2].text_color == "#00FF00" && e[2].name == u"Green heart, with comma");
+        CHECK(e[3].icon == "none" && e[3].text_color == "#FF00FF");
+        CHECK(e[6].rating == 0);
+        Config b = default_config();
+        // bad: own picture, then the red X; name keeps the icon's colour
+        CHECK(prefix_for(b, e[1]) == "<img src='img://SB_Spectacles_fire' width='26' height='26' vspace='-24'/>"
+                                     "<img src='img://SB_Spectacles_bad' width='26' height='26' vspace='-24'/> "
+                                     "<font color='#FF7A2E'>");
+        // the red X is not shown twice
+        CHECK(prefix_for(b, e[4]) == "<img src='img://SB_Spectacles_bad' width='26' height='26' vspace='-24'/> "
+                                     "<font color='#FF3030'>");
+        // text_color overrides color.<icon>
+        CHECK(prefix_for(b, e[2]).find("<font color='#00FF00'>") != std::string::npos);
+        CHECK(prefix_for(b, e[3]) == "<font color='#FF00FF'>" && suffix_for(b, e[3]) == "</font>");
+        // color.<icon> = none: the game's own colour
+        Config n = default_config();
+        parse_config("color.fire = none\n", n);
+        CHECK(prefix_for(n, e[1]).find("<font") == std::string::npos && suffix_for(n, e[1]).empty());
+        CHECK(prefix_for(n, Effect{"fire", 0, {}, "#123456"}).find("<font color='#123456'>") != std::string::npos);
+        // text-only mode: X made of text for bad ones
+        Config t = default_config();
+        parse_config("mode = text\n", t);
+        CHECK(prefix_for(t, e[1]) == "<font color='#FF3030'>X</font> <font color='#FF7A2E'>");
+        // color_text = 0 turns every colour off, text_color included
+        parse_config("color_text = 0\n", t);
+        CHECK(suffix_for(t, e[2]).empty());
+        // old files without text_color (and without a header) still load
+        auto old = parse_effects("7,heart,1,Old style, with comma\n");
+        CHECK(old[7].rating == 1 && old[7].name == u"Old style, with comma" && old[7].text_color.empty());
+    }
 
     // ---- classification
     auto never = [](int64_t) { return false; };
@@ -282,7 +330,7 @@ int main(int argc, char** argv) {
             int32_t id = 8000000 + i * 100;
             goods[id] = u"Improved Thing";
             info[id] = u"Improves the thing by a lot, for the rest of the expedition.";
-            powers[id] = Effect{"shield", i == 0, u"Improved Thing"};
+            powers[id] = Effect{"shield", i == 0 ? 1 : 0, u"Improved Thing", {}};
         }
         auto gb = make_fmg(goods), ib = make_fmg(info);
         Fmg gf, inf;
@@ -301,7 +349,7 @@ int main(int argc, char** argv) {
         CHECK(plan.size() == 20);  // only the powers, never the other items
         // a table missing most of the list is not taken
         std::unordered_map<int32_t, Effect> more = powers;
-        for (int i = 0; i < 20; i++) more[9000000 + i] = Effect{"fire", false, {}};
+        for (int i = 0; i < 20; i++) more[9000000 + i] = Effect{"fire", 0, {}, {}};
         CHECK(classify_fmg(gf, more, cfg, never2, true).kind == FmgKind::Unknown);
         // the real powers.csv parses
         if (argc > 2) {

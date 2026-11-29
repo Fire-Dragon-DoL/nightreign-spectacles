@@ -220,6 +220,7 @@ void parse_config(const std::string& text, Config& cfg, std::vector<std::string>
         else if (key == "image_src") cfg.image_src = val;
         else if (key == "image_tag") cfg.image_tag = val;
         else if (key == "great_icon") cfg.great_icon = val;
+        else if (key == "bad_icon") cfg.bad_icon = val;
         else if (key == "wrap_before") cfg.wrap_before = val;
         else if (key == "wrap_after") cfg.wrap_after = val;
         else if (key == "separator") cfg.separator = replace_all(val, "{space}", " ");
@@ -238,50 +239,87 @@ void parse_config(const std::string& text, Config& cfg, std::vector<std::string>
     }
 }
 
+namespace {
+
+std::string unquote(const std::string& v) {
+    if (v.size() >= 2 && v.front() == '"' && v.back() == '"')
+        return replace_all(v.substr(1, v.size() - 2), "\"\"", "\"");
+    return v;
+}
+
+// "#RRGGBB" / "RRGGBB" -> "#RRGGBB"; "", "none" -> "" (no colour). Others are kept as typed.
+std::string normalize_color(const std::string& v) {
+    std::string t = trim(v);
+    std::string l = lower(t);
+    if (l.empty() || l == "none") return "";
+    if (t.size() == 6 && t.find_first_not_of("0123456789abcdefABCDEF") == std::string::npos) return "#" + t;
+    return t;
+}
+
+}  // namespace
+
 std::unordered_map<int32_t, Effect> parse_effects(const std::string& text, std::vector<std::string>* warnings) {
     std::unordered_map<int32_t, Effect> out;
     std::istringstream in(text);
     std::string line;
     int lineno = 0;
+    std::vector<std::string> cols = {"text_id", "icon", "great", "name"};
+    auto warn = [&](const std::string& m) {
+        if (warnings) warnings->push_back("effects.csv line " + std::to_string(lineno) + ": " + m);
+    };
     while (std::getline(in, line)) {
         lineno++;
         std::string t = trim(line);
         if (t.empty() || t[0] == '#') continue;
-        // text_id,icon,great,name   (name may contain commas/quotes: ignored)
-        size_t c1 = t.find(',');
-        if (c1 == std::string::npos) continue;
-        size_t c2 = t.find(',', c1 + 1);
-        std::string id_s = trim(t.substr(0, c1));
-        std::string icon = lower(trim(t.substr(c1 + 1, c2 == std::string::npos ? std::string::npos : c2 - c1 - 1)));
-        std::string great_s;
-        if (c2 != std::string::npos) {
-            size_t c3 = t.find(',', c2 + 1);
-            great_s = trim(t.substr(c2 + 1, c3 == std::string::npos ? std::string::npos : c3 - c2 - 1));
+        // split into cols.size() fields; the last one (name) keeps any commas
+        std::vector<std::string> f;
+        size_t pos = 0;
+        while (f.size() + 1 < cols.size()) {
+            size_t c = t.find(',', pos);
+            if (c == std::string::npos) break;
+            f.push_back(trim(t.substr(pos, c - pos)));
+            pos = c + 1;
         }
-        if (id_s == "text_id") continue;  // header
+        f.push_back(trim(t.substr(pos)));
+        if (lower(f[0]) == "text_id") {  // header: take the column order from it
+            std::vector<std::string> h;
+            std::string all = t + ",";
+            size_t p = 0, c;
+            while ((c = all.find(',', p)) != std::string::npos) {
+                h.push_back(lower(trim(all.substr(p, c - p))));
+                p = c + 1;
+            }
+            if (h.back() != "name") warn("name should be the last column");
+            cols = h;
+            continue;
+        }
+        if (f.size() < 2) continue;
+        auto field = [&](const char* name) -> std::string {
+            for (size_t i = 0; i < cols.size() && i < f.size(); i++)
+                if (cols[i] == name) return unquote(f[i]);
+            return "";
+        };
         int32_t id;
         try {
+            std::string id_s = field("text_id");
             size_t used = 0;
             long long v = std::stoll(id_s, &used);
             if (used != id_s.size()) throw 1;
             id = int32_t(v);
         } catch (...) {
-            if (warnings) warnings->push_back("effects.csv line " + std::to_string(lineno) + ": bad id");
+            warn("bad id");
             continue;
         }
         Effect e;
+        std::string icon = lower(field("icon"));
         e.icon = icon.empty() ? "none" : icon;
-        e.great = (great_s == "1");
-        if (c2 != std::string::npos) {
-            size_t c3 = t.find(',', c2 + 1);
-            if (c3 != std::string::npos) {
-                std::string name = trim(t.substr(c3 + 1));
-                if (name.size() >= 2 && name.front() == '"' && name.back() == '"')
-                    name = replace_all(name.substr(1, name.size() - 2), "\"\"", "\"");
-                e.name = normalize_ws(utf8_to_utf16(name));
-            }
-        }
-        if (e.icon == "none" && !e.great) continue;
+        std::string g = field("great");
+        if (g == "1" || g == "+1") e.rating = 1;
+        else if (g == "-1") e.rating = -1;
+        else if (!g.empty() && g != "0") warn("great must be -1, 0 or 1");
+        e.text_color = normalize_color(field("text_color"));
+        e.name = normalize_ws(utf8_to_utf16(field("name")));
+        if (e.icon == "none" && e.rating == 0 && e.text_color.empty()) continue;
         out[id] = e;
     }
     return out;
@@ -356,7 +394,16 @@ std::string image_markup(const Config& cfg, const std::string& icon) {
 
 std::string color_of(const Config& cfg, const std::string& icon) {
     auto it = cfg.colors.find(icon);
-    return it == cfg.colors.end() ? std::string() : it->second;
+    return it == cfg.colors.end() ? std::string() : normalize_color(it->second);
+}
+
+// The colour for the effect's name: the CSV's text_color, else color.<icon>.
+// Empty = leave the game's colour.
+std::string text_color_for(const Config& cfg, const Effect& e) {
+    bool text = cfg.mode == Mode::Text || cfg.mode == Mode::Both;
+    if (!text || !cfg.color_text) return "";
+    if (!e.text_color.empty()) return e.text_color;
+    return e.icon == "none" ? std::string() : color_of(cfg, e.icon);
 }
 
 }  // namespace
@@ -364,28 +411,30 @@ std::string color_of(const Config& cfg, const std::string& icon) {
 std::string prefix_for(const Config& cfg, const Effect& e) {
     std::string out;
     bool images = cfg.mode == Mode::Image || cfg.mode == Mode::Both;
-    bool text = cfg.mode == Mode::Text || cfg.mode == Mode::Both;
     bool has_icon = e.icon != "none";
+    // the red X for bad ones, unless the effect's own picture already is the red X
+    bool bad_mark = e.rating < 0 && e.icon != cfg.bad_icon;
     if (images) {
         if (has_icon) out += image_markup(cfg, e.icon);
-        if (e.great) out += image_markup(cfg, cfg.great_icon);
-    } else if (e.great) {
+        if (e.rating > 0) out += image_markup(cfg, cfg.great_icon);
+        if (bad_mark) out += image_markup(cfg, cfg.bad_icon);
+    } else if (e.rating > 0) {
         // text only: a gold star made of text
-        std::string gold = color_of(cfg, "great");
+        std::string gold = color_of(cfg, cfg.great_icon);
         out += gold.empty() ? "*" : "<font color='" + gold + "'>*</font>";
+    } else if (bad_mark) {
+        // text only: a red X made of text
+        std::string red = color_of(cfg, cfg.bad_icon);
+        out += red.empty() ? "X" : "<font color='" + red + "'>X</font>";
     }
     if (!out.empty()) out += cfg.separator;
-    if (text && cfg.color_text && has_icon) {
-        std::string col = color_of(cfg, e.icon);
-        if (!col.empty()) out += "<font color='" + col + "'>";
-    }
+    std::string col = text_color_for(cfg, e);
+    if (!col.empty()) out += "<font color='" + col + "'>";
     return out;
 }
 
 std::string suffix_for(const Config& cfg, const Effect& e) {
-    bool text = cfg.mode == Mode::Text || cfg.mode == Mode::Both;
-    if (text && cfg.color_text && e.icon != "none" && !color_of(cfg, e.icon).empty()) return "</font>";
-    return "";
+    return text_color_for(cfg, e).empty() ? std::string() : std::string("</font>");
 }
 
 u16string utf8_to_utf16(const std::string& s) {

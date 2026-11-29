@@ -95,9 +95,10 @@ bool parse_fmg(const uint8_t* data, size_t size, Fmg& out, std::string* why = nu
 enum class Mode { Image, Text, Both };
 
 struct Effect {
-    std::string icon;   // icon name, e.g. "fire"
-    bool great = false;
-    u16string name;     // English name (whitespace collapsed), for recognising the table
+    std::string icon;     // icon name, e.g. "fire"
+    int rating = 0;       // "great" column: 1 = great (gold star), -1 = bad (red X), 0 = nothing
+    u16string name;       // English name (whitespace collapsed), for recognising the table
+    std::string text_color;  // "text_color" column: "#RRGGBB" overrides color.<icon>; empty = none
 };
 
 // Collapses runs of whitespace to one space and trims.
@@ -110,11 +111,12 @@ struct Config {
     std::string image_src = "img://SB_Spectacles_{icon}";
     std::string image_tag = "<img src='{src}' width='{size}' height='{size}' vspace='{vspace}'/>";
     std::string great_icon = "great";
+    std::string bad_icon = "bad";
     std::string separator = " ";
     // raw markup around the whole new name (e.g. <textformat leading='-20'>)
     std::string wrap_before, wrap_after;
     bool color_text = true;
-    std::map<std::string, std::string> colors;  // icon -> "#RRGGBB"
+    std::map<std::string, std::string> colors;  // icon -> "#RRGGBB" ("none" = keep the game's colour)
     std::map<std::string, int> sizes;           // icon -> picture size (0 = no picture)
     std::map<std::string, int> vspaces;         // icon -> vertical offset
     int scan_delay_ms = 4000;
@@ -132,7 +134,9 @@ Config default_config();
 // Parses spectacles.ini text (simple "key = value" lines, ';' or '#' comments,
 // [sections] are only for readability).
 void parse_config(const std::string& text, Config& cfg, std::vector<std::string>* warnings = nullptr);
-// Parses effects.csv text: text_id,icon,great,name
+// Parses effects.csv text. Columns come from the header line
+// (text_id,icon,great,text_color,name); without a header the old
+// text_id,icon,great,name order is assumed. name must be the last column.
 std::unordered_map<int32_t, Effect> parse_effects(const std::string& text, std::vector<std::string>* warnings = nullptr);
 
 // ---------------------------------------------------------- patching -------

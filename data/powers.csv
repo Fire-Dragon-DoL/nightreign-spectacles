@@ -1,62 +1,65 @@
 # Nightreign Spectacles: icons for Dormant Powers (boss globe rewards). Edit freely.
 # Same columns and icon names as effects.csv. Names are for you; the game's own text is used.
-text_id,icon,great,name
-8000000,heart,1,Increased Maximum HP
-8000001,heart,1,Increased Maximum HP
-8010000,fp,0,Increased Maximum FP
-8010001,fp,0,Increased Maximum FP
-8010100,fp,0,Reduced FP Consumption
-8010101,fp,0,Reduced FP Consumption
-8020000,stamina,0,Increased Maximum Stamina
-8020001,stamina,0,Increased Maximum Stamina
-8020200,stamina,0,Increased Stamina Recovery
-8020201,stamina,0,Increased Stamina Recovery
-8100000,sword,1,Improved Physical Attack Power
-8100001,sword,1,Improved Physical Attack Power
-8100500,sword,1,Improved Affinity Attack Power
-8100501,sword,1,Improved Affinity Attack Power
-8120000,sword,0,Improved Stance-Breaking
-8120001,sword,0,Improved Stance-Breaking
-8200000,shield,1,Improved Physical Damage Negation
-8200001,shield,1,Improved Physical Damage Negation
-8200500,shield,0,Improved Affinity Damage Negation
-8200501,shield,0,Improved Affinity Damage Negation
-8210700,shield,0,All Resistances Up
-8210701,shield,0,All Resistances Up
-8230000,shield,0,Improved Poise
-8230001,shield,0,Improved Poise
-8330103,wand,1,Improved Sorceries and Incantations
-8330104,wand,1,Improved Sorceries and Incantations
-8330500,wand,0,Increased Sorceries and Incantation Duration
-8330700,sparkle,0,Dragonwound upon Dragon Communion
-8350400,holy,0,Successful Parries Activate Golden Retaliation
-8360000,sparkle,0,Improved Ultimate Art Guage Charge Speed
-8370000,sparkle,1,Character Skill Cooldown Reduction
-8410000,stamina,0,Improved Dodging
-8410100,lightning,0,Lightning upon Dodging
-8420100,holy,0,Guard Counters Activate Holy Attacks
-8420200,ghost,0,Guard Counters Activate Summoning Attack
-8430000,sword,0,Improved Thrusting Counterattack
-8440000,heart,1,Improved Flask HP Restoration
-8440001,heart,1,Improved Flask HP Restoration
-8440200,heart,1,Gradual Restoration by Flask
-8450100,frost,0,Ice Storm Surge Sprint
-8460200,fire,0,Flame of Frenzy While Walking
-8460400,sparkle,0,Violent Deluge of Star Rain While Walking
-8500000,coin,0,More Runes From Defeated Enemies
-8500100,coin,0,Rune of the Strong
-8500101,coin,0,Rune of the Strong
-8500102,coin,0,Rune of the Strong
-8530200,magic,0,Periodical Giant Glintblades
-8600300,death,0,Sudden Enemy Death upon Attacks
-8610000,heart,1,HP Restoration upon Successive Attacks
-8610100,fp,0,FP Restoration upon Successive Attacks
-8640000,heart,1,Critical Hit HP Restoration
-8640100,fp,0,Critical Hit FP Restoration
-8642000,sword,0,Damage Boosted after Critical Hit
-8650000,heart,0,HP Recovery upon Successful Guard
-8650100,fp,0,FP Recovery upon Successful Guard
-8660200,blood,0,Inflict Blood Loss at Low HP
-8660300,holy,0,Create Holy Ground at Low HP
-8700002,poison,0,Poison Restores HP
-8710002,blood,0,Blood Loss Increases Attack Power
+# great: 1 = gold star (a great one), -1 = red X (a bad one), 0 = nothing
+# text_color: #RRGGBB colours this name (overrides color.<icon> in spectacles.ini),
+#             none = use the colour from spectacles.ini
+text_id,icon,great,text_color,name
+8000000,heart,1,none,Increased Maximum HP
+8000001,heart,1,none,Increased Maximum HP
+8010000,fp,0,none,Increased Maximum FP
+8010001,fp,0,none,Increased Maximum FP
+8010100,fp,0,none,Reduced FP Consumption
+8010101,fp,0,none,Reduced FP Consumption
+8020000,stamina,0,none,Increased Maximum Stamina
+8020001,stamina,0,none,Increased Maximum Stamina
+8020200,stamina,0,none,Increased Stamina Recovery
+8020201,stamina,0,none,Increased Stamina Recovery
+8100000,sword,1,none,Improved Physical Attack Power
+8100001,sword,1,none,Improved Physical Attack Power
+8100500,sword,1,none,Improved Affinity Attack Power
+8100501,sword,1,none,Improved Affinity Attack Power
+8120000,sword,0,none,Improved Stance-Breaking
+8120001,sword,0,none,Improved Stance-Breaking
+8200000,shield,1,none,Improved Physical Damage Negation
+8200001,shield,1,none,Improved Physical Damage Negation
+8200500,shield,0,none,Improved Affinity Damage Negation
+8200501,shield,0,none,Improved Affinity Damage Negation
+8210700,shield,0,none,All Resistances Up
+8210701,shield,0,none,All Resistances Up
+8230000,shield,0,none,Improved Poise
+8230001,shield,0,none,Improved Poise
+8330103,wand,1,none,Improved Sorceries and Incantations
+8330104,wand,1,none,Improved Sorceries and Incantations
+8330500,wand,0,none,Increased Sorceries and Incantation Duration
+8330700,sparkle,0,none,Dragonwound upon Dragon Communion
+8350400,holy,0,none,Successful Parries Activate Golden Retaliation
+8360000,sparkle,0,none,Improved Ultimate Art Guage Charge Speed
+8370000,sparkle,1,none,Character Skill Cooldown Reduction
+8410000,stamina,0,none,Improved Dodging
+8410100,lightning,0,none,Lightning upon Dodging
+8420100,holy,0,none,Guard Counters Activate Holy Attacks
+8420200,ghost,0,none,Guard Counters Activate Summoning Attack
+8430000,sword,0,none,Improved Thrusting Counterattack
+8440000,heart,1,none,Improved Flask HP Restoration
+8440001,heart,1,none,Improved Flask HP Restoration
+8440200,heart,1,none,Gradual Restoration by Flask
+8450100,frost,0,none,Ice Storm Surge Sprint
+8460200,fire,0,none,Flame of Frenzy While Walking
+8460400,sparkle,0,none,Violent Deluge of Star Rain While Walking
+8500000,coin,0,none,More Runes From Defeated Enemies
+8500100,coin,0,none,Rune of the Strong
+8500101,coin,0,none,Rune of the Strong
+8500102,coin,0,none,Rune of the Strong
+8530200,magic,0,none,Periodical Giant Glintblades
+8600300,death,0,none,Sudden Enemy Death upon Attacks
+8610000,heart,1,none,HP Restoration upon Successive Attacks
+8610100,fp,0,none,FP Restoration upon Successive Attacks
+8640000,heart,1,none,Critical Hit HP Restoration
+8640100,fp,0,none,Critical Hit FP Restoration
+8642000,sword,0,none,Damage Boosted after Critical Hit
+8650000,heart,0,none,HP Recovery upon Successful Guard
+8650100,fp,0,none,FP Recovery upon Successful Guard
+8660200,blood,0,none,Inflict Blood Loss at Low HP
+8660300,holy,0,none,Create Holy Ground at Low HP
+8700002,poison,0,none,Poison Restores HP
+8710002,blood,0,none,Blood Loss Increases Attack Power

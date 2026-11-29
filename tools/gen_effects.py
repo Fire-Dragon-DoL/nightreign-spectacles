@@ -12,9 +12,11 @@ Inputs (extracted game data, not stored in this repo):
 The output CSV is the file the mod actually reads, and it is meant to be
 edited by hand: change the icon of a row, or set great=1 for a gold star.
 
-Columns: text_id,icon,great,name
+Columns: text_id,icon,great,text_color,name
   icon   one of the icon names in icons/icons.py (or "none")
-  great  1 = add a gold star (a "good one" for the kids), 0 = no star
+  great  1 = add a gold star (a "good one" for the kids), -1 = add the red X
+         (a bad one), 0 = nothing
+  text_color  #RRGGBB overrides the colour from spectacles.ini; none = use it
 """
 import argparse
 import csv
@@ -170,15 +172,17 @@ def main(argv=None):
     rows = []
     for tid in sorted(names):
         icon, great = classify(names[tid], tid in debuff_text_ids)
-        rows.append((tid, icon, great, clean(names[tid])))
+        rows.append((tid, icon, great, "none", clean(names[tid])))
 
     with open(a.out, "w", encoding="utf-8", newline="") as f:
         f.write("# Nightreign Spectacles: icon for each effect text id. Edit freely.\n")
         f.write("# icon: fire lightning frost holy magic poison rot blood sleep madness death ghost heart fp\n")
         f.write("#       stamina sparkle wand bow hide coin shield muscle sword gift bad none\n")
-        f.write("# great: 1 adds a gold star next to the icon\n")
+        f.write("# great: 1 = gold star (a great one), -1 = red X (a bad one), 0 = nothing\n")
+        f.write("# text_color: #RRGGBB colours this name (overrides color.<icon> in spectacles.ini),\n")
+        f.write("#             none = use the colour from spectacles.ini\n")
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["text_id", "icon", "great", "name"])
+        w.writerow(["text_id", "icon", "great", "text_color", "name"])
         w.writerows(rows)
 
     from collections import Counter

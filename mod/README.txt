@@ -30,7 +30,11 @@ IF SOMETHING LOOKS WRONG
 * Pictures are too big / too small / not lined up: change image_size and
   image_vspace in spectacles.ini.
 * Want a different picture or a gold star on some effect? Edit effects.csv
-  (any text editor or Excel): change the "icon" column, or set "great" to 1.
+  (any text editor or Excel): change the "icon" column, or set "great" to 1
+  (gold star), -1 (red X: a bad one) or 0 (nothing).
+* Want a different colour for one effect's name? Put #RRGGBB in its
+  "text_color" column (none = the colour from spectacles.ini). For a whole
+  kind of effect, use color.<icon> in spectacles.ini (none = game's colour).
 * Dormant Powers (the rewards in the globe a boss drops) have their own list,
   powers.csv, same columns as effects.csv.
 * Your own pictures: put PNG files in the my-icons folder (see the

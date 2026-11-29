@@ -227,6 +227,7 @@ void parse_config(const std::string& text, Config& cfg, std::vector<std::string>
         else if (key == "rescan_interval_ms") as_int(cfg.rescan_interval_ms);
         else if (key == "max_name_length") as_int(cfg.max_name_length);
         else if (key == "log_samples") as_bool(cfg.log_samples);
+        else if (key == "log") as_bool(cfg.log);
         else if (key == "probe_text") cfg.probe_text = val;
         else if (key.rfind("color.", 0) == 0) cfg.colors[key.substr(6)] = val;
         else if (warnings) warnings->push_back("line " + std::to_string(lineno) + ": unknown key '" + key + "'");

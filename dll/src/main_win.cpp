@@ -535,24 +535,23 @@ DWORD WINAPI worker(LPVOID) {
 
 void start() {
     g_dir = module_dir();
-    std::wstring log_path = g_dir + L"\\spectacles.log";
-    g_log = _wfopen(log_path.c_str(), L"w");
+    // settings first: they decide whether there is a log at all
+    g_cfg = default_config();
+    std::string text;
+    bool have_ini = read_file(g_dir + L"\\spectacles.ini", text);
+    std::vector<std::string> warnings;
+    if (have_ini) parse_config(text, g_cfg, &warnings);
+    if (g_cfg.log) {
+        std::wstring log_path = g_dir + L"\\spectacles.log";
+        g_log = _wfopen(log_path.c_str(), L"w");
+    }
     logf("Nightreign Spectacles %s starting (dll folder: %s)", SPECTACLES_VERSION, narrow(g_dir).c_str());
 
     wchar_t exe[MAX_PATH];
     DWORD n = GetModuleFileNameW(nullptr, exe, MAX_PATH);
     logf("game: %s", narrow(std::wstring(exe, n)).c_str());
-
-    g_cfg = default_config();
-    std::string text;
-    if (read_file(g_dir + L"\\spectacles.ini", text)) {
-        std::vector<std::string> warnings;
-        parse_config(text, g_cfg, &warnings);
-        for (const auto& w : warnings) logf("spectacles.ini: %s", w.c_str());
-        logf("loaded spectacles.ini");
-    } else {
-        logf("no spectacles.ini, using defaults");
-    }
+    for (const auto& w : warnings) logf("spectacles.ini: %s", w.c_str());
+    logf(have_ini ? "loaded spectacles.ini" : "no spectacles.ini, using defaults");
     const char* modes[] = {"image", "text", "both"};
     logf("mode=%s image_size=%d image_src=%s", modes[int(g_cfg.mode)], g_cfg.image_size, g_cfg.image_src.c_str());
 

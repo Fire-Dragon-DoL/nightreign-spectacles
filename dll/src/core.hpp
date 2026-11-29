@@ -118,6 +118,7 @@ struct Config {
     int rescan_interval_ms = 120000;
     int max_name_length = 80;  // names FMG vs description FMG heuristic
     bool log_samples = true;
+    bool log = true;  // write spectacles.log
     // Troubleshooting: text (as shown in game) to look for in memory; the log
     // then describes where and how the game stores it.
     std::string probe_text;

@@ -86,6 +86,13 @@ int main(int argc, char** argv) {
     parse_config("[general]\nmode = both\nimage_size = 48\ncolor.fire = #123456\nbogus = 1\n", cfg, &warn);
     CHECK(cfg.image_size == 48);
     CHECK(cfg.colors["fire"] == "#123456");
+    {
+        Config q = default_config();
+        CHECK(q.log);
+        parse_config("log = 0\r\ncolor.Dragon = #FF3030\r\n", q);
+        CHECK(!q.log);
+        CHECK(q.colors["dragon"] == "#FF3030");  // own icon names work, case-insensitive
+    }
     CHECK(warn.size() == 1);
 
     // ---- classification

@@ -1,0 +1,56 @@
+# name<TAB>legend label, in legend order. Written by make_extra_icons.py
+affinity	All magic attacks
+strongarm	Strong hits
+tank	Hard to knock over
+flamesword	Stronger skill
+cheapskill	Cheaper skill
+comboattack	Combo attacks
+combodefense	Combo defense
+cheapspell	Cheaper spells
+healthyattack	Strong at full HP
+arrowdrop	Arrow distance
+chargeattack	Charged attacks
+poisonheal	Poison heals you
+jumpattack	Jump attacks
+incantation	Holy spells
+fastspell	Faster spells
+chargeskill	Charged skills
+dodge	Better dodging
+flask	Better flask
+slowheal	Slowly heals
+slowhurt	Slowly hurts
+killhealth	Kill = health
+killmana	Kill = magic juice
+combohealth	Combo = health
+combomana	Combo = magic juice
+chest	Find more items
+hitheal	Hit back to heal
+ultimate	Ultimate art
+damage	Damage
+helmet	Body defense
+healthydefense	Safe at full HP
+weakhelmet	Weak body defense
+weakdefense	Weaker defense
+shieldultimate	Guard = ultimate
+damagearm	Hurt = stronger
+jar	Jars
+killultimate	Kill = ultimate
+poisonswirl	Poison + attack
+frostswirl	Frost + attack
+weakresist	Weak to ailments
+weakflask	Worse flask
+weakdodge	Worse dodging
+weakrunners	Worse team dodge
+sorcery	Better sorceries
+magicshield	Magic defense
+weakmagicshield	Weak magic defense
+strongresist	Resist ailments
+critical	Critical hits
+criticalblood	Crit + bleeding
+holyground	Holy ground
+damageblood	Bleed damage
+dodgelightning	Dodge + lightning
+slowflask	Slow flask heal
+dodgefrost	Dodge + frost
+giantblade	Giant glintblade
+glintblades	Glintblades

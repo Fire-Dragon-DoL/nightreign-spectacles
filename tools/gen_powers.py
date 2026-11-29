@@ -38,13 +38,16 @@ def main(argv=None):
         icon, great = classify(name, False)
         if any(re.search(p, name.lower()) for p in EXTRA_GREAT):
             great = 1
-        rows.append((tid, icon, great, name))
+        rows.append((tid, icon, great, "none", name))
     rows.sort()
     with open(a.out, "w", encoding="utf-8", newline="") as f:
         f.write("# Nightreign Spectacles: icons for Dormant Powers (boss globe rewards). Edit freely.\n")
         f.write("# Same columns and icon names as effects.csv. Names are for you; the game's own text is used.\n")
+        f.write("# great: 3 = three gold stars, 1 = gold star, 0 = nothing, -1 = red X (a bad one), -3 = three red X\n")
+        f.write("# text_color: #RRGGBB colours this name (overrides color.<icon> in spectacles.ini),\n")
+        f.write("#             none = use the colour from spectacles.ini\n")
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["text_id", "icon", "great", "name"])
+        w.writerow(["text_id", "icon", "great", "text_color", "name"])
         w.writerows(rows)
     print(f"{len(rows)} powers -> {a.out} (great: {sum(r[2] for r in rows)})", file=sys.stderr)
 

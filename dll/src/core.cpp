@@ -220,6 +220,8 @@ void parse_config(const std::string& text, Config& cfg, std::vector<std::string>
         else if (key == "image_src") cfg.image_src = val;
         else if (key == "image_tag") cfg.image_tag = val;
         else if (key == "great_icon") cfg.great_icon = val;
+        else if (key == "wrap_before") cfg.wrap_before = val;
+        else if (key == "wrap_after") cfg.wrap_after = val;
         else if (key == "separator") cfg.separator = replace_all(val, "{space}", " ");
         else if (key == "color_text") as_bool(cfg.color_text);
         else if (key == "scan_delay_ms") as_int(cfg.scan_delay_ms);

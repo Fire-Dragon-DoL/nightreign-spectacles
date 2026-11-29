@@ -111,6 +111,8 @@ struct Config {
     std::string image_tag = "<img src='{src}' width='{size}' height='{size}' vspace='{vspace}'/>";
     std::string great_icon = "great";
     std::string separator = " ";
+    // raw markup around the whole new name (e.g. <textformat leading='-20'>)
+    std::string wrap_before, wrap_after;
     bool color_text = true;
     std::map<std::string, std::string> colors;  // icon -> "#RRGGBB"
     std::map<std::string, int> sizes;           // icon -> picture size (0 = no picture)
@@ -244,7 +246,7 @@ std::vector<PatchItem> plan_patch(const Fmg& fmg, const std::unordered_map<int32
         PatchItem p;
         p.id = id;
         p.slot = slot;
-        p.text = utf8_to_utf16(pre) + original + utf8_to_utf16(suf);
+        p.text = utf8_to_utf16(cfg.wrap_before + pre) + original + utf8_to_utf16(suf + cfg.wrap_after);
         out.push_back(std::move(p));
     });
     return out;

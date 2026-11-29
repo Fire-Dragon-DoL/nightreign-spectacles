@@ -98,6 +98,17 @@ int main(int argc, char** argv) {
         CHECK(prefix_for(q, bad) == "<img src='img://SB_Spectacles_bad' width='24' height='24' vspace='-8'/> <font color='#FF3030'>");
         parse_config("size.bad = 0\n", q);
         CHECK(prefix_for(q, bad) == "<font color='#FF3030'>");
+        {
+            Config w = default_config();
+            parse_config("wrap_before = <textformat leading='-20'>\nwrap_after = </textformat>\n", w);
+            Fmg f2;
+            CHECK(parse_fmg(bytes.data(), bytes.size(), f2));
+            auto plan = plan_patch(f2, effects, w, [](int64_t) { return false; });
+            CHECK(!plan.empty());
+            std::string t = utf16_to_utf8(plan[0].text);
+            CHECK(t.rfind("<textformat leading='-20'><img", 0) == 0);
+            CHECK(t.size() > 13 && t.compare(t.size() - 13, 13, "</textformat>") == 0);
+        }
         Effect star{"heart", true, {}};
         CHECK(prefix_for(q, star).find("SB_Spectacles_great") == std::string::npos);
     }

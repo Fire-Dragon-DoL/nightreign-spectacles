@@ -433,11 +433,22 @@ size_t patch_names(Candidate& t) {
         }
     }
     MemoryBarrier();
+    // Loaded tables can be read-only: make the slot table writable once (not
+    // once per entry, which took seconds), swap, then restore.
+    uintptr_t table = base + uintptr_t(t.fmg.header.offsets_offset);
+    size_t table_len = size_t(t.fmg.header.string_count) * 8;
+    DWORD old = 0;
+    bool unprotected = false;
+    MEMORY_BASIC_INFORMATION mbi;
+    if (VirtualQuery(reinterpret_cast<LPCVOID>(table), &mbi, sizeof(mbi)) && mbi.State == MEM_COMMIT &&
+        !(mbi.Protect & (PAGE_READWRITE | PAGE_EXECUTE_READWRITE)))
+        unprotected = VirtualProtect(reinterpret_cast<LPVOID>(table), table_len, PAGE_READWRITE, &old) != 0;
     size_t done = 0;
     for (const auto& s : slots) {
         uintptr_t at = base + uintptr_t(t.fmg.slot_position(s.first));
         if (cas_slot(at, t.fmg.slot_value(s.first), s.second)) done++;
     }
+    if (unprotected) VirtualProtect(reinterpret_cast<LPVOID>(table), table_len, old, &old);
     logf("  patched %u of %u effect names in FMG at %p", unsigned(done), unsigned(plan.size()), (void*)base);
     return done;
 }

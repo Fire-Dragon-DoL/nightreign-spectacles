@@ -11,6 +11,7 @@ Outputs (all regenerated, all committed):
   icons/atlas.png        all icons in one 1024x512 sheet (what the game loads)
   icons/atlas.txt        name x y w h, one line per icon (the sheet's layout)
   icons/legend.png       a printable "what does this picture mean" poster
+                         (built-ins + the extra icons listed in icons/extra_icons.txt)
   builder/assets/        copies of atlas.png + atlas.txt (embedded in the installer)
 
 Only needs Pillow.  python3 icons/make_icons.py
@@ -409,6 +410,21 @@ def font(size):
     return ImageFont.load_default()
 
 
+def load_extra_icons(here):
+    """(name, label) pairs written by make_extra_icons.py; none if it never ran."""
+    path = os.path.join(here, "extra_icons.txt")
+    if not os.path.exists(path):
+        return []
+    out = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.rstrip("\n")
+            if line and not line.startswith("#"):
+                name, label = line.split("\t", 1)
+                out.append((name, label))
+    return out
+
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     os.makedirs(os.path.join(here, "png"), exist_ok=True)
@@ -431,22 +447,30 @@ def main():
         with open(os.path.join(folder, "atlas.txt"), "w", newline="\n") as f:
             f.write("\n".join(layout) + "\n")
 
-    # printable legend poster for the kids (and the grown-ups)
+    # printable legend poster for the kids (and the grown-ups): the built-ins,
+    # then the extra icons from make_extra_icons.py (mod/my-icons)
+    meaning = dict(MEANING)
+    names = list(ICONS)
+    for name, label in load_extra_icons(here):
+        imgs[name] = Image.open(os.path.join(here, "..", "mod", "my-icons", name + ".png")).convert("RGBA")
+        meaning[name] = label
+        names.append(name)
     big = 160
-    lc, lr = 4, math.ceil(len(ICONS) / 4)
+    lc, lr = 4, math.ceil(len(names) / 4)
     pw, ph = lc * 300, 140 + lr * (big + 70)
     poster = Image.new("RGB", (pw, ph), (24, 22, 34))
     pd = ImageDraw.Draw(poster)
     pd.text((pw // 2, 60), "Nightreign Spectacles - what the pictures mean", fill=(255, 255, 255),
             font=font(40), anchor="mm")
-    for i, name in enumerate(ICONS):
+    for i, name in enumerate(names):
         x = (i % lc) * 300 + 150
         y = 140 + (i // lc) * (big + 70)
         im = imgs[name].resize((big, big), Image.LANCZOS)
         poster.paste(im, (x - big // 2, y), im)
-        pd.text((x, y + big + 22), MEANING[name], fill=(255, 240, 200), font=font(24), anchor="mm")
+        pd.text((x, y + big + 22), meaning[name], fill=(255, 240, 200), font=font(24), anchor="mm")
     poster.save(os.path.join(here, "legend.png"))
-    print(f"{len(ICONS)} icons -> icons/png, icons/atlas.png ({atlas.size[0]}x{atlas.size[1]}), icons/legend.png",
+    print(f"{len(ICONS)} icons -> icons/png, icons/atlas.png ({atlas.size[0]}x{atlas.size[1]}), "
+          f"icons/legend.png ({len(names)} pictures)",
           file=sys.stderr)
 
 

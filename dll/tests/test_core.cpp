@@ -92,6 +92,14 @@ int main(int argc, char** argv) {
         parse_config("log = 0\r\ncolor.Dragon = #FF3030\r\n", q);
         CHECK(!q.log);
         CHECK(q.colors["dragon"] == "#FF3030");  // own icon names work, case-insensitive
+        // per-icon picture size / offset; size 0 = colour only
+        parse_config("mode = both\nsize.bad = 24\nvspace.bad = -8\nsize.great = 0\n", q);
+        Effect bad{"bad", false, {}};
+        CHECK(prefix_for(q, bad) == "<img src='img://SB_Spectacles_bad' width='24' height='24' vspace='-8'/> <font color='#FF3030'>");
+        parse_config("size.bad = 0\n", q);
+        CHECK(prefix_for(q, bad) == "<font color='#FF3030'>");
+        Effect star{"heart", true, {}};
+        CHECK(prefix_for(q, star).find("SB_Spectacles_great") == std::string::npos);
     }
     CHECK(warn.size() == 1);
 

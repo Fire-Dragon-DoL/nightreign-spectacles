@@ -113,6 +113,8 @@ struct Config {
     std::string separator = " ";
     bool color_text = true;
     std::map<std::string, std::string> colors;  // icon -> "#RRGGBB"
+    std::map<std::string, int> sizes;           // icon -> picture size (0 = no picture)
+    std::map<std::string, int> vspaces;         // icon -> vertical offset
     int scan_delay_ms = 4000;
     int scan_interval_ms = 3000;
     int rescan_interval_ms = 120000;

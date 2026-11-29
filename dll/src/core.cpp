@@ -230,6 +230,8 @@ void parse_config(const std::string& text, Config& cfg, std::vector<std::string>
         else if (key == "log") as_bool(cfg.log);
         else if (key == "probe_text") cfg.probe_text = val;
         else if (key.rfind("color.", 0) == 0) cfg.colors[key.substr(6)] = val;
+        else if (key.rfind("size.", 0) == 0) { int v = 0; as_int(v); cfg.sizes[key.substr(5)] = v; }
+        else if (key.rfind("vspace.", 0) == 0) { int v = 0; as_int(v); cfg.vspaces[key.substr(7)] = v; }
         else if (warnings) warnings->push_back("line " + std::to_string(lineno) + ": unknown key '" + key + "'");
     }
 }
@@ -336,12 +338,17 @@ void decide_kinds(std::vector<Classification>& tables, const Config& cfg) {
 namespace {
 
 std::string image_markup(const Config& cfg, const std::string& icon) {
+    auto si = cfg.sizes.find(icon);
+    int size = si == cfg.sizes.end() ? cfg.image_size : si->second;
+    auto vi = cfg.vspaces.find(icon);
+    int vspace = vi == cfg.vspaces.end() ? cfg.image_vspace : vi->second;
+    if (size <= 0) return "";
     std::string src = replace_all(cfg.image_src, "{icon}", icon);
     std::string tag = cfg.image_tag;
     tag = replace_all(tag, "{src}", src);
     tag = replace_all(tag, "{icon}", icon);
-    tag = replace_all(tag, "{size}", std::to_string(cfg.image_size));
-    tag = replace_all(tag, "{vspace}", std::to_string(cfg.image_vspace));
+    tag = replace_all(tag, "{size}", std::to_string(size));
+    tag = replace_all(tag, "{vspace}", std::to_string(vspace));
     return tag;
 }
 

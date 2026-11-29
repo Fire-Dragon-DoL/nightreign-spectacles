@@ -1,6 +1,6 @@
 {
   "name": "nightreign-spectacles-configurator",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Single-file HTML editor for Nightreign Spectacles effects.csv / powers.csv.",
   "type": "module",

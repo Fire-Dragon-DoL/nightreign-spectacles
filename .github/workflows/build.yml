@@ -13,10 +13,21 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: "1.24"
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: configurator/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: configurator/.nvmrc
+          cache: pnpm
+          cache-dependency-path: configurator/pnpm-lock.yaml
       - name: Install mingw-w64
         run: sudo apt-get update && sudo apt-get install -y g++-mingw-w64-x86-64-posix zip
       - name: Test
         run: mkdir -p build && make test
+      - name: Test configurator (lint, typecheck, unit, build, e2e in Chrome)
+        working-directory: configurator
+        run: pnpm install --frozen-lockfile && pnpm check
       - name: Build zip
         run: make zip
       - uses: actions/upload-artifact@v4

@@ -69,7 +69,7 @@ func main() {
 	}
 
 	code := 0
-	if err := run(*gameDir, *outDir, *fromDir, *dump); err != nil {
+	if err := runWith(*gameDir, *outDir, *fromDir, *dump, filepath.Join(exeDir, "my-icons")); err != nil {
 		logf("")
 		logf("FAILED: %v", err)
 		logf("Nothing in your game folder was changed. Please send spectacles-builder.log if you need help.")
@@ -83,6 +83,10 @@ func main() {
 }
 
 func run(gameDir, outDir, fromDir string, dump bool) error {
+	return runWith(gameDir, outDir, fromDir, dump, "")
+}
+
+func runWith(gameDir, outDir, fromDir string, dump bool, iconsDir string) error {
 	logf("Nightreign Spectacles icon installer %s", version)
 	logf("")
 
@@ -125,6 +129,23 @@ func run(gameDir, outDir, fromDir string, dump bool) error {
 	full, err := decodeAtlas()
 	if err != nil {
 		return err
+	}
+	if iconsDir != "" {
+		custom, notes, err := loadCustomIcons(iconsDir)
+		if err != nil {
+			return fmt.Errorf("reading %s: %w", iconsDir, err)
+		}
+		for _, n := range notes {
+			logf("  my-icons: %s", n)
+		}
+		if len(custom) > 0 {
+			var merged []string
+			full, cells, merged = mergeIcons(full, cells, custom)
+			logf("Using %d picture(s) from %s", len(custom), iconsDir)
+			for _, n := range merged {
+				logf("  %s", n)
+			}
+		}
 	}
 
 	done := 0

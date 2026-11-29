@@ -8,7 +8,7 @@
 # Needs: x86_64-w64-mingw32-g++ (mingw-w64), go >= 1.24, zip.
 # On Debian/Ubuntu: apt install g++-mingw-w64-x86-64-posix golang zip
 
-VERSION ?= 0.1.2
+VERSION ?= 0.1.3
 NAME    := nightreign-spectacles
 BUILD   := build
 STAGE   := $(BUILD)/$(NAME)
@@ -40,15 +40,16 @@ $(BUILD)/spectacles-builder.exe: $(GO_SRC)
 		-ldflags "-s -w -X main.version=$(VERSION)" -o ../$@ .
 
 zip: $(BUILD)/spectacles.dll $(BUILD)/spectacles-builder.exe $(BUILD)/spectacles-selftest.exe
-	rm -rf $(STAGE) && mkdir -p $(STAGE)/extras $(STAGE)/files dist
+	rm -rf $(STAGE) && mkdir -p $(STAGE)/extras $(STAGE)/files $(STAGE)/my-icons dist
 	cp $(BUILD)/spectacles.dll $(BUILD)/spectacles-builder.exe $(STAGE)/
 	cp $(BUILD)/spectacles-selftest.exe $(STAGE)/extras/
 	cp mod/spectacles.me3 mod/spectacles.ini mod/selftest.bat mod/uninstall.bat $(STAGE)/
 	cp mod/files/README.txt $(STAGE)/files/
+	cp mod/my-icons/README.txt $(STAGE)/my-icons/
 	cp mod/README.txt $(STAGE)/README.txt
 	cp data/effects.csv $(STAGE)/effects.csv
 	cp icons/legend.png $(STAGE)/what-the-pictures-mean.png
-	cd $(STAGE) && sed -i 's/$$/\r/' README.txt spectacles.ini spectacles.me3 selftest.bat uninstall.bat files/README.txt
+	cd $(STAGE) && sed -i 's/$$/\r/' README.txt spectacles.ini spectacles.me3 selftest.bat uninstall.bat files/README.txt my-icons/README.txt
 	rm -f $(ZIP)
 	cd $(BUILD) && zip -r -9 -q ../$(ZIP) $(NAME)
 	@echo "built $(ZIP)"

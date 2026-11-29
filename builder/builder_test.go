@@ -8,6 +8,9 @@ import (
 	"crypto/x509"
 	"encoding/binary"
 	"encoding/pem"
+	"fmt"
+	"image"
+	"image/png"
 	"math/big"
 	"os"
 	"path/filepath"
@@ -427,5 +430,53 @@ func TestRefusesToWriteIntoGameFolder(t *testing.T) {
 	}
 	if !isInside(filepath.Join(game, "a", "b"), game) || isInside(t.TempDir(), game) {
 		t.Fatal("isInside")
+	}
+}
+
+func TestCustomIcons(t *testing.T) {
+	dir := t.TempDir()
+	write := func(name string, w, h int) {
+		img := image.NewNRGBA(image.Rect(0, 0, w, h))
+		for i := range img.Pix {
+			img.Pix[i] = 200
+		}
+		f, _ := os.Create(filepath.Join(dir, name))
+		png.Encode(f, img)
+		f.Close()
+	}
+	write("fire.png", 300, 300)   // replaces a built-in icon
+	write("Dragon.png", 64, 32)   // new icon, name lowercased, not square
+	write("bad name.png", 10, 10) // refused
+	os.WriteFile(filepath.Join(dir, "notes.txt"), []byte("x"), 0o644)
+	custom, notes, err := loadCustomIcons(dir)
+	if err != nil || len(custom) != 2 || len(notes) != 1 {
+		t.Fatalf("custom=%d notes=%v err=%v", len(custom), notes, err)
+	}
+	cells, _ := parseAtlasTXT(atlasTXT)
+	full, _ := decodeAtlas()
+	sheet, out, _ := mergeIcons(full, cells, custom)
+	if len(out) != len(cells)+1 || out[len(out)-1].name != "dragon" {
+		t.Fatalf("cells %d last %q", len(out), out[len(out)-1].name)
+	}
+	if sheet.Bounds().Dx() != 1024 || sheet.Bounds().Dy() != 512 {
+		t.Fatalf("sheet %v", sheet.Bounds())
+	}
+	// fire cell now holds the custom grey; dragon is letterboxed (transparent top row)
+	o := sheet.PixOffset(64, 64)
+	if sheet.Pix[o] != 200 || sheet.Pix[o+3] != 200 {
+		t.Fatal("fire not replaced")
+	}
+	d := out[len(out)-1]
+	if sheet.Pix[sheet.PixOffset(d.x+64, d.y+2)+3] != 0 || sheet.Pix[sheet.PixOffset(d.x+64, d.y+64)+3] == 0 {
+		t.Fatal("dragon not fitted/centred")
+	}
+	// many icons grow the sheet
+	many := map[string]*image.NRGBA{}
+	for i := 0; i < 20; i++ {
+		many[fmt.Sprintf("extra%02d", i)] = custom["dragon"]
+	}
+	big, _, _ := mergeIcons(full, cells, many)
+	if big.Bounds().Dy() != 6*128 {
+		t.Fatalf("grown sheet %v", big.Bounds())
 	}
 }

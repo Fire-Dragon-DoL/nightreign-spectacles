@@ -31,6 +31,8 @@ IF SOMETHING LOOKS WRONG
   image_vspace in spectacles.ini.
 * Want a different picture or a gold star on some effect? Edit effects.csv
   (any text editor or Excel): change the "icon" column, or set "great" to 1.
+* Your own pictures: put PNG files in the my-icons folder (see the
+  README.txt there) and run spectacles-builder.exe again.
 * selftest.bat checks the mod works on your PC without starting the game.
 
 UNINSTALL / UNDO

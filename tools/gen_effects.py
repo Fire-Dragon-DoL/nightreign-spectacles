@@ -8,16 +8,13 @@ Inputs (extracted game data, not stored in this repo):
   --names   AttachEffectName.fmg.xml        (WitchyBND / Smithbox export)
   --names   AttachEffectName_dlc01.fmg.xml  (optional, repeatable)
   --params  AttachEffectParam.csv           (optional: marks debuffs as "bad")
-  --tables  AttachEffectTableParam.csv      (optional, with --antique: marks deep relic texts)
-  --antique EquipParamAntique.csv           (optional, with --tables)
 
 The output CSV is the file the mod actually reads, and it is meant to be
 edited by hand: change the icon of a row, or set great=1 for a gold star.
 
-Columns: text_id,icon,great,relic,name
-  icon   one of the icon names in icons/make_icons.py (or "none")
+Columns: text_id,icon,great,name
+  icon   one of the icon names in icons/icons.py (or "none")
   great  1 = add a gold star (a "good one" for the kids), 0 = no star
-  relic  1 = shown on deep relics (two lines in a small box): uses relic_size
 """
 import argparse
 import csv
@@ -153,8 +150,6 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--names", action="append", required=True)
     ap.add_argument("--params")
-    ap.add_argument("--tables")
-    ap.add_argument("--antique")
     ap.add_argument("--out", default="data/effects.csv")
     a = ap.parse_args(argv)
 
@@ -172,51 +167,25 @@ def main(argv=None):
                     except (KeyError, ValueError):
                         pass
 
-    relic_text_ids = set()
-    if a.tables and a.antique and a.params:
-        text_of = {}
-        with open(a.params, encoding="utf-8-sig", newline="") as f:
-            for row in csv.DictReader(f):
-                text_of[row["ID"]] = row["attachTextId"]
-        tables = {}
-        with open(a.tables, encoding="utf-8-sig", newline="") as f:
-            for row in csv.DictReader(f):
-                tables.setdefault(row["ID"], set()).add(row["attachEffectId"])
-        with open(a.antique, encoding="utf-8-sig", newline="") as f:
-            for row in csv.DictReader(f):
-                cols = ["attachEffectTableId_%d" % i for i in (1, 2, 3)]
-                curse = ["attachEffectTableId_curse%d" % i for i in (1, 2, 3)]
-                cur = [row.get(k) for k in curse if row.get(k) not in (None, "", "0", "-1")]
-                if not cur:
-                    continue  # only deep relics (with curse slots) have the cramped two-line box
-                for t in cur + [row.get(k) for k in cols if row.get(k) not in (None, "", "0", "-1")]:
-                    for e in tables.get(t, ()):
-                        if e in text_of:
-                            try:
-                                relic_text_ids.add(int(text_of[e]))
-                            except ValueError:
-                                pass
-
     rows = []
     for tid in sorted(names):
         icon, great = classify(names[tid], tid in debuff_text_ids)
-        rows.append((tid, icon, great, 1 if tid in relic_text_ids else 0, clean(names[tid])))
+        rows.append((tid, icon, great, clean(names[tid])))
 
     with open(a.out, "w", encoding="utf-8", newline="") as f:
         f.write("# Nightreign Spectacles: icon for each effect text id. Edit freely.\n")
         f.write("# icon: fire lightning frost holy magic poison rot blood sleep madness death ghost heart fp\n")
         f.write("#       stamina sparkle wand bow hide coin shield muscle sword gift bad none\n")
         f.write("# great: 1 adds a gold star next to the icon\n")
-        f.write("# relic: 1 = shown on deep relics, where the box is small: uses relic_size from spectacles.ini\n")
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["text_id", "icon", "great", "relic", "name"])
+        w.writerow(["text_id", "icon", "great", "name"])
         w.writerows(rows)
 
     from collections import Counter
     c = Counter(r[1] for r in rows)
     print(f"{len(rows)} effects -> {a.out}", file=sys.stderr)
     print(", ".join(f"{k}:{v}" for k, v in c.most_common()), file=sys.stderr)
-    print(f"great: {sum(r[2] for r in rows)}, relic: {sum(r[3] for r in rows)}", file=sys.stderr)
+    print(f"great: {sum(r[2] for r in rows)}", file=sys.stderr)
 
 
 if __name__ == "__main__":

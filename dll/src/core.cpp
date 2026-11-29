@@ -217,8 +217,6 @@ void parse_config(const std::string& text, Config& cfg, std::vector<std::string>
             else if (warnings) warnings->push_back("line " + std::to_string(lineno) + ": mode must be image, text or both");
         } else if (key == "image_size") as_int(cfg.image_size);
         else if (key == "image_vspace") as_int(cfg.image_vspace);
-        else if (key == "relic_size") as_int(cfg.relic_size);
-        else if (key == "relic_vspace") as_int(cfg.relic_vspace);
         else if (key == "image_src") cfg.image_src = val;
         else if (key == "image_tag") cfg.image_tag = val;
         else if (key == "great_icon") cfg.great_icon = val;
@@ -240,54 +238,27 @@ void parse_config(const std::string& text, Config& cfg, std::vector<std::string>
     }
 }
 
-namespace {
-// Splits one CSV line; the last column (the name) keeps any commas.
-std::vector<std::string> split_csv(const std::string& t, size_t columns) {
-    std::vector<std::string> out;
-    size_t pos = 0;
-    while (out.size() + 1 < columns) {
-        size_t c = t.find(',', pos);
-        if (c == std::string::npos) break;
-        out.push_back(trim(t.substr(pos, c - pos)));
-        pos = c + 1;
-    }
-    out.push_back(trim(t.substr(pos)));
-    return out;
-}
-}  // namespace
-
 std::unordered_map<int32_t, Effect> parse_effects(const std::string& text, std::vector<std::string>* warnings) {
     std::unordered_map<int32_t, Effect> out;
     std::istringstream in(text);
     std::string line;
     int lineno = 0;
-    // column positions; the default is the original layout text_id,icon,great,name
-    int c_id = 0, c_icon = 1, c_great = 2, c_relic = -1, c_name = 3;
-    size_t columns = 4;
     while (std::getline(in, line)) {
         lineno++;
         std::string t = trim(line);
         if (t.empty() || t[0] == '#') continue;
-        if (lower(t).rfind("text_id", 0) == 0) {  // header: learn the columns
-            std::vector<std::string> h = split_csv(lower(t), 64);
-            c_id = c_icon = c_great = c_relic = c_name = -1;
-            for (size_t i = 0; i < h.size(); i++) {
-                if (h[i] == "text_id") c_id = int(i);
-                else if (h[i] == "icon") c_icon = int(i);
-                else if (h[i] == "great") c_great = int(i);
-                else if (h[i] == "relic") c_relic = int(i);
-                else if (h[i] == "name") c_name = int(i);
-            }
-            columns = h.size();
-            if (c_id < 0 || c_icon < 0) {
-                if (warnings) warnings->push_back("effects.csv: header needs text_id and icon");
-                c_id = 0; c_icon = 1; c_great = 2; c_relic = -1; c_name = 3; columns = 4;
-            }
-            continue;
+        // text_id,icon,great,name   (name may contain commas/quotes: ignored)
+        size_t c1 = t.find(',');
+        if (c1 == std::string::npos) continue;
+        size_t c2 = t.find(',', c1 + 1);
+        std::string id_s = trim(t.substr(0, c1));
+        std::string icon = lower(trim(t.substr(c1 + 1, c2 == std::string::npos ? std::string::npos : c2 - c1 - 1)));
+        std::string great_s;
+        if (c2 != std::string::npos) {
+            size_t c3 = t.find(',', c2 + 1);
+            great_s = trim(t.substr(c2 + 1, c3 == std::string::npos ? std::string::npos : c3 - c2 - 1));
         }
-        std::vector<std::string> f = split_csv(t, columns);
-        auto col = [&](int i) { return i >= 0 && size_t(i) < f.size() ? f[size_t(i)] : std::string(); };
-        std::string id_s = col(c_id);
+        if (id_s == "text_id") continue;  // header
         int32_t id;
         try {
             size_t used = 0;
@@ -299,14 +270,17 @@ std::unordered_map<int32_t, Effect> parse_effects(const std::string& text, std::
             continue;
         }
         Effect e;
-        std::string icon = lower(col(c_icon));
         e.icon = icon.empty() ? "none" : icon;
-        e.great = col(c_great) == "1";
-        e.relic = col(c_relic) == "1";
-        std::string name = col(c_name);
-        if (name.size() >= 2 && name.front() == '"' && name.back() == '"')
-            name = replace_all(name.substr(1, name.size() - 2), "\"\"", "\"");
-        e.name = normalize_ws(utf8_to_utf16(name));
+        e.great = (great_s == "1");
+        if (c2 != std::string::npos) {
+            size_t c3 = t.find(',', c2 + 1);
+            if (c3 != std::string::npos) {
+                std::string name = trim(t.substr(c3 + 1));
+                if (name.size() >= 2 && name.front() == '"' && name.back() == '"')
+                    name = replace_all(name.substr(1, name.size() - 2), "\"\"", "\"");
+                e.name = normalize_ws(utf8_to_utf16(name));
+            }
+        }
         if (e.icon == "none" && !e.great) continue;
         out[id] = e;
     }
@@ -365,15 +339,11 @@ void decide_kinds(std::vector<Classification>& tables, const Config& cfg) {
 
 namespace {
 
-std::string image_markup(const Config& cfg, const std::string& icon, bool relic) {
+std::string image_markup(const Config& cfg, const std::string& icon) {
     auto si = cfg.sizes.find(icon);
     int size = si == cfg.sizes.end() ? cfg.image_size : si->second;
     auto vi = cfg.vspaces.find(icon);
     int vspace = vi == cfg.vspaces.end() ? cfg.image_vspace : vi->second;
-    if (relic) {
-        size = cfg.relic_size;
-        vspace = cfg.relic_vspace;
-    }
     if (size <= 0) return "";
     std::string src = replace_all(cfg.image_src, "{icon}", icon);
     std::string tag = cfg.image_tag;
@@ -397,8 +367,8 @@ std::string prefix_for(const Config& cfg, const Effect& e) {
     bool text = cfg.mode == Mode::Text || cfg.mode == Mode::Both;
     bool has_icon = e.icon != "none";
     if (images) {
-        if (has_icon) out += image_markup(cfg, e.icon, e.relic);
-        if (e.great) out += image_markup(cfg, cfg.great_icon, e.relic);
+        if (has_icon) out += image_markup(cfg, e.icon);
+        if (e.great) out += image_markup(cfg, cfg.great_icon);
     } else if (e.great) {
         // text only: a gold star made of text
         std::string gold = color_of(cfg, "great");

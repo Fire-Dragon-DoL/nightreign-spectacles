@@ -97,7 +97,6 @@ enum class Mode { Image, Text, Both };
 struct Effect {
     std::string icon;   // icon name, e.g. "fire"
     bool great = false;
-    bool relic = false; // shown on deep relics: uses relic_size / relic_vspace
     u16string name;     // English name (whitespace collapsed), for recognising the table
 };
 
@@ -108,10 +107,6 @@ struct Config {
     Mode mode = Mode::Both;
     int image_size = 40;
     int image_vspace = -50;
-    // deep relics show effect + curse in a small two-line box; bigger icons
-    // there hide the curse line (26 was the most that fit in game)
-    int relic_size = 26;
-    int relic_vspace = -24;
     std::string image_src = "img://SB_Spectacles_{icon}";
     std::string image_tag = "<img src='{src}' width='{size}' height='{size}' vspace='{vspace}'/>";
     std::string great_icon = "great";

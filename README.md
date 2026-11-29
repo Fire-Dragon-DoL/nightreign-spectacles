@@ -62,15 +62,11 @@ ME3 loads them instead of the originals. The game's text renderer resolves
 
 ### Customising
 
-* `effects.csv` - one row per effect text id: `text_id,icon,great,relic,name`.
-  `relic = 1` marks texts that can appear on deep relics, whose small two-line box
-  (effect + curse) only fits icons up to ~26 px: those use `relic_size` /
-  `relic_vspace` from the ini, everything else `image_size` / `image_vspace`. Change the
+* `effects.csv` - one row per effect text id: `text_id,icon,great,name`. Change the
   `icon` (fire lightning frost holy magic poison rot blood sleep madness death ghost
   heart fp stamina sparkle wand bow hide coin shield muscle sword gift bad none) or set
   `great` to `1` for a gold star. Regenerate from game data with
-  `tools/gen_effects.py` (see the script's help for the inputs; the relic column
-  comes from AttachEffectTableParam + EquipParamAntique).
+  `tools/gen_effects.py` (see the script's help for the inputs).
 * `my-icons/` (next to the builder) - your own PNGs. `fire.png` replaces the fire
   icon, any other name (`dragon.png`) adds a new icon usable in `effects.csv`.
   Re-run the builder afterwards; pictures are fitted to 128×128.

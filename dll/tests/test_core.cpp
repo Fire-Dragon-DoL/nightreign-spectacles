@@ -270,21 +270,6 @@ int main(int argc, char** argv) {
         CHECK(e.count(320200) && e[320200].icon == "fire");
     }
 
-    // ---- relic column: header-aware, old files still work
-    {
-        auto e2 = parse_effects("text_id,icon,great,relic,name\n8810400,bad,0,1,Rot Buildup, with comma\n8760100,bad,0,0,Reduced Maximum FP\n");
-        CHECK(e2.size() == 2 && e2[8810400].relic && !e2[8760100].relic);
-        CHECK(utf16_to_utf8(e2[8810400].name) == "Rot Buildup, with comma");
-        auto e3 = parse_effects("text_id,icon,great,name\n1,fire,1,Old, style\n");
-        CHECK(e3.size() == 1 && !e3[1].relic && e3[1].great && utf16_to_utf8(e3[1].name) == "Old, style");
-        Config rc = default_config();
-        rc.mode = Mode::Image;
-        CHECK(prefix_for(rc, e2[8810400]) == "<img src='img://SB_Spectacles_bad' width='26' height='26' vspace='-24'/> ");
-        CHECK(prefix_for(rc, e2[8760100]) == "<img src='img://SB_Spectacles_bad' width='40' height='40' vspace='-50'/> ");
-        parse_config("relic_size = 20\nrelic_vspace = -10\n", rc);
-        CHECK(prefix_for(rc, e2[8810400]) == "<img src='img://SB_Spectacles_bad' width='20' height='20' vspace='-10'/> ");
-    }
-
     // ---- utf8 <-> utf16
     CHECK(utf16_to_utf8(utf8_to_utf16("Améliorée ★ 火")) == "Améliorée ★ 火");
 

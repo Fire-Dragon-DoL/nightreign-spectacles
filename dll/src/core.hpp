@@ -37,13 +37,17 @@ struct FmgHeader {
     uint32_t file_size = 0;
     uint32_t group_count = 0;
     uint32_t string_count = 0;
-    uint64_t offsets_offset = 0;  // where the string offset slots start
+    uint64_t offsets_offset = 0;  // where the string offset slots start (relative)
+    bool relocated = false;       // the header held it as an absolute address
 };
 
 // Checks the 0x28 header bytes. Cheap, used while scanning memory.
-bool parse_fmg_header(const uint8_t* p, size_t avail, FmgHeader& out);
+// `base` is the address the header lives at (0 if unknown); when given, a
+// header whose offsets field was turned into an absolute address (as the
+// game does when it loads a table) is accepted too.
+bool parse_fmg_header(const uint8_t* p, size_t avail, FmgHeader& out, uint64_t base = 0);
 // Why a header was refused: 0 = accepted, otherwise one of kRejectNames.
-int fmg_header_reject(const uint8_t* p, size_t avail);
+int fmg_header_reject(const uint8_t* p, size_t avail, uint64_t base = 0);
 constexpr int kRejectCount = 12;
 extern const char* const kRejectNames[kRejectCount];
 

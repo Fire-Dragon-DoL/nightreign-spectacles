@@ -66,7 +66,9 @@ inline std::vector<uint8_t> make_fmg(const std::map<int32_t, std::u16string>& en
 inline std::u16string game_lookup(const uint8_t* base, int32_t id) {
     Fmg f;
     FmgHeader h;
-    assert(parse_fmg_header(base, 0x28, h));
+    bool ok = parse_fmg_header(base, 0x28, h, uint64_t(uintptr_t(base)));
+    assert(ok);
+    (void)ok;
     // re-parse groups straight from memory (size is irrelevant for lookups)
     std::vector<FmgGroup> groups;
     for (uint32_t i = 0; i < h.group_count; i++) {
@@ -80,7 +82,7 @@ inline std::u16string game_lookup(const uint8_t* base, int32_t id) {
             int64_t off;
             std::memcpy(&off, base + h.offsets_offset + slot * 8, 8);
             if (off == 0) return u"<null>";
-            const uint8_t* p = base + off;
+            const uint8_t* p = h.relocated ? reinterpret_cast<const uint8_t*>(uintptr_t(off)) : base + off;
             std::u16string s;
             for (;; p += 2) {
                 char16_t c = char16_t(p[0] | (p[1] << 8));

@@ -40,6 +40,23 @@ int main(int argc, char** argv) {
     for (auto& kv : names) descs[kv.first] = kv.second + u". A long description of what this effect does in battle.";
 
     auto* name_tbl = static_cast<uint8_t*>(heap_copy(make_fmg(names)));
+    // Like the game after loading: header field and string slots become addresses.
+    {
+        uint64_t base = uint64_t(uintptr_t(name_tbl)), field, groups = 0;
+        std::memcpy(&groups, name_tbl + 0x0C, 4);
+        uint32_t count;
+        std::memcpy(&count, name_tbl + 0x10, 4);
+        std::memcpy(&field, name_tbl + 0x18, 8);
+        uint64_t slots = field;
+        field += base;
+        std::memcpy(name_tbl + 0x18, &field, 8);
+        for (uint32_t i = 0; i < count; i++) {
+            uint64_t v;
+            std::memcpy(&v, name_tbl + slots + i * 8, 8);
+            if (v) v += base;
+            std::memcpy(name_tbl + slots + i * 8, &v, 8);
+        }
+    }
     auto* desc_tbl = static_cast<uint8_t*>(heap_copy(make_fmg(descs)));
     std::printf("tables at %p and %p\n", (void*)name_tbl, (void*)desc_tbl);
 

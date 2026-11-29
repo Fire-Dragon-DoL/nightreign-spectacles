@@ -50,7 +50,7 @@ const char* const kRejectNames[kRejectCount] = {
     "group count", "string count", "offsets position", "too big", "size too small",
 };
 
-int fmg_header_reject(const uint8_t* p, size_t avail) {
+int fmg_header_reject(const uint8_t* p, size_t avail, uint64_t base) {
     if (avail < kFmgHeaderSize) return 1;
     // 00 | big endian 00 | version 02 | 00
     if (p[0] != 0 || p[1] != 0 || p[2] != 2 || p[3] != 0) return 2;
@@ -63,19 +63,21 @@ int fmg_header_reject(const uint8_t* p, size_t avail) {
     uint64_t offsets = rd64(p + 0x18);
     if (groups == 0 || groups > 1000000) return 7;
     if (strings == 0 || strings > 4000000) return 8;
-    if (offsets != kFmgHeaderSize + uint64_t(groups) * 16) return 9;
+    const uint64_t expected = kFmgHeaderSize + uint64_t(groups) * 16;
+    if (offsets != expected && !(base && offsets == base + expected)) return 9;
     if (file_size > kMaxFmgSize) return 10;
-    if (uint64_t(file_size) < offsets + uint64_t(strings) * 8) return 11;
+    if (uint64_t(file_size) < expected + uint64_t(strings) * 8) return 11;
     return 0;
 }
 
-bool parse_fmg_header(const uint8_t* p, size_t avail, FmgHeader& out) {
-    if (fmg_header_reject(p, avail) != 0) return false;
+bool parse_fmg_header(const uint8_t* p, size_t avail, FmgHeader& out, uint64_t base) {
+    if (fmg_header_reject(p, avail, base) != 0) return false;
     FmgHeader h;
     h.file_size = rd32(p + 4);
     h.group_count = rd32(p + 0x0C);
     h.string_count = rd32(p + 0x10);
-    h.offsets_offset = rd64(p + 0x18);
+    h.offsets_offset = kFmgHeaderSize + uint64_t(h.group_count) * 16;
+    h.relocated = rd64(p + 0x18) != h.offsets_offset;
     out = h;
     return true;
 }
@@ -86,7 +88,7 @@ bool parse_fmg(const uint8_t* data, size_t size, Fmg& out, std::string* why, uin
         return false;
     };
     FmgHeader h;
-    if (!parse_fmg_header(data, size, h)) return fail("bad header");
+    if (!parse_fmg_header(data, size, h, base)) return fail("bad header");
     if (size < h.file_size) return fail("truncated");
     Fmg f;
     f.header = h;
@@ -101,7 +103,6 @@ bool parse_fmg(const uint8_t* data, size_t size, Fmg& out, std::string* why, uin
         grp.first_index = int32_t(rd32(g));
         grp.first_id = int32_t(rd32(g + 4));
         grp.last_id = int32_t(rd32(g + 8));
-        if (rd32(g + 12) != 0) return fail("group padding not zero");
         if (grp.last_id < grp.first_id) return fail("group ids reversed");
         if (int64_t(grp.first_id) <= prev_last) return fail("group ids not ascending");
         if (grp.first_index != expected_index) return fail("group index mismatch");

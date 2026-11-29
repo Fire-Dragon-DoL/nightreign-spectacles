@@ -214,6 +214,15 @@ int main(int argc, char** argv) {
         Fmg abs;
         CHECK(parse_fmg(mem.data(), mem.size(), abs, nullptr, base));
         CHECK(abs.absolute);
+        // the game also turns the header's "offsets start" field into an address
+        uint64_t field;
+        std::memcpy(&field, &mem[0x18], 8);
+        field += base;
+        std::memcpy(&mem[0x18], &field, 8);
+        CHECK(fmg_header_reject(mem.data(), mem.size(), 0) == 9);    // unknown base: refused
+        CHECK(fmg_header_reject(mem.data(), mem.size(), base) == 0);  // known base: accepted
+        CHECK(parse_fmg(mem.data(), mem.size(), abs, nullptr, base));
+        CHECK(abs.absolute && abs.header.relocated && abs.header.offsets_offset == rel.header.offsets_offset);
         std::u16string t;
         CHECK(abs.string_at(abs.slot_of(320200), t) && t == u"Improved Fire Attack Power");
         CHECK(abs.value_for(base + 0x1000) == int64_t(base + 0x1000));

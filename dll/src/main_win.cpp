@@ -162,6 +162,8 @@ bool cas_slot(uintptr_t at, int64_t expected, int64_t desired) {
 
 // ------------------------------------------------------------------------
 
+std::string hex(const uint8_t* p, size_t n);
+
 struct Found {
     uintptr_t addr;
     FmgHeader header;
@@ -212,10 +214,15 @@ std::vector<Found> scan_for_fmgs(size_t& scanned_bytes) {
                 for (size_t i = 0; i < limit; i += 4) {
                     const uint8_t* p = buf.p + i;
                     if (p[0] != 0 || p[1] != 0 || p[2] != 2 || p[3] != 0) continue;
-                    int why = fmg_header_reject(p, n - i);
+                    int why = fmg_header_reject(p, n - i, pos + i);
                     g_reject[why]++;
+                    if (why == 9 && g_reject[9] <= 3) {
+                        logf("refused header at %p (offsets field %#llx):%s", (void*)(pos + i),
+                             (unsigned long long)*reinterpret_cast<const uint64_t*>(p + 0x18),
+                             hex(p, 0x40).c_str());
+                    }
                     FmgHeader h;
-                    if (why == 0 && parse_fmg_header(p, n - i, h)) out.push_back({pos + i, h});
+                    if (why == 0 && parse_fmg_header(p, n - i, h, pos + i)) out.push_back({pos + i, h});
                 }
             }
         }
@@ -474,7 +481,9 @@ size_t process_all(const std::vector<Found>& found) {
             logf("FMG at %p: %u bytes, %s, ids %d..%d, %u with text, %u in effects.csv, %u exact English names, "
                  "median length %u -> %s",
                  (void*)tables[i].found.addr, tables[i].found.header.file_size,
-                 tables[i].fmg.absolute ? "pointers" : "offsets", c.min_id, c.max_id,
+                 tables[i].fmg.absolute ? (tables[i].fmg.header.relocated ? "loaded (pointers)" : "pointers")
+                                        : (tables[i].fmg.header.relocated ? "loaded (offsets)" : "offsets"),
+                 c.min_id, c.max_id,
                  unsigned(c.total_ids), unsigned(c.matched_ids), unsigned(c.exact_names),
                  unsigned(c.median_length), kind_name(c.kind));
         }

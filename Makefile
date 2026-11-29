@@ -8,7 +8,7 @@
 # Needs: x86_64-w64-mingw32-g++ (mingw-w64), go >= 1.24, zip.
 # On Debian/Ubuntu: apt install g++-mingw-w64-x86-64-posix golang zip
 
-VERSION ?= 0.1.3
+VERSION ?= 0.1.4
 NAME    := nightreign-spectacles
 BUILD   := build
 STAGE   := $(BUILD)/$(NAME)

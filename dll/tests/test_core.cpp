@@ -319,6 +319,16 @@ int main(int argc, char** argv) {
         CHECK(plan_patch(abs, effects, cfg, none).size() == 26);
     }
 
+    // ---- several probe texts: separated by |, or on several lines
+    {
+        Config pc = default_config();
+        parse_config("probe_text = Improved Affinity Damage Negation +12% | HP Recovery From Successful Guarding +10\n"
+                     "probe_text = Sudden Enemy Death upon Attacks that Land\nprobe_text =\n", pc);
+        CHECK(pc.probe_texts.size() == 3);
+        CHECK(pc.probe_texts[0] == "Improved Affinity Damage Negation +12%");
+        CHECK(pc.probe_texts[2] == "Sudden Enemy Death upon Attacks that Land");
+    }
+
     // ---- a table whose csv rows are mostly "nothing to show" is still found
     {
         std::map<int32_t, std::u16string> t;

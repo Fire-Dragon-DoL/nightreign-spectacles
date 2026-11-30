@@ -456,6 +456,30 @@ size_t patch_names(Candidate& t) {
     return done;
 }
 
+// Troubleshooting for Dormant Powers: once per FMG, logs how many powers.csv
+// ids it holds (a table is taken as the powers table at >= 80%) and one of
+// its texts for such an id, so the right table can be spotted in the log.
+std::set<std::pair<uintptr_t, uint32_t>> g_logged_powers;
+
+template <class Ours>
+void log_power_overlap(const Candidate& cand, uintptr_t base, uint32_t size, Ours ours) {
+    Classification pc = classify_fmg(cand.fmg, g_powers, g_cfg, ours, true);
+    if (pc.matched_ids == 0 || !g_logged_powers.insert({base, size}).second) return;
+    std::string sample;
+    for (const auto& kv : g_powers) {
+        int64_t slot = cand.fmg.slot_of(kv.first);
+        u16string text;
+        if (slot >= 0 && cand.fmg.slot_value(slot) != 0 && cand.fmg.string_at(slot, text)) {
+            if (text.size() > 80) text.resize(80);
+            sample = "id " + std::to_string(kv.first) + " = \"" + utf16_to_utf8(text) + "\"";
+            break;
+        }
+    }
+    logf("powers check: FMG at %p (%u bytes, ids %d..%d, %u with text) holds %u of %u powers.csv ids%s%s",
+         (void*)base, size, pc.min_id, pc.max_id, unsigned(pc.total_ids), unsigned(pc.matched_ids),
+         unsigned(g_powers.size()), sample.empty() ? "" : ", e.g. ", sample.c_str());
+}
+
 // One pass over everything found. Returns entries patched.
 size_t process_all(const std::vector<Found>& found) {
     std::vector<Candidate> tables;
@@ -481,6 +505,7 @@ size_t process_all(const std::vector<Found>& found) {
             continue;
         }
         cand.list = &g_effects;
+        if (!g_powers.empty()) log_power_overlap(cand, base, f.header.file_size, ours);
         if (cand.c.kind != FmgKind::EffectTable && !g_powers.empty()) {
             Classification pc = classify_fmg(cand.fmg, g_powers, g_cfg, ours, true);
             if (pc.kind == FmgKind::EffectTable) {
@@ -542,7 +567,11 @@ DWORD WINAPI worker(LPVOID) {
                 if (g_reject[k]) r += std::string(" ") + kRejectNames[k] + "=" + std::to_string(g_reject[k]);
             logf("header candidates so far:%s", r.empty() ? " none" : r.c_str());
         }
-        if (!g_cfg.probe_text.empty() && (passes == 8 || passes == 30 || passes == 60)) run_probe(g_cfg.probe_text);
+        // early (scan 2, ~10 s in: names are loaded by then) and again later, in
+        // case the text only appears once a menu is open (scan 8 comes ~2.5 min
+        // in, once the scans have slowed down)
+        if (passes == 2 || passes == 8 || passes == 30)
+            for (size_t i = 0; i < g_cfg.probe_texts.size() && i < 12; i++) run_probe(g_cfg.probe_texts[i]);
         if (passes <= 3 || patched)
             logf("scan %d: %u MB in %u ms, %u FMG headers, %u names patched now, %u total", passes,
                  unsigned(scanned >> 20), unsigned(dt), unsigned(found.size()), unsigned(patched),

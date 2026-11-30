@@ -130,7 +130,9 @@ struct Config {
     bool log = true;  // write spectacles.log
     // Troubleshooting: text (as shown in game) to look for in memory; the log
     // then describes where and how the game stores it.
-    std::string probe_text;
+    // probe_text: texts to look for in memory (troubleshooting). Several can be
+    // given separated by | or on several probe_text lines.
+    std::vector<std::string> probe_texts;
 };
 
 Config default_config();

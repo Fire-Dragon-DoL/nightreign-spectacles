@@ -234,7 +234,16 @@ void parse_config(const std::string& text, Config& cfg, std::vector<std::string>
         else if (key == "max_name_length") as_int(cfg.max_name_length);
         else if (key == "log_samples") as_bool(cfg.log_samples);
         else if (key == "log") as_bool(cfg.log);
-        else if (key == "probe_text") cfg.probe_text = val;
+        else if (key == "probe_text") {
+            // "a | b | c" and repeated probe_text lines both add texts
+            std::string all = val + "|";
+            size_t p0 = 0, bar;
+            while ((bar = all.find('|', p0)) != std::string::npos) {
+                std::string one = trim(all.substr(p0, bar - p0));
+                if (!one.empty()) cfg.probe_texts.push_back(one);
+                p0 = bar + 1;
+            }
+        }
         else if (key.rfind("color.", 0) == 0) cfg.colors[key.substr(6)] = val;
         else if (key.rfind("size.", 0) == 0) { int v = 0; as_int(v); cfg.sizes[key.substr(5)] = v; }
         else if (key.rfind("vspace.", 0) == 0) { int v = 0; as_int(v); cfg.vspaces[key.substr(7)] = v; }

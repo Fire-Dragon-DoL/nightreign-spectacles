@@ -4,8 +4,9 @@ import { expect, type Page, test } from '@playwright/test';
 const page_ = fileURLToPath(
   new URL('../dist/nightreign-spectacles-configurator.html', import.meta.url),
 );
-const effectsCsv = fileURLToPath(new URL('../../data/effects.csv', import.meta.url));
-const powersCsv = fileURLToPath(new URL('../../data/powers.csv', import.meta.url));
+// Fixed copies (not data/*.csv), so editing the shipped defaults does not break these tests.
+const effectsCsv = fileURLToPath(new URL('./fixtures/effects.csv', import.meta.url));
+const powersCsv = fileURLToPath(new URL('./fixtures/powers.csv', import.meta.url));
 const myIcons = fileURLToPath(new URL('../../mod/my-icons', import.meta.url));
 
 const cell = (p: Page, pos: number, col: number) =>

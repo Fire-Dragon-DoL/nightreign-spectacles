@@ -140,6 +140,7 @@ void parse_config(const std::string& text, Config& cfg, std::vector<std::string>
 // Parses effects.csv text. Columns come from the header line
 // (text_id,icon,great,text_color,name); without a header the old
 // text_id,icon,great,name order is assumed. name must be the last column.
+// Every row is kept, also those with nothing to show (see plan_patch).
 std::unordered_map<int32_t, Effect> parse_effects(const std::string& text, std::vector<std::string>* warnings = nullptr);
 
 // ---------------------------------------------------------- patching -------

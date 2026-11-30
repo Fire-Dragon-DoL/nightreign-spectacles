@@ -324,7 +324,9 @@ std::unordered_map<int32_t, Effect> parse_effects(const std::string& text, std::
         else if (!g.empty() && g != "0") warn("great must be -3, -1, 0, 1 or 3");
         e.text_color = normalize_color(field("text_color"));
         e.name = normalize_ws(utf8_to_utf16(field("name")));
-        if (e.icon == "none" && e.rating == 0 && e.text_color.empty()) continue;
+        // Rows with nothing to show (icon none, great 0, no text_color) are kept:
+        // they add no markup (plan_patch skips them) but still count when
+        // recognising the effect tables, which needs ~all of a table's ids.
         out[id] = e;
     }
     return out;

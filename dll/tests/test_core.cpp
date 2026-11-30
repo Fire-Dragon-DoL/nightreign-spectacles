@@ -79,7 +79,7 @@ int main(int argc, char** argv) {
     std::vector<std::string> warn;
     auto effects = parse_effects(csv, &warn);
     CHECK(warn.empty());
-    CHECK(effects.size() == 27);  // the "none" row is dropped
+    CHECK(effects.size() == 28 && effects[8000000].icon == "none");  // the "none" row is kept (adds nothing)
     CHECK(effects[320200].icon == "fire" && effects[320200].rating == 1);
     CHECK(effects[320200].name == u"Improved Fire Attack Power, with comma");
     CHECK(effects[310100].rating == 0 && effects[310100].text_color.empty());
@@ -132,7 +132,8 @@ int main(int argc, char** argv) {
             "10,bad,-3,none,Bad icon, very bad\n",
             &w);
         CHECK(w.size() == 1);  // great = 2
-        CHECK(e.size() == 8 && !e.count(5));
+        CHECK(e.size() == 9 && e.count(5));  // kept for table recognition...
+        CHECK(prefix_for(default_config(), e[5]).empty() && suffix_for(default_config(), e[5]).empty());  // ...but adds nothing
         CHECK(e[8].rating == 3 && e[9].rating == -3);
         CHECK(e[1].rating == -1 && e[1].text_color.empty());
         CHECK(e[2].rating == 1 && e[2].text_color == "#00FF00" && e[2].name == u"Green heart, with comma");
@@ -316,6 +317,25 @@ int main(int argc, char** argv) {
         CHECK(rel.value_for(base + 0x1000) == 0x1000);
         auto none = [](int64_t) { return false; };
         CHECK(plan_patch(abs, effects, cfg, none).size() == 26);
+    }
+
+    // ---- a table whose csv rows are mostly "nothing to show" is still found
+    {
+        std::map<int32_t, std::u16string> t;
+        std::string csv = "text_id,icon,great,text_color,name\n";
+        for (int i = 0; i < 30; i++) {
+            t[5000000 + i] = u"Some effect";
+            csv += std::to_string(5000000 + i) + (i < 5 ? ",fire,0,none,Some effect\n" : ",none,0,none,Some effect\n");
+        }
+        auto tb = make_fmg(t);
+        Fmg tf;
+        CHECK(parse_fmg(tb.data(), tb.size(), tf, nullptr));
+        auto te = parse_effects(csv);
+        CHECK(te.size() == 30);
+        Config tc = default_config();
+        auto never3 = [](int64_t) { return false; };
+        CHECK(classify_fmg(tf, te, tc, never3).kind == FmgKind::EffectTable);
+        CHECK(plan_patch(tf, te, tc, never3).size() == 5);  // only the rows with a picture
     }
 
     // ---- the real effects.csv shipped with the mod

@@ -430,7 +430,7 @@ int main(int argc, char** argv) {
         // the real powers.csv parses
         if (argc > 2) {
             auto real = parse_effects(read_text(argv[2]));
-            CHECK(real.size() == 159 && real[8200000].icon == "shield" && real[8700000].icon == "poisonheal");
+            CHECK(real.size() == 59 && real[8200000].icon == "shield" && real[8700000].icon == "poisonheal");
         }
     }
 

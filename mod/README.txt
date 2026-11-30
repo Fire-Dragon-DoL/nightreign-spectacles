@@ -25,8 +25,9 @@ Run spectacles-builder.exe again after a game update.
 IF SOMETHING LOOKS WRONG
 ------------------------
 * Effect names show weird text like <img src=...>  or no pictures appear:
-  open spectacles.ini and set   mode = text   (colours only), restart.
-  Then please look at spectacles.log and spectacles-builder.log.
+  open spectacles.ini and set   mode = text   (stars / X as text), restart.
+  For help, set   log = 1   in spectacles.ini, play, and send
+  spectacles.log and spectacles-builder.log.
 * Pictures are too big / too small / not lined up: change image_size and
   image_vspace in spectacles.ini.
 * Want a different picture or a gold star on some effect? Easiest: open
@@ -39,6 +40,7 @@ IF SOMETHING LOOKS WRONG
 * Want a different colour for one effect's name? Put #RRGGBB in its
   "text_color" column (none = the colour from spectacles.ini). For a whole
   kind of effect, use color.<icon> in spectacles.ini (none = game's colour).
+  Names keep the game's colour unless you set one.
 * Dormant Powers (the rewards in the globe a boss drops) have their own list,
   powers.csv, same columns as effects.csv.
 * Your own pictures: put PNG files in the my-icons folder (see the

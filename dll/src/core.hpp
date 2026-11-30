@@ -126,8 +126,8 @@ struct Config {
     int scan_interval_ms = 3000;
     int rescan_interval_ms = 120000;
     int max_name_length = 80;  // names FMG vs description FMG heuristic
-    bool log_samples = true;
-    bool log = true;  // write spectacles.log
+    bool log_samples = false;
+    bool log = false;  // write spectacles.log
     // Troubleshooting: text (as shown in game) to look for in memory; the log
     // then describes where and how the game stores it.
     // probe_text: texts to look for in memory (troubleshooting). Several can be

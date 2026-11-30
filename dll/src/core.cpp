@@ -171,16 +171,8 @@ bool Fmg::string_at(int64_t slot, u16string& out) const {
 
 Config default_config() {
     Config c;
-    c.colors = {
-        {"fire", "#FF7A2E"},   {"lightning", "#FFE14D"}, {"frost", "#8FD8FF"}, {"holy", "#FFD36B"},
-        {"magic", "#7FA8FF"},  {"poison", "#7BE36B"},    {"rot", "#FF6F9A"},   {"blood", "#FF4B4B"},
-        {"sleep", "#C2A2FF"},  {"madness", "#FFB13B"},   {"death", "#D8D8E0"}, {"ghost", "#DCE6FF"},
-        {"heart", "#FF6B8A"},  {"fp", "#6FB2FF"},        {"stamina", "#8CF0A0"}, {"sparkle", "#E9A6FF"},
-        {"wand", "#D9A6FF"},   {"bow", "#FF9C7A"},       {"hide", "#C8C8D8"},  {"coin", "#FFD24A"},
-        {"shield", "#8FB8FF"}, {"muscle", "#E0E0E8"},    {"sword", "#F0F0F8"}, {"gift", "#FF8FB0"},
-        {"bad", "#FF3030"},    {"great", "#FFD000"},
-        {"superbad", "#FF3030"}, {"supergreat", "#FFD000"},
-    };
+    // No text colours by default: names keep the game's own colour unless
+    // color.<icon> (spectacles.ini) or text_color (csv) sets one.
     return c;
 }
 
@@ -451,8 +443,10 @@ std::string prefix_for(const Config& cfg, const Effect& e) {
     } else if (!marker.empty()) {
         // text only: stars / X made of text
         std::string mark = e.rating > 0 ? std::string(size_t(e.rating), '*') : std::string(size_t(-e.rating), 'X');
+        // the text markers are gold / red unless color.<marker> says otherwise
         std::string col = color_of(cfg, marker);
-        out += col.empty() ? mark : "<font color='" + col + "'>" + mark + "</font>";
+        if (col.empty()) col = e.rating > 0 ? "#FFD000" : "#FF3030";
+        out += "<font color='" + col + "'>" + mark + "</font>";
     }
     if (!out.empty()) out += cfg.separator;
     std::string col = text_color_for(cfg, e);

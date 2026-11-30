@@ -9,7 +9,8 @@ spot the good ones:
   at the start", ...
 * a **gold star** marks great effects,
 * a **red X** marks bad ones (curses / downsides),
-* the effect name is also coloured to match.
+* the effect name can also be coloured (off by default: set colours per icon in
+  `spectacles.ini` or per effect in the CSVs).
 
 ![what the pictures mean](icons/legend.png)
 
@@ -42,7 +43,7 @@ a table of string offsets, UTF-16 strings). A background thread finds them, and 
 every effect id listed in `effects.csv` it writes a new string, e.g.
 
 ```
-<img src='img://SB_Spectacles_fire' .../><img src='img://SB_Spectacles_great' .../> <font color='#FF7A2E'>Improved Fire Attack Power</font>
+<img src='img://SB_Spectacles_fire' .../><img src='img://SB_Spectacles_great' .../> Improved Fire Attack Power
 ```
 
 and atomically points that id's offset slot at it. It never patches game code, so it
@@ -72,7 +73,8 @@ ME3 loads them instead of the originals. The game's text renderer resolves
   (`name` must stay last). Regenerate from game data with `tools/gen_effects.py`
   (see the script's help for the inputs).
 * `spectacles.ini` - `color.<icon> = #RRGGBB` per kind of effect, or `none` to keep
-  the game's own colour for it.
+  the game's own colour for it (the default: no colours are set). `log = 1` writes
+  `spectacles.log` (off by default).
 * `powers.csv` - same format, for Dormant Powers (the boss-globe rewards such as
   "Improved Physical Damage Negation"). They are items, so their names live in the
   item-name table; the DLL recognises that table because it holds this whole list,
@@ -115,7 +117,7 @@ Layout:
   the DLL handles both that and the on-disk layout.
   `spectacles.log` and `spectacles-builder.log` say exactly what was found.
 * If pictures don't show (or raw `<img ...>` text shows), set `mode = text` in
-  `spectacles.ini`: colours + gold `*` still work without the pictures.
+  `spectacles.ini`: the gold `*` / red `X` (and any colours you set) still work without the pictures.
 * "Great" is a starting opinion (attack-power ups, healing on hit, max HP, skill
   cooldown, ...). Edit `effects.csv` to taste.
 

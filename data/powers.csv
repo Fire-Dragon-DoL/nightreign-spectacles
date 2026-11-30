@@ -5,45 +5,85 @@
 #             none = use the colour from spectacles.ini
 text_id,icon,great,text_color,name
 8000000,heart,3,none,Increased Maximum HP
-8000001,heart,3,none,Increased Maximum HP
 8010000,fp,1,none,Increased Maximum FP
-8010001,fp,1,none,Increased Maximum FP
 8010100,fp,0,none,Reduced FP Consumption
-8010101,fp,0,none,Reduced FP Consumption
 8020000,stamina,0,none,Increased Maximum Stamina
-8020001,stamina,0,none,Increased Maximum Stamina
+8020100,stamina,0,none,Reduced Stamina Consumption
 8020200,stamina,0,none,Increased Stamina Recovery
-8020201,stamina,0,none,Increased Stamina Recovery
 8100000,strongarm,3,none,Improved Physical Attack Power
-8100001,strongarm,3,none,Improved Physical Attack Power
 8100500,affinity,3,none,Improved Affinity Attack Power
-8100501,affinity,3,none,Improved Affinity Attack Power
+8100600,none,0,none,Improved Slash Attack Power
+8100700,none,0,none,Improved Strike Attack Power
+8100800,none,0,none,Improved Thrust Attack Power
+8100900,none,0,none,Improved Standard Attack Power
 8120000,sword,0,none,Improved Stance-Breaking
-8120001,sword,0,none,Improved Stance-Breaking
+8150000,none,0,none,Attack Boost [Lifeforms Born of Falling Stars]
+8150100,none,0,none,Attack Boost [Those Who Live in Death]
+8150300,dragon,3,none,Attack Boost [Dragons]
+8160000,sword,3,none,Improved Dagger Attack Power
+8160100,sword,1,none,Improved Straight Sword Attack Power
+8160200,sword,1,none,Improved Greatsword Attack Power
+8160300,sword,1,none,Improved Colossal Sword Attack Power
+8160400,sword,1,none,Improved Curved Sword Attack Power
+8160500,sword,0,none,Improved Curved Greatsword Attack Power
+8160600,sword,0,none,Improved Katana Attack Power
+8160700,sword,1,none,Improved Twinblade Attack Power
+8160800,sword,0,none,Improved Thrusting Sword Attack Power
+8160900,sword,0,none,Improved Heavy Thrusting Sword Attack Power
+8161000,sword,1,none,Improved Axe Attack Power
+8161100,sword,0,none,Improved Greataxe Attack Power
+8161200,sword,0,none,Improved Hammer Attack Power
+8161300,sword,0,none,Improved Great Hammer Attack Power
+8161400,sword,0,none,Improved Flail Attack Power
+8161500,sword,0,none,Improved Spear Attack Power
+8161600,sword,0,none,Improved Pike Attack Power
+8161700,sword,0,none,Improved Great Spear Attack Power
+8161800,sword,0,none,Improved Halberd Attack Power
+8161900,sword,0,none,Improved Reaper Attack Power
+8162000,sword,0,none,Improved Fist Attack Power
+8162100,sword,0,none,Improved Claw Attack Power
+8162200,sword,0,none,Improved Whip Attack Power
+8162300,sword,3,none,Improved Colossal Weapon Attack Power
+8162400,bow,3,none,Improved Bow Attack Power
 8200000,shield,3,none,Improved Physical Damage Negation
-8200001,shield,3,none,Improved Physical Damage Negation
 8200500,magicshield,1,none,Improved Affinity Damage Negation
-8200501,magicshield,1,none,Improved Affinity Damage Negation
 8210700,strongresist,1,none,All Resistances Up
-8210701,strongresist,1,none,All Resistances Up
 8230000,tank,0,none,Improved Poise
-8230001,tank,0,none,Improved Poise
 8330103,sorcery,1,none,Improved Sorceries and Incantations
-8330104,sorcery,1,none,Improved Sorceries and Incantations
 8330500,none,0,none,Increased Sorceries and Incantation Duration
 8330700,dragon,1,none,Dragonwound upon Dragon Communion
+8330800,sorcery,0,none,Improved Stonedigger Sorcery
+8330900,sorcery,3,none,Improved Carian Sword Sorcery
+8331000,sorcery,0,none,Improved Glintblade Sorcery
+8331100,sorcery,1,none,Improved Invisibility Sorcery
+8331200,sorcery,1,none,Improved Crystalian sorcery
+8331300,sorcery,0,none,Improved Gravity Sorcery
+8331400,sorcery,0,none,Improved Thorn Sorcery
+8331500,sorcery,0,none,Improved Night Sorcery
+8331600,incantation,0,none,Improved Fundamentalist Incantations
+8331700,incantation,1,none,Improved Dragon Cult Incantations
+8331800,incantation,1,none,Improved Giants' Flame Incantations
+8331900,incantation,0,none,Improved Godslayer Incantations
+8332000,incantation,3,none,Improved Bestial Incantations
+8332100,incantation,3,none,Improved Frenzied Flame Incantations
+8332200,incantation,1,none,Improved Dragon Communion Incantations
+8350100,none,0,none,Improved Charged Skill
 8350400,none,0,none,Successful Parries Activate Golden Retaliation
 8360000,ultimate,0,none,Improved Ultimate Art Guage Charge Speed
 8370000,sparkle,0,none,Character Skill Cooldown Reduction
+8380000,none,0,none,Improved Roar & Breath Attacks
+8390000,jar,0,none,Improved Throwing Pots
+8400000,none,0,none,Improved Perfuming Arts
 8410000,dodge,3,none,Improved Dodging
 8410100,dodgelightning,1,none,Lightning upon Dodging
 8420100,none,0,none,Guard Counters Activate Holy Attacks
 8420200,none,0,none,Guard Counters Activate Summoning Attack
 8430000,none,0,none,Improved Thrusting Counterattack
 8440000,flask,3,none,Improved Flask HP Restoration
-8440001,flask,3,none,Improved Flask HP Restoration
+8440100,none,0,none,Flask Also Heals Allies
 8440200,slowflask,1,none,Gradual Restoration by Flask
 8450100,dodgefrost,1,none,Ice Storm Surge Sprint
+8460000,none,0,none,Area of Darkness Conceals Caster While Walking
 8460200,none,0,none,Flame of Frenzy While Walking
 8460400,arrowdrop,0,none,Violent Deluge of Star Rain While Walking
 8500000,coin,0,none,More Runes From Defeated Enemies
@@ -51,15 +91,75 @@ text_id,icon,great,text_color,name
 8500101,coin,0,none,Rune of the Strong
 8500102,coin,0,none,Rune of the Strong
 8530200,giantblade,1,none,Periodical Giant Glintblades
+8600101,none,0,none,HP Restoration upon Dagger Attacks
+8600102,none,0,none,HP Restoration upon Straight Sword Attacks
+8600103,none,0,none,HP Restoration upon Greatsword Attacks
+8600104,none,0,none,HP Restoration upon Colossal Sword Attacks
+8600105,none,0,none,HP Restoration upon Curved Sword Attacks
+8600106,none,0,none,HP Restoration upon Curved Greatsword Attacks
+8600107,none,0,none,HP Restoration upon Katana Attacks
+8600108,none,0,none,HP Restoration upon Twinblade Attacks
+8600109,none,0,none,HP Restoration upon Thrusting Sword Attacks
+8600110,none,0,none,HP Restoration upon Heavy Thrusting Sword Attacks
+8600111,none,0,none,HP Restoration upon Axe Attacks
+8600112,none,0,none,HP Restoration upon Greataxe Attacks
+8600113,none,0,none,HP Restoration upon Hammer Attacks
+8600114,none,0,none,HP Restoration upon Great Hammer Attacks
+8600115,none,0,none,HP Restoration upon Flail Attacks
+8600116,none,0,none,HP Restoration upon Spear Attacks
+8600117,none,0,none,HP Restoration upon Pike Attacks
+8600118,none,0,none,HP Restoration upon Great Spear Attacks
+8600119,none,0,none,HP Restoration upon Halberd Attacks
+8600120,none,0,none,HP Restoration upon Reaper Attacks
+8600121,none,0,none,HP Restoration upon Fist Attacks
+8600122,none,0,none,HP Restoration upon Claw Attacks
+8600123,none,0,none,HP Restoration upon Whip Attacks
+8600124,none,0,none,HP Restoration upon Colossal Weapon Attacks
+8600125,none,0,none,HP Restoration upon Bow Attacks
+8600201,none,0,none,FP Restoration upon Dagger Attacks
+8600202,none,0,none,FP Restoration upon Straight Sword Attacks
+8600203,none,0,none,FP Restoration upon Greatsword Attacks
+8600204,none,0,none,FP Restoration upon Colossal Sword Attacks
+8600205,none,0,none,FP Restoration upon Curved Sword Attacks
+8600206,none,0,none,FP Restoration upon Curved Greatsword Attacks
+8600207,none,0,none,FP Restoration upon Katana Attacks
+8600208,none,0,none,FP Restoration upon Twinblade Attacks
+8600209,none,0,none,FP Restoration upon Thrusting Sword Attacks
+8600210,none,0,none,FP Restoration upon Heavy Thrusting Sword Attacks
+8600211,none,0,none,FP Restoration upon Axe Attacks
+8600212,none,0,none,FP Restoration upon Greataxe Attacks
+8600213,none,0,none,FP Restoration upon Hammer Attacks
+8600214,none,0,none,FP Restoration upon Great Hammer Attacks
+8600215,none,0,none,FP Restoration upon Flail Attacks
+8600216,none,0,none,FP Restoration upon Spear Attacks
+8600217,none,0,none,FP Restoration upon Pike Attacks
+8600218,none,0,none,FP Restoration upon Great Spear Attacks
+8600219,none,0,none,FP Restoration upon Halberd Attacks
+8600220,none,0,none,FP Restoration upon Reaper Attacks
+8600221,none,0,none,FP Restoration upon Fist Attacks
+8600222,none,0,none,FP Restoration upon Claw Attacks
+8600223,none,0,none,FP Restoration upon Whip Attacks
+8600224,none,0,none,FP Restoration upon Colossal Weapon Attacks
+8600225,none,0,none,FP Restoration upon Bow Attacks
 8600300,death,1,none,Sudden Enemy Death upon Attacks
 8610000,combohealth,0,none,HP Restoration upon Successive Attacks
 8610100,combomana,1,none,FP Restoration upon Successive Attacks
+8610200,comboattack,3,none,Successive Attacks Boost Attack Power
 8640000,none,0,none,Critical Hit HP Restoration
 8640100,none,0,none,Critical Hit FP Restoration
-8642000,critical,1,none,Damage Boosted after Critical Hit
+8640200,critical,1,none,Increased Damage After Critical Hit
 8650000,none,0,none,HP Recovery upon Successful Guard
 8650100,none,0,none,FP Recovery upon Successful Guard
 8660200,none,0,none,Inflict Blood Loss at Low HP
 8660300,holyground,3,none,Create Holy Ground at Low HP
-8700002,poisonheal,1,none,Poison Restores HP
-8710002,damageblood,1,none,Blood Loss Increases Attack Power
+8660400,none,0,none,Full HP Restoration upon Critical Hit at Low HP
+8680000,none,0,none,Holy-Affinity Guards Activate Golden Vow
+8680100,none,0,none,"Fire-Affinity Guards Activate Flame, Grant Me Strength"
+8680200,none,0,none,Lightning-Affinity Guards Activate Dragonbolt Blessing
+8680300,none,0,none,Magic-Affinity Guards Activate Terra Magica
+8700000,poisonheal,1,none,Poison & Rot Trigger Continuous HP Recovery
+8710000,damageblood,1,none,Blood Loss in Vicinity Increases Attack Power
+8970000,none,0,none,Traces of Grace-Given Lord
+8970010,none,0,none,Integration of Intelligence
+8970020,none,0,none,Unifying Fate
+8970030,none,0,none,Demon's Plating

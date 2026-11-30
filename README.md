@@ -78,7 +78,7 @@ ME3 loads them instead of the originals. The game's text renderer resolves
   item-name table; the DLL recognises that table because it holds this whole list,
   and only these ids are touched. Regenerate with `tools/gen_powers.py`.
 * `my-icons/` (next to the builder) - your own PNGs. `fire.png` replaces the fire
-  icon, any other name (`dragon.png`) adds a new icon usable in `effects.csv`.
+  icon, any other name (`unicorn.png`) adds a new icon usable in `effects.csv`.
   Re-run the builder afterwards; pictures are fitted to 128×128.
 * `spectacles.ini` - `mode = image | text | both`, icon size and vertical offset,
   the exact `<img>` markup, colours.

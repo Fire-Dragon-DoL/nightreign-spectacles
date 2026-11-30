@@ -456,6 +456,67 @@ ICONS["glintblades"] = ("Glintblades (3 small blue blades)", "".join(
     f'<g transform="translate({x} {y}) rotate(45) scale(0.58) translate(-64 -66)">{glint_sword()}</g>'
     for x, y in ((40, 46), (84, 44), (62, 86))))
 
+GHOST = """<circle cx="64" cy="64" r="52" fill="#E1EBFF" stroke="none"/>
+<path fill="#FFFFFF" d="M34 112 L34 56 C34 32 48 20 64 20 C80 20 94 32 94 56 L94 112 L86 102 L78 112 L70 102 L62 112 L54 102 L46 112 L38 102Z"/>
+<circle cx="54" cy="56" r="6" fill="#1E1828" stroke="none"/><circle cx="74" cy="56" r="6" fill="#1E1828" stroke="none"/>
+<circle cx="64" cy="73" r="5" fill="#1E1828" stroke="none"/>"""
+# tip up-left, so the picture in the top-right corner does not hide it
+CHARGE_LEFT = (f'<g transform="translate(58 50) rotate(-45) scale(0.80) translate(-64 -68)">{sword()}</g>' + bar())
+HEART_BIG = heart(18, 22, 2.3)
+
+
+def mist_band(y, x0, x1, col, w=11):
+    d = f"M{x0} {y}"
+    n = 4
+    step = (x1 - x0) / n
+    for i in range(n):
+        xa = x0 + step * i
+        dy = -9 if i % 2 == 0 else 9
+        d += f" C{xa + step * 0.3:.1f} {y + dy} {xa + step * 0.7:.1f} {y + dy} {xa + step:.1f} {y}"
+    return (f'<path fill="none" stroke-width="{w + 6}" d="{d}"/>'
+            f'<path fill="none" stroke="{col}" stroke-width="{w}" d="{d}"/>')
+
+
+def cloud(cx, cy, sc, col, light):
+    blobs = [(-26, 6, 18), (-8, -8, 22), (16, -4, 20), (32, 8, 14), (0, 10, 18)]
+    o = "".join(f'<circle cx="{cx + x*sc:.1f}" cy="{cy + y*sc:.1f}" r="{r*sc:.1f}" fill="{D}" stroke="{D}" stroke-width="9"/>'
+                for x, y, r in blobs)
+    c = "".join(f'<circle cx="{cx + x*sc:.1f}" cy="{cy + y*sc:.1f}" r="{r*sc:.1f}" fill="{col}" stroke="none"/>'
+                for x, y, r in blobs)
+    hl = f'<circle cx="{cx - 12*sc:.1f}" cy="{cy - 12*sc:.1f}" r="{7*sc:.1f}" fill="{light}" stroke="none"/>'
+    return o + c + hl
+
+
+DARK_MIST = ('<circle cx="64" cy="64" r="56" fill="#E6DDF5" stroke="none"/>'
+    + '<path fill="#FFE135" d="M92 16 A17 17 0 1 0 110 40 A13 13 0 1 1 92 16Z"/>'
+    + cloud(56, 60, 1.0, "#6B45AE", "#9C7BD6")
+    + cloud(74, 90, 0.95, "#3D2470", "#5F43A0")
+    + '<path fill="none" stroke="#9C7BD6" stroke-width="5" d="M20 108 C34 102 44 112 58 106"/>'
+    + '<path fill="none" stroke="#9C7BD6" stroke-width="5" d="M84 112 C94 106 102 112 110 104"/>')
+
+DRAGON = """<path fill="#B8BDC7" d="M44 40 C36 28 30 20 20 14 C26 28 30 40 36 50Z"/>
+<path fill="#B8BDC7" d="M84 40 C92 28 98 20 108 14 C102 28 98 40 92 50Z"/>
+<path fill="#2E8B3E" d="M24 56 L36 48 L32 62Z M20 72 L34 64 L32 78Z"/>
+<path fill="#2E8B3E" d="M104 56 L92 48 L96 62Z M108 72 L94 64 L96 78Z"/>
+<path fill="#3CB44B" d="M64 28 C84 28 96 40 96 56 C96 68 90 76 84 84 L80 104 C78 110 72 114 64 114 C56 114 50 110 48 104 L44 84 C38 76 32 68 32 56 C32 40 44 28 64 28Z"/>
+<path fill="#7FD48A" stroke="none" d="M50 80 C52 74 58 72 64 72 C70 72 76 74 78 80 L76 102 C74 108 70 110 64 110 C58 110 54 108 52 102Z"/>
+<path fill="none" stroke-width="3" d="M54 86 H74 M55 94 H73"/>
+<ellipse cx="57" cy="78" rx="3" ry="4.5" fill="#1E1828" stroke="none"/><ellipse cx="71" cy="78" rx="3" ry="4.5" fill="#1E1828" stroke="none"/>
+<path fill="#FFE135" d="M38 56 C44 48 54 48 58 56 C54 62 44 62 38 56Z"/>
+<path fill="#FFE135" d="M90 56 C84 48 74 48 70 56 C74 62 84 62 90 56Z"/>
+<path fill="#1E1828" stroke="none" d="M47 50 L50 50 L49.5 62 L47.5 62Z"/><path fill="#1E1828" stroke="none" d="M78 50 L81 50 L80.5 62 L78.5 62Z"/>
+<path fill="none" stroke-width="4.5" d="M36 46 L56 50 M92 46 L72 50"/>
+<path fill="#2E8B3E" d="M58 30 L64 18 L70 30Z"/>
+<path fill="#FFFFFF" d="M50 104 L53 96 L57 105Z"/><path fill="#FFFFFF" d="M78 104 L75 96 L71 105Z"/>"""
+
+ICONS["chargeguard"] = ("Charge attack takes less damage", g(CHARGE_LEFT, 56, 72, 0.8) + corner(BOOM, 0.42))
+ICONS["spellguard"] = ("Less damage while casting", main(book(18, 9, 2.3)) + corner(BOOM, 0.42))
+ICONS["darkmist"] = ("Night tide (dark mist)", DARK_MIST)
+ICONS["allattack"] = ("All attacks (sword in swirl)", SWIRL_SWORD)
+ICONS["ghostultimate"] = ("Near death: ultimate gauge", g(GHOST, 54, 72, 0.86) + corner(CROWN))
+ICONS["ghostheart"] = ("Near death: max HP", g(GHOST, 54, 72, 0.86) + corner(HEART_BIG, 0.42))
+ICONS["dragon"] = ("Dragons", DRAGON)
+
 # short labels for the printable legend (keep them under ~20 characters)
 LEGEND = {
     "affinity": "All magic attacks", "strongarm": "Strong hits", "tank": "Hard to knock over",
@@ -484,6 +545,10 @@ LEGEND = {
     "dodgelightning": "Dodge + lightning", "slowflask": "Slow flask heal",
     "dodgefrost": "Dodge + frost", "giantblade": "Giant glintblade",
     "glintblades": "Glintblades",
+    "chargeguard": "Charge = less hurt", "spellguard": "Safer while casting",
+    "darkmist": "Night tide", "allattack": "All attacks",
+    "ghostultimate": "Near death = ultimate", "ghostheart": "Near death: less HP",
+    "dragon": "Dragons",
 }
 
 

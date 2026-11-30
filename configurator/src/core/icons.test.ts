@@ -12,7 +12,7 @@ describe('icons', () => {
   });
 
   it('extra icons are read from icons/extra_icons.txt', () => {
-    expect(EXTRA_ICONS.length).toBe(55);
+    expect(EXTRA_ICONS.length).toBe(62);
     expect(EXTRA_ICONS[0]).toEqual(['affinity', 'All magic attacks']);
   });
 

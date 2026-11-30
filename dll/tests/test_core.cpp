@@ -29,6 +29,18 @@ static std::string read_text(const char* path) {
     return ss.str();
 }
 
+// The colours that were the defaults before 1.6.0 (now names keep the game's
+// colour unless spectacles.ini or the csv sets one); most tests use them.
+static spectacles::Config colored_config() {
+    spectacles::Config c = spectacles::default_config();
+    spectacles::parse_config(
+        "color.fire = #FF7A2E\ncolor.heart = #FF6B8A\ncolor.fp = #6FB2FF\ncolor.stamina = #8CF0A0\n"
+        "color.bad = #FF3030\ncolor.great = #FFD000\ncolor.superbad = #FF3030\ncolor.supergreat = #FFD000\n"
+        "color.sword = #F0F0F8\ncolor.shield = #8FB8FF\n",
+        c);
+    return c;
+}
+
 int main(int argc, char** argv) {
     // ---- header / parse
     std::map<int32_t, std::u16string> names = {
@@ -79,20 +91,20 @@ int main(int argc, char** argv) {
     std::vector<std::string> warn;
     auto effects = parse_effects(csv, &warn);
     CHECK(warn.empty());
-    CHECK(effects.size() == 27);  // the "none" row is dropped
+    CHECK(effects.size() == 28 && effects[8000000].icon == "none");  // the "none" row is kept (adds nothing)
     CHECK(effects[320200].icon == "fire" && effects[320200].rating == 1);
     CHECK(effects[320200].name == u"Improved Fire Attack Power, with comma");
     CHECK(effects[310100].rating == 0 && effects[310100].text_color.empty());
 
-    Config cfg = default_config();
+    Config cfg = colored_config();
     parse_config("[general]\nmode = both\nimage_size = 48\ncolor.fire = #123456\nbogus = 1\n", cfg, &warn);
     CHECK(cfg.image_size == 48);
     CHECK(cfg.colors["fire"] == "#123456");
     {
-        Config q = default_config();
+        Config q = colored_config();
+        CHECK(!q.log);  // off by default
+        parse_config("log = 1\r\ncolor.Dragon = #FF3030\r\n", q);
         CHECK(q.log);
-        parse_config("log = 0\r\ncolor.Dragon = #FF3030\r\n", q);
-        CHECK(!q.log);
         CHECK(q.colors["dragon"] == "#FF3030");  // own icon names work, case-insensitive
         // per-icon picture size / offset; size 0 = colour only
         parse_config("mode = both\nsize.bad = 24\nvspace.bad = -8\nsize.great = 0\n", q);
@@ -101,7 +113,7 @@ int main(int argc, char** argv) {
         parse_config("size.bad = 0\n", q);
         CHECK(prefix_for(q, bad) == "<font color='#FF3030'>");
         {
-            Config w = default_config();
+            Config w = colored_config();
             parse_config("wrap_before = <textformat leading='-20'>\nwrap_after = </textformat>\n", w);
             Fmg f2;
             CHECK(parse_fmg(bytes.data(), bytes.size(), f2));
@@ -132,13 +144,14 @@ int main(int argc, char** argv) {
             "10,bad,-3,none,Bad icon, very bad\n",
             &w);
         CHECK(w.size() == 1);  // great = 2
-        CHECK(e.size() == 8 && !e.count(5));
+        CHECK(e.size() == 9 && e.count(5));  // kept for table recognition...
+        CHECK(prefix_for(colored_config(), e[5]).empty() && suffix_for(colored_config(), e[5]).empty());  // ...but adds nothing
         CHECK(e[8].rating == 3 && e[9].rating == -3);
         CHECK(e[1].rating == -1 && e[1].text_color.empty());
         CHECK(e[2].rating == 1 && e[2].text_color == "#00FF00" && e[2].name == u"Green heart, with comma");
         CHECK(e[3].icon == "none" && e[3].text_color == "#FF00FF");
         CHECK(e[6].rating == 0);
-        Config b = default_config();
+        Config b = colored_config();
         // bad: own picture, then the red X; name keeps the icon's colour
         CHECK(prefix_for(b, e[1]) == "<img src='img://SB_Spectacles_fire' width='26' height='26' vspace='-24'/>"
                                      "<img src='img://SB_Spectacles_bad' width='26' height='26' vspace='-24'/> "
@@ -157,12 +170,12 @@ int main(int argc, char** argv) {
         CHECK(prefix_for(b, e[2]).find("<font color='#00FF00'>") != std::string::npos);
         CHECK(prefix_for(b, e[3]) == "<font color='#FF00FF'>" && suffix_for(b, e[3]) == "</font>");
         // color.<icon> = none: the game's own colour
-        Config n = default_config();
+        Config n = colored_config();
         parse_config("color.fire = none\n", n);
         CHECK(prefix_for(n, e[1]).find("<font") == std::string::npos && suffix_for(n, e[1]).empty());
         CHECK(prefix_for(n, Effect{"fire", 0, {}, "#123456"}).find("<font color='#123456'>") != std::string::npos);
         // text-only mode: X made of text for bad ones
-        Config t = default_config();
+        Config t = colored_config();
         parse_config("mode = text\n", t);
         CHECK(prefix_for(t, e[1]) == "<font color='#FF3030'>X</font> <font color='#FF7A2E'>");
         CHECK(prefix_for(t, e[8]) == "<font color='#FFD000'>***</font> <font color='#FF7A2E'>");
@@ -318,6 +331,50 @@ int main(int argc, char** argv) {
         CHECK(plan_patch(abs, effects, cfg, none).size() == 26);
     }
 
+    // ---- defaults: no text colours, log off; text markers still gold / red
+    {
+        Config d = spectacles::default_config();
+        CHECK(d.colors.empty() && !d.log && !d.log_samples && d.mode == Mode::Both);
+        Effect fire{"fire", 1, u"Fire", {}};
+        CHECK(prefix_for(d, fire) == "<img src='img://SB_Spectacles_fire' width='26' height='26' vspace='-24'/>"
+                                     "<img src='img://SB_Spectacles_great' width='26' height='26' vspace='-24'/> ");
+        CHECK(suffix_for(d, fire).empty());
+        CHECK(prefix_for(d, Effect{"fire", 0, u"Fire", "#123456"}).find("<font color='#123456'>") != std::string::npos);
+        Config dt = spectacles::default_config();
+        parse_config("mode = text\n", dt);
+        CHECK(prefix_for(dt, fire) == "<font color='#FFD000'>*</font> ");
+        CHECK(prefix_for(dt, Effect{"heart", -3, u"x", {}}) == "<font color='#FF3030'>XXX</font> ");
+    }
+
+    // ---- several probe texts: separated by |, or on several lines
+    {
+        Config pc = colored_config();
+        parse_config("probe_text = Improved Affinity Damage Negation +12% | HP Recovery From Successful Guarding +10\n"
+                     "probe_text = Sudden Enemy Death upon Attacks that Land\nprobe_text =\n", pc);
+        CHECK(pc.probe_texts.size() == 3);
+        CHECK(pc.probe_texts[0] == "Improved Affinity Damage Negation +12%");
+        CHECK(pc.probe_texts[2] == "Sudden Enemy Death upon Attacks that Land");
+    }
+
+    // ---- a table whose csv rows are mostly "nothing to show" is still found
+    {
+        std::map<int32_t, std::u16string> t;
+        std::string csv = "text_id,icon,great,text_color,name\n";
+        for (int i = 0; i < 30; i++) {
+            t[5000000 + i] = u"Some effect";
+            csv += std::to_string(5000000 + i) + (i < 5 ? ",fire,0,none,Some effect\n" : ",none,0,none,Some effect\n");
+        }
+        auto tb = make_fmg(t);
+        Fmg tf;
+        CHECK(parse_fmg(tb.data(), tb.size(), tf, nullptr));
+        auto te = parse_effects(csv);
+        CHECK(te.size() == 30);
+        Config tc = colored_config();
+        auto never3 = [](int64_t) { return false; };
+        CHECK(classify_fmg(tf, te, tc, never3).kind == FmgKind::EffectTable);
+        CHECK(plan_patch(tf, te, tc, never3).size() == 5);  // only the rows with a picture
+    }
+
     // ---- the real effects.csv shipped with the mod
     if (argc > 1) {
         std::string real = read_text(argv[1]);
@@ -360,14 +417,20 @@ int main(int argc, char** argv) {
         CHECK(v[0].kind == FmgKind::EffectDescriptions && v[1].kind == FmgKind::EffectNames);
         auto plan = plan_patch(gf, powers, cfg, never2);
         CHECK(plan.size() == 20);  // only the powers, never the other items
-        // a table missing most of the list is not taken
+        // a table holding 71% of the list is taken (in game: 42 of 59)...
+        {
+            std::unordered_map<int32_t, Effect> some = powers;
+            for (int i = 0; i < 8; i++) some[9100000 + i] = Effect{"fire", 0, {}, {}};  // 20 of 28
+            CHECK(classify_fmg(gf, some, cfg, never2, true).kind == FmgKind::EffectTable);
+        }
+        // ...a table missing most of the list is not taken
         std::unordered_map<int32_t, Effect> more = powers;
         for (int i = 0; i < 20; i++) more[9000000 + i] = Effect{"fire", 0, {}, {}};
         CHECK(classify_fmg(gf, more, cfg, never2, true).kind == FmgKind::Unknown);
         // the real powers.csv parses
         if (argc > 2) {
             auto real = parse_effects(read_text(argv[2]));
-            CHECK(real.size() == 59 && real[8200000].icon == "shield");
+            CHECK(real.size() == 59 && real[8200000].icon == "shield" && real[8700000].icon == "poisonheal");
         }
     }
 

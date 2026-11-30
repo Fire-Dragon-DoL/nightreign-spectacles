@@ -54,3 +54,10 @@ slowflask	Slow flask heal
 dodgefrost	Dodge + frost
 giantblade	Giant glintblade
 glintblades	Glintblades
+chargeguard	Charge = less hurt
+spellguard	Safer while casting
+darkmist	Night tide
+allattack	All attacks
+ghostultimate	Near death = ultimate
+ghostheart	Near death: less HP
+dragon	Dragons

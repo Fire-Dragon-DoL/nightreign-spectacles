@@ -171,16 +171,8 @@ bool Fmg::string_at(int64_t slot, u16string& out) const {
 
 Config default_config() {
     Config c;
-    c.colors = {
-        {"fire", "#FF7A2E"},   {"lightning", "#FFE14D"}, {"frost", "#8FD8FF"}, {"holy", "#FFD36B"},
-        {"magic", "#7FA8FF"},  {"poison", "#7BE36B"},    {"rot", "#FF6F9A"},   {"blood", "#FF4B4B"},
-        {"sleep", "#C2A2FF"},  {"madness", "#FFB13B"},   {"death", "#D8D8E0"}, {"ghost", "#DCE6FF"},
-        {"heart", "#FF6B8A"},  {"fp", "#6FB2FF"},        {"stamina", "#8CF0A0"}, {"sparkle", "#E9A6FF"},
-        {"wand", "#D9A6FF"},   {"bow", "#FF9C7A"},       {"hide", "#C8C8D8"},  {"coin", "#FFD24A"},
-        {"shield", "#8FB8FF"}, {"muscle", "#E0E0E8"},    {"sword", "#F0F0F8"}, {"gift", "#FF8FB0"},
-        {"bad", "#FF3030"},    {"great", "#FFD000"},
-        {"superbad", "#FF3030"}, {"supergreat", "#FFD000"},
-    };
+    // No text colours by default: names keep the game's own colour unless
+    // color.<icon> (spectacles.ini) or text_color (csv) sets one.
     return c;
 }
 
@@ -234,7 +226,16 @@ void parse_config(const std::string& text, Config& cfg, std::vector<std::string>
         else if (key == "max_name_length") as_int(cfg.max_name_length);
         else if (key == "log_samples") as_bool(cfg.log_samples);
         else if (key == "log") as_bool(cfg.log);
-        else if (key == "probe_text") cfg.probe_text = val;
+        else if (key == "probe_text") {
+            // "a | b | c" and repeated probe_text lines both add texts
+            std::string all = val + "|";
+            size_t p0 = 0, bar;
+            while ((bar = all.find('|', p0)) != std::string::npos) {
+                std::string one = trim(all.substr(p0, bar - p0));
+                if (!one.empty()) cfg.probe_texts.push_back(one);
+                p0 = bar + 1;
+            }
+        }
         else if (key.rfind("color.", 0) == 0) cfg.colors[key.substr(6)] = val;
         else if (key.rfind("size.", 0) == 0) { int v = 0; as_int(v); cfg.sizes[key.substr(5)] = v; }
         else if (key.rfind("vspace.", 0) == 0) { int v = 0; as_int(v); cfg.vspaces[key.substr(7)] = v; }
@@ -324,7 +325,9 @@ std::unordered_map<int32_t, Effect> parse_effects(const std::string& text, std::
         else if (!g.empty() && g != "0") warn("great must be -3, -1, 0, 1 or 3");
         e.text_color = normalize_color(field("text_color"));
         e.name = normalize_ws(utf8_to_utf16(field("name")));
-        if (e.icon == "none" && e.rating == 0 && e.text_color.empty()) continue;
+        // Rows with nothing to show (icon none, great 0, no text_color) are kept:
+        // they add no markup (plan_patch skips them) but still count when
+        // recognising the effect tables, which needs ~all of a table's ids.
         out[id] = e;
     }
     return out;
@@ -440,8 +443,10 @@ std::string prefix_for(const Config& cfg, const Effect& e) {
     } else if (!marker.empty()) {
         // text only: stars / X made of text
         std::string mark = e.rating > 0 ? std::string(size_t(e.rating), '*') : std::string(size_t(-e.rating), 'X');
+        // the text markers are gold / red unless color.<marker> says otherwise
         std::string col = color_of(cfg, marker);
-        out += col.empty() ? mark : "<font color='" + col + "'>" + mark + "</font>";
+        if (col.empty()) col = e.rating > 0 ? "#FFD000" : "#FF3030";
+        out += "<font color='" + col + "'>" + mark + "</font>";
     }
     if (!out.empty()) out += cfg.separator;
     std::string col = text_color_for(cfg, e);

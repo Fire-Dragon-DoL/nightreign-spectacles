@@ -4,62 +4,62 @@
 # text_color: #RRGGBB colours this name (overrides color.<icon> in spectacles.ini),
 #             none = use the colour from spectacles.ini
 text_id,icon,great,text_color,name
-8000000,heart,1,none,Increased Maximum HP
-8000001,heart,1,none,Increased Maximum HP
-8010000,fp,0,none,Increased Maximum FP
-8010001,fp,0,none,Increased Maximum FP
+8000000,heart,3,none,Increased Maximum HP
+8000001,heart,3,none,Increased Maximum HP
+8010000,fp,1,none,Increased Maximum FP
+8010001,fp,1,none,Increased Maximum FP
 8010100,fp,0,none,Reduced FP Consumption
 8010101,fp,0,none,Reduced FP Consumption
 8020000,stamina,0,none,Increased Maximum Stamina
 8020001,stamina,0,none,Increased Maximum Stamina
 8020200,stamina,0,none,Increased Stamina Recovery
 8020201,stamina,0,none,Increased Stamina Recovery
-8100000,sword,1,none,Improved Physical Attack Power
-8100001,sword,1,none,Improved Physical Attack Power
-8100500,sword,1,none,Improved Affinity Attack Power
-8100501,sword,1,none,Improved Affinity Attack Power
+8100000,strongarm,3,none,Improved Physical Attack Power
+8100001,strongarm,3,none,Improved Physical Attack Power
+8100500,affinity,3,none,Improved Affinity Attack Power
+8100501,affinity,3,none,Improved Affinity Attack Power
 8120000,sword,0,none,Improved Stance-Breaking
 8120001,sword,0,none,Improved Stance-Breaking
-8200000,shield,1,none,Improved Physical Damage Negation
-8200001,shield,1,none,Improved Physical Damage Negation
-8200500,shield,0,none,Improved Affinity Damage Negation
-8200501,shield,0,none,Improved Affinity Damage Negation
-8210700,shield,0,none,All Resistances Up
-8210701,shield,0,none,All Resistances Up
-8230000,shield,0,none,Improved Poise
-8230001,shield,0,none,Improved Poise
-8330103,wand,1,none,Improved Sorceries and Incantations
-8330104,wand,1,none,Improved Sorceries and Incantations
-8330500,wand,0,none,Increased Sorceries and Incantation Duration
-8330700,sparkle,0,none,Dragonwound upon Dragon Communion
-8350400,holy,0,none,Successful Parries Activate Golden Retaliation
-8360000,sparkle,0,none,Improved Ultimate Art Guage Charge Speed
-8370000,sparkle,1,none,Character Skill Cooldown Reduction
-8410000,stamina,0,none,Improved Dodging
-8410100,lightning,0,none,Lightning upon Dodging
-8420100,holy,0,none,Guard Counters Activate Holy Attacks
-8420200,ghost,0,none,Guard Counters Activate Summoning Attack
-8430000,sword,0,none,Improved Thrusting Counterattack
-8440000,heart,1,none,Improved Flask HP Restoration
-8440001,heart,1,none,Improved Flask HP Restoration
-8440200,heart,1,none,Gradual Restoration by Flask
-8450100,frost,0,none,Ice Storm Surge Sprint
-8460200,fire,0,none,Flame of Frenzy While Walking
-8460400,sparkle,0,none,Violent Deluge of Star Rain While Walking
+8200000,shield,3,none,Improved Physical Damage Negation
+8200001,shield,3,none,Improved Physical Damage Negation
+8200500,magicshield,1,none,Improved Affinity Damage Negation
+8200501,magicshield,1,none,Improved Affinity Damage Negation
+8210700,strongresist,1,none,All Resistances Up
+8210701,strongresist,1,none,All Resistances Up
+8230000,tank,0,none,Improved Poise
+8230001,tank,0,none,Improved Poise
+8330103,sorcery,1,none,Improved Sorceries and Incantations
+8330104,sorcery,1,none,Improved Sorceries and Incantations
+8330500,none,0,none,Increased Sorceries and Incantation Duration
+8330700,dragon,1,none,Dragonwound upon Dragon Communion
+8350400,none,0,none,Successful Parries Activate Golden Retaliation
+8360000,ultimate,0,none,Improved Ultimate Art Guage Charge Speed
+8370000,sparkle,0,none,Character Skill Cooldown Reduction
+8410000,dodge,3,none,Improved Dodging
+8410100,dodgelightning,1,none,Lightning upon Dodging
+8420100,none,0,none,Guard Counters Activate Holy Attacks
+8420200,none,0,none,Guard Counters Activate Summoning Attack
+8430000,none,0,none,Improved Thrusting Counterattack
+8440000,flask,3,none,Improved Flask HP Restoration
+8440001,flask,3,none,Improved Flask HP Restoration
+8440200,slowflask,1,none,Gradual Restoration by Flask
+8450100,dodgefrost,1,none,Ice Storm Surge Sprint
+8460200,none,0,none,Flame of Frenzy While Walking
+8460400,arrowdrop,0,none,Violent Deluge of Star Rain While Walking
 8500000,coin,0,none,More Runes From Defeated Enemies
 8500100,coin,0,none,Rune of the Strong
 8500101,coin,0,none,Rune of the Strong
 8500102,coin,0,none,Rune of the Strong
-8530200,magic,0,none,Periodical Giant Glintblades
-8600300,death,0,none,Sudden Enemy Death upon Attacks
-8610000,heart,1,none,HP Restoration upon Successive Attacks
-8610100,fp,0,none,FP Restoration upon Successive Attacks
-8640000,heart,1,none,Critical Hit HP Restoration
-8640100,fp,0,none,Critical Hit FP Restoration
-8642000,sword,0,none,Damage Boosted after Critical Hit
-8650000,heart,0,none,HP Recovery upon Successful Guard
-8650100,fp,0,none,FP Recovery upon Successful Guard
-8660200,blood,0,none,Inflict Blood Loss at Low HP
-8660300,holy,0,none,Create Holy Ground at Low HP
-8700002,poison,0,none,Poison Restores HP
-8710002,blood,0,none,Blood Loss Increases Attack Power
+8530200,giantblade,1,none,Periodical Giant Glintblades
+8600300,death,1,none,Sudden Enemy Death upon Attacks
+8610000,combohealth,0,none,HP Restoration upon Successive Attacks
+8610100,combomana,1,none,FP Restoration upon Successive Attacks
+8640000,none,0,none,Critical Hit HP Restoration
+8640100,none,0,none,Critical Hit FP Restoration
+8640200,critical,1,none,Increased Damage After Critical Hit
+8650000,none,0,none,HP Recovery upon Successful Guard
+8650100,none,0,none,FP Recovery upon Successful Guard
+8660200,none,0,none,Inflict Blood Loss at Low HP
+8660300,holyground,3,none,Create Holy Ground at Low HP
+8700000,poisonheal,1,none,Poison & Rot Trigger Continuous HP Recovery
+8710000,damageblood,1,none,Blood Loss in Vicinity Increases Attack Power

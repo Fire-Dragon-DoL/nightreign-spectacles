@@ -456,6 +456,54 @@ size_t patch_names(Candidate& t) {
     return done;
 }
 
+// Troubleshooting for Dormant Powers: once per FMG, logs how many powers.csv
+// ids it holds (a table is taken as the powers table at >= 80%) and one of
+// its texts for such an id, so the right table can be spotted in the log.
+std::set<std::pair<uintptr_t, uint32_t>> g_logged_powers;
+
+template <class Ours>
+void log_power_overlap(const Candidate& cand, uintptr_t base, uint32_t size, Ours ours) {
+    Classification pc = classify_fmg(cand.fmg, g_powers, g_cfg, ours, true);
+    if (pc.matched_ids == 0 || !g_logged_powers.insert({base, size}).second) return;
+    std::string sample;
+    for (const auto& kv : g_powers) {
+        int64_t slot = cand.fmg.slot_of(kv.first);
+        u16string text;
+        if (slot >= 0 && cand.fmg.slot_value(slot) != 0 && cand.fmg.string_at(slot, text)) {
+            if (text.size() > 80) text.resize(80);
+            sample = "id " + std::to_string(kv.first) + " = \"" + utf16_to_utf8(text) + "\"";
+            break;
+        }
+    }
+    logf("powers check: FMG at %p (%u bytes, ids %d..%d, %u with text) holds %u of %u powers.csv ids%s%s",
+         (void*)base, size, pc.min_id, pc.max_id, unsigned(pc.total_ids), unsigned(pc.matched_ids),
+         unsigned(g_powers.size()), sample.empty() ? "" : ", e.g. ", sample.c_str());
+}
+
+// Once: the Dormant Power names table's entries that powers.csv does not
+// have, and powers.csv ids the table does not have, so powers.csv can be fixed.
+bool g_dumped_powers = false;
+
+void log_power_table(const Candidate& t) {
+    if (g_dumped_powers) return;
+    g_dumped_powers = true;
+    unsigned extra = 0, missing = 0;
+    t.fmg.for_each_id([&](int32_t id, int64_t slot) {
+        if (g_powers.count(id) || t.fmg.slot_value(slot) == 0) return;
+        u16string text;
+        if (!t.fmg.string_at(slot, text) || text.empty() || in_arena(uintptr_t(t.fmg.address_of(t.fmg.slot_value(slot)))))
+            return;
+        extra++;
+        logf("  power table entry not in powers.csv: %d,%s", id, utf16_to_utf8(text).c_str());
+    });
+    for (const auto& kv : g_powers)
+        if (t.fmg.slot_of(kv.first) < 0 || t.fmg.slot_value(t.fmg.slot_of(kv.first)) == 0) {
+            missing++;
+            logf("  powers.csv id not in the power table: %d", kv.first);
+        }
+    logf("  power table: %u entries not in powers.csv, %u powers.csv ids missing from it", extra, missing);
+}
+
 // One pass over everything found. Returns entries patched.
 size_t process_all(const std::vector<Found>& found) {
     std::vector<Candidate> tables;
@@ -481,6 +529,7 @@ size_t process_all(const std::vector<Found>& found) {
             continue;
         }
         cand.list = &g_effects;
+        if (!g_powers.empty()) log_power_overlap(cand, base, f.header.file_size, ours);
         if (cand.c.kind != FmgKind::EffectTable && !g_powers.empty()) {
             Classification pc = classify_fmg(cand.fmg, g_powers, g_cfg, ours, true);
             if (pc.kind == FmgKind::EffectTable) {
@@ -517,6 +566,7 @@ size_t process_all(const std::vector<Found>& found) {
                      c.min_id, c.max_id, unsigned(c.total_ids), unsigned(c.matched_ids), t.what,
                      unsigned(c.exact_names), unsigned(c.median_length), t.what, kind_name(c.kind));
             }
+            if (c.kind == FmgKind::EffectNames && list == &g_powers) log_power_table(t);
             if (c.kind == FmgKind::EffectNames) patched += patch_names(t);
         }
     }
@@ -542,7 +592,11 @@ DWORD WINAPI worker(LPVOID) {
                 if (g_reject[k]) r += std::string(" ") + kRejectNames[k] + "=" + std::to_string(g_reject[k]);
             logf("header candidates so far:%s", r.empty() ? " none" : r.c_str());
         }
-        if (!g_cfg.probe_text.empty() && (passes == 8 || passes == 30 || passes == 60)) run_probe(g_cfg.probe_text);
+        // early (scan 2, ~10 s in: names are loaded by then) and again later, in
+        // case the text only appears once a menu is open (scan 8 comes ~2.5 min
+        // in, once the scans have slowed down)
+        if (passes == 2 || passes == 8 || passes == 30)
+            for (size_t i = 0; i < g_cfg.probe_texts.size() && i < 12; i++) run_probe(g_cfg.probe_texts[i]);
         if (passes <= 3 || patched)
             logf("scan %d: %u MB in %u ms, %u FMG headers, %u names patched now, %u total", passes,
                  unsigned(scanned >> 20), unsigned(dt), unsigned(found.size()), unsigned(patched),

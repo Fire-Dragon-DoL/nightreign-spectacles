@@ -126,11 +126,13 @@ struct Config {
     int scan_interval_ms = 3000;
     int rescan_interval_ms = 120000;
     int max_name_length = 80;  // names FMG vs description FMG heuristic
-    bool log_samples = true;
-    bool log = true;  // write spectacles.log
+    bool log_samples = false;
+    bool log = false;  // write spectacles.log
     // Troubleshooting: text (as shown in game) to look for in memory; the log
     // then describes where and how the game stores it.
-    std::string probe_text;
+    // probe_text: texts to look for in memory (troubleshooting). Several can be
+    // given separated by | or on several probe_text lines.
+    std::vector<std::string> probe_texts;
 };
 
 Config default_config();
@@ -140,6 +142,7 @@ void parse_config(const std::string& text, Config& cfg, std::vector<std::string>
 // Parses effects.csv text. Columns come from the header line
 // (text_id,icon,great,text_color,name); without a header the old
 // text_id,icon,great,name order is assumed. name must be the last column.
+// Every row is kept, also those with nothing to show (see plan_patch).
 std::unordered_map<int32_t, Effect> parse_effects(const std::string& text, std::vector<std::string>* warnings = nullptr);
 
 // ---------------------------------------------------------- patching -------
@@ -175,8 +178,8 @@ void decide_kinds(std::vector<Classification>& tables, const Config& cfg);
 // Decides what an FMG is. `already_ours(slot_value)` tells whether a slot
 // already points to text this mod wrote (those count as matched names).
 // sparse = false: an effect table (nearly every id of the FMG is in `effects`).
-// sparse = true:  a big table (like item names) that contains nearly all of
-//                 `effects` among many other ids (used for Dormant Powers).
+// sparse = true:  a table that contains most (>= 65%) of `effects`, among
+//                 any number of other ids (used for Dormant Powers).
 template <class Ours>
 Classification classify_fmg(const Fmg& fmg, const std::unordered_map<int32_t, Effect>& effects,
                             const Config& cfg, Ours already_ours, bool sparse = false);
@@ -228,8 +231,10 @@ Classification classify_fmg(const Fmg& fmg, const std::unordered_map<int32_t, Ef
         return c;
     }
     if (sparse) {
-        // must hold (nearly) all of the list, and the list must be meaningful
-        if (effects.size() < 10 || c.matched_ids * 10 < effects.size() * 8) return c;
+        // must hold most of the list (>= 65%), and the list must be meaningful.
+        // In game the Dormant Power table holds 42 of 59 powers.csv ids (71%),
+        // because some ids from Paramdex are not the ones the game uses.
+        if (effects.size() < 10 || c.matched_ids * 100 < effects.size() * 65) return c;
     } else {
         if (c.total_ids < 10) return c;
         // Effect tables: nearly every id is one of ours.

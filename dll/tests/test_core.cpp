@@ -390,7 +390,13 @@ int main(int argc, char** argv) {
         CHECK(v[0].kind == FmgKind::EffectDescriptions && v[1].kind == FmgKind::EffectNames);
         auto plan = plan_patch(gf, powers, cfg, never2);
         CHECK(plan.size() == 20);  // only the powers, never the other items
-        // a table missing most of the list is not taken
+        // a table holding 71% of the list is taken (in game: 42 of 59)...
+        {
+            std::unordered_map<int32_t, Effect> some = powers;
+            for (int i = 0; i < 8; i++) some[9100000 + i] = Effect{"fire", 0, {}, {}};  // 20 of 28
+            CHECK(classify_fmg(gf, some, cfg, never2, true).kind == FmgKind::EffectTable);
+        }
+        // ...a table missing most of the list is not taken
         std::unordered_map<int32_t, Effect> more = powers;
         for (int i = 0; i < 20; i++) more[9000000 + i] = Effect{"fire", 0, {}, {}};
         CHECK(classify_fmg(gf, more, cfg, never2, true).kind == FmgKind::Unknown);

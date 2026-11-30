@@ -480,6 +480,30 @@ void log_power_overlap(const Candidate& cand, uintptr_t base, uint32_t size, Our
          unsigned(g_powers.size()), sample.empty() ? "" : ", e.g. ", sample.c_str());
 }
 
+// Once: the Dormant Power names table's entries that powers.csv does not
+// have, and powers.csv ids the table does not have, so powers.csv can be fixed.
+bool g_dumped_powers = false;
+
+void log_power_table(const Candidate& t) {
+    if (g_dumped_powers) return;
+    g_dumped_powers = true;
+    unsigned extra = 0, missing = 0;
+    t.fmg.for_each_id([&](int32_t id, int64_t slot) {
+        if (g_powers.count(id) || t.fmg.slot_value(slot) == 0) return;
+        u16string text;
+        if (!t.fmg.string_at(slot, text) || text.empty() || in_arena(uintptr_t(t.fmg.address_of(t.fmg.slot_value(slot)))))
+            return;
+        extra++;
+        logf("  power table entry not in powers.csv: %d,%s", id, utf16_to_utf8(text).c_str());
+    });
+    for (const auto& kv : g_powers)
+        if (t.fmg.slot_of(kv.first) < 0 || t.fmg.slot_value(t.fmg.slot_of(kv.first)) == 0) {
+            missing++;
+            logf("  powers.csv id not in the power table: %d", kv.first);
+        }
+    logf("  power table: %u entries not in powers.csv, %u powers.csv ids missing from it", extra, missing);
+}
+
 // One pass over everything found. Returns entries patched.
 size_t process_all(const std::vector<Found>& found) {
     std::vector<Candidate> tables;
@@ -542,6 +566,7 @@ size_t process_all(const std::vector<Found>& found) {
                      c.min_id, c.max_id, unsigned(c.total_ids), unsigned(c.matched_ids), t.what,
                      unsigned(c.exact_names), unsigned(c.median_length), t.what, kind_name(c.kind));
             }
+            if (c.kind == FmgKind::EffectNames && list == &g_powers) log_power_table(t);
             if (c.kind == FmgKind::EffectNames) patched += patch_names(t);
         }
     }

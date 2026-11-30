@@ -178,8 +178,8 @@ void decide_kinds(std::vector<Classification>& tables, const Config& cfg);
 // Decides what an FMG is. `already_ours(slot_value)` tells whether a slot
 // already points to text this mod wrote (those count as matched names).
 // sparse = false: an effect table (nearly every id of the FMG is in `effects`).
-// sparse = true:  a big table (like item names) that contains nearly all of
-//                 `effects` among many other ids (used for Dormant Powers).
+// sparse = true:  a table that contains most (>= 65%) of `effects`, among
+//                 any number of other ids (used for Dormant Powers).
 template <class Ours>
 Classification classify_fmg(const Fmg& fmg, const std::unordered_map<int32_t, Effect>& effects,
                             const Config& cfg, Ours already_ours, bool sparse = false);
@@ -231,8 +231,10 @@ Classification classify_fmg(const Fmg& fmg, const std::unordered_map<int32_t, Ef
         return c;
     }
     if (sparse) {
-        // must hold (nearly) all of the list, and the list must be meaningful
-        if (effects.size() < 10 || c.matched_ids * 10 < effects.size() * 8) return c;
+        // must hold most of the list (>= 65%), and the list must be meaningful.
+        // In game the Dormant Power table holds 42 of 59 powers.csv ids (71%),
+        // because some ids from Paramdex are not the ones the game uses.
+        if (effects.size() < 10 || c.matched_ids * 100 < effects.size() * 65) return c;
     } else {
         if (c.total_ids < 10) return c;
         // Effect tables: nearly every id is one of ours.
